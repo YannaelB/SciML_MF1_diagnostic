@@ -1,0 +1,624 @@
+{
+ "kind": "sciml_mf1.joint-response/1",
+ "label": "J (joint response)",
+ "what": "Frozen records of J, the joint generalized-moment response of notebook 03 section 5 and Figure 2: the 'Moment joint' candidate of the lab study moment_response_calibration_v1 (ADR0030), copied unchanged. Nothing here was fitted to a network output rate, to the sealed cohort or to the transfer cohort.",
+ "candidate": {
+  "version": "moment-response-model-1.0.0",
+  "tf": {
+   "RS": {
+    "version": "moment-response-cells-1.0.0",
+    "name": "F3",
+    "cell_type": "RS",
+    "family": "erfc / production quadratic threshold in (V, S, T) / alpha fixed at 1",
+    "moments": "generalized subthreshold moments of each row's own input family (mu2)",
+    "mean": "mu2",
+    "coefficient_names": [
+     "1",
+     "V",
+     "S",
+     "T",
+     "V^2",
+     "S^2",
+     "T^2",
+     "V*S",
+     "V*T",
+     "S*T"
+    ],
+    "coefficients_V": [
+     -0.048234201431079385,
+     4.9430794623169916e-05,
+     0.0032173005862265176,
+     -0.004427735020677842,
+     0.0011689978658506659,
+     0.00021378568707825575,
+     0.00039638419263810616,
+     -0.0015399671459366006,
+     -0.000822410664457253,
+     0.00040479362317552114
+    ],
+    "alpha": 1.0,
+    "alpha_mode": "one",
+    "lambda": 0.01,
+    "ridge_screen": [
+     {
+      "lambda": 0.0,
+      "validation_mse_hz2": 0.3153493692682503,
+      "status": "fitted",
+      "nfev": 7
+     },
+     {
+      "lambda": 0.0001,
+      "validation_mse_hz2": 0.32004132587127965,
+      "status": "fitted",
+      "nfev": 11
+     },
+     {
+      "lambda": 0.01,
+      "validation_mse_hz2": 0.2986947558238708,
+      "status": "fitted",
+      "nfev": 6
+     }
+    ],
+    "fit_status": "fitted",
+    "optimizer_status": 2,
+    "start": {
+     "threshold_only": {
+      "objective": "threshold",
+      "n_fitted": 172,
+      "weighted_loss_mv2": 0.021379586114808172,
+      "penalty": 0.0,
+      "design_condition": 704.4747353795482,
+      "data_condition": 704.4747353795482,
+      "data_full_rank": true,
+      "penalized_condition": 704.4747353795482,
+      "full_rank": true,
+      "condition_limit": 26183718763781.953,
+      "status": "fitted"
+     },
+     "rows": 172
+    },
+    "training": {
+     "rows": 179,
+     "validation_rows": 108,
+     "rmse_hz": 0.7181801508703135,
+     "zero_spike_rows": 7,
+     "families": [
+      "A1",
+      "B0.5",
+      "B0.8",
+      "D1"
+     ]
+    },
+    "coefficient_sampling_se": [
+     0.6146264370155983,
+     0.5820853813912416,
+     1.2449160316713115,
+     1.2663126333222121,
+     0.765058578094781,
+     3.154169051813752,
+     7.009233789246618,
+     1.0736043851931094,
+     2.164292739889704,
+     7.717388350178525,
+     0.27837672984224987
+    ],
+    "support": {
+     "f_e_hz": [
+      2.4400000000000004,
+      19.89125
+     ],
+     "f_i_hz": [
+      4.374999999999999,
+      46.9175
+     ],
+     "w_pa": [
+      6.320273144757144e-05,
+      475.1095530543253
+     ],
+     "mu_mV": [
+      -59.033896953977354,
+      -43.6811950821064
+     ],
+     "sigma_mV": [
+      1.936410531409865,
+      4.300709223747313
+     ],
+     "tau_V_ms": [
+      5.1431909450755935,
+      11.969730371140539
+     ],
+     "rule": "min / max over the fit rows: conductance-equivalent per-afferent rates (lambda Q / Q_native / K), held W and the generalized moments"
+    },
+    "max_nfev": 4000,
+    "content_sha256": "412e61cfa1d6669e0b896c8878a4c2acea3b2f0a044661e9f5d28fddf485ac2a"
+   },
+   "FS": {
+    "version": "moment-response-cells-1.0.0",
+    "name": "F3",
+    "cell_type": "FS",
+    "family": "erfc / production quadratic threshold in (V, S, T) / alpha fixed at 1",
+    "moments": "generalized subthreshold moments of each row's own input family (mu2)",
+    "mean": "mu2",
+    "coefficient_names": [
+     "1",
+     "V",
+     "S",
+     "T",
+     "V^2",
+     "S^2",
+     "T^2",
+     "V*S",
+     "V*T",
+     "S*T"
+    ],
+    "coefficients_V": [
+     -0.04890857879479243,
+     -0.001412611489509735,
+     0.0029507296280404504,
+     0.003274519258319085,
+     0.001575675851093113,
+     -0.001657316966781695,
+     0.002254554412531063,
+     -0.0025569580279630826,
+     -0.004129867004581602,
+     0.0009416641696348946
+    ],
+    "alpha": 1.0,
+    "alpha_mode": "one",
+    "lambda": 0.01,
+    "ridge_screen": [
+     {
+      "lambda": 0.0,
+      "validation_mse_hz2": 3.654238832362375,
+      "status": "fitted",
+      "nfev": 8
+     },
+     {
+      "lambda": 0.0001,
+      "validation_mse_hz2": 3.6865716128257446,
+      "status": "fitted",
+      "nfev": 8
+     },
+     {
+      "lambda": 0.01,
+      "validation_mse_hz2": 3.392950455978662,
+      "status": "fitted",
+      "nfev": 8
+     }
+    ],
+    "fit_status": "fitted",
+    "optimizer_status": 2,
+    "start": {
+     "threshold_only": {
+      "objective": "threshold",
+      "n_fitted": 118,
+      "weighted_loss_mv2": 0.01894136304967459,
+      "penalty": 0.0,
+      "design_condition": 591.2961597911308,
+      "data_condition": 591.2961597911308,
+      "data_full_rank": true,
+      "penalized_condition": 591.2961597911308,
+      "full_rank": true,
+      "condition_limit": 38166098537038.1,
+      "status": "fitted"
+     },
+     "rows": 118
+    },
+    "training": {
+     "rows": 118,
+     "validation_rows": 79,
+     "rmse_hz": 2.0232206014508725,
+     "zero_spike_rows": 0,
+     "families": [
+      "A1",
+      "B0.5",
+      "B0.8",
+      "D1"
+     ]
+    },
+    "coefficient_sampling_se": [
+     0.2538283243114751,
+     0.3924320216778038,
+     0.6529575503718278,
+     0.8736019382488329,
+     0.3833490861931997,
+     1.872062416316981,
+     2.4572162101530224,
+     0.4856783010081801,
+     1.1344750777832118,
+     2.9326992307544435,
+     0.06498781659498788
+    ],
+    "support": {
+     "f_e_hz": [
+      2.5075,
+      18.729374999999997
+     ],
+     "f_i_hz": [
+      4.262499999999999,
+      48.0325
+     ],
+     "w_pa": [
+      0.0,
+      0.0
+     ],
+     "mu_mV": [
+      -58.41771883214181,
+      -44.64638205687658
+     ],
+     "sigma_mV": [
+      1.9100478427283527,
+      4.338154051526189
+     ],
+     "tau_V_ms": [
+      5.16437537358633,
+      12.098535497793021
+     ],
+     "rule": "min / max over the fit rows: conductance-equivalent per-afferent rates (lambda Q / Q_native / K), held W and the generalized moments"
+    },
+    "max_nfev": 4000,
+    "content_sha256": "e3bf7f48406dbb582a7f73cc7161d73e99218fc2e1b7b330750724bfb0657f18"
+   }
+  },
+  "mean": {
+   "RS": "mu2",
+   "FS": "mu2"
+  },
+  "law": "L2",
+  "predictor": {
+   "h": 1.5417834970110362,
+   "k": 0.9992954820408798,
+   "dead_time_s": 0.007809363717066159
+  },
+  "cv_law": {
+   "kind": "power_nu_E",
+   "E": {
+    "a": 0.08965235450235894,
+    "c": 1.457363505696292,
+    "members": 40,
+    "rms_relative_error": 0.09149143206677261,
+    "leave_one_b_out": [
+     {
+      "b": 0.0,
+      "rms_relative_error": 0.07053695594319302
+     },
+     {
+      "b": 10.0,
+      "rms_relative_error": 0.06335762189239925
+     },
+     {
+      "b": 30.0,
+      "rms_relative_error": 0.04061659764123636
+     },
+     {
+      "b": 60.0,
+      "rms_relative_error": 0.0773331754924068
+     },
+     {
+      "b": 100.0,
+      "rms_relative_error": 0.1892342459642382
+     }
+    ]
+   },
+   "I": {
+    "a": 0.25661487682088774,
+    "c": 0.4728321092547229,
+    "members": 40,
+    "rms_relative_error": 0.07286857871753472,
+    "leave_one_b_out": [
+     {
+      "b": 0.0,
+      "rms_relative_error": 0.07185146594549374
+     },
+     {
+      "b": 10.0,
+      "rms_relative_error": 0.05102055655812028
+     },
+     {
+      "b": 30.0,
+      "rms_relative_error": 0.05756737507523439
+     },
+     {
+      "b": 60.0,
+      "rms_relative_error": 0.07706850803937067
+     },
+     {
+      "b": 100.0,
+      "rms_relative_error": 0.1156533775893133
+     }
+    ]
+   },
+   "support_nu_E_hz": [
+    1.10265625,
+    9.49446875
+   ]
+  },
+  "nodes_per_axis": 9,
+  "frequency_nodes": 128,
+  "cell_gate_passed": false,
+  "selected_fits": {
+   "RS": "F3",
+   "FS": "F3"
+  },
+  "map_features": "the inherited m40-o0 map features (nu_E, nu_I, the proxy q_rec = nu_E / (nu_E + u_E), W); at p 0.04 the true arrival-weighted recurrent fraction K_rec nu / (K_rec nu + K_ext u) differs and the proxy is labelled as inherited",
+  "identity": "cell-count-fitted erfc / quadratic-threshold response on generalized moments (alpha = 1) evaluated with training-network input statistics (map descriptors, renewal predictor, source dispersion: network-derived); experimental MF1 identity, never matched, never in MF2",
+  "data_access": "TF coefficients: controlled-cell spike-count targets only. Statistics laws (input law descriptors, the renewal predictor, the source-rate dispersion): arrival / spectral / distribution observations of training graphs 58 / 59 only; the presynaptic firing dispersion is NETWORK-DERIVED information ('no population-rate loss' is not 'SNN-free'). Measured target moments and replayed inputs are ORACLE diagnostics. No test SNN statistic, rate histogram, individual W, graph or future bin enters an autonomous forecast. Graphs 71-83 and every p 0.04 result are exposed development / stress data, never hold-outs. FIT20 variants and the C-anchor stay labelled output-fitted controls",
+  "content_sha256": "c92c754aef6eea91e07804116be4e599574c00dffd225da722e13938c2d8e3af"
+ },
+ "maps": {
+  "E": {
+   "version": "tf-stationary-shared-map-1",
+   "circuit": "shared@b10",
+   "population": "E",
+   "standardization": {
+    "mean": {
+     "nu_E": 4.17834921875,
+     "nu_I": 17.711875,
+     "q_rec": 0.5096291818524278
+    },
+    "scale": {
+     "nu_E": 2.3870823436827333,
+     "nu_I": 7.856311084239457,
+     "q_rec": 0.1533441611502028
+    }
+   },
+   "outputs": {
+    "rho": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.6702113503499505,
+      0.04500505535763073,
+      -0.5357382854485988,
+      0.4620440215236875,
+      0.1947066673085675,
+      -0.08478949325041699,
+      0.034187283634087934,
+      0.06645365106431299,
+      -0.373378811418955,
+      -0.053201984027652485
+     ],
+     "upper": 1.0,
+     "link": "upper * sigmoid"
+    },
+    "a_e": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.6044966524891036,
+      -0.41126643006736757,
+      -0.7467246049386475,
+      0.24721115480583616,
+      0.04496773141727799,
+      -0.156064309521496,
+      0.23936394242678344,
+      0.25638382852935215,
+      -0.4667551637385298,
+      -0.17913218481981685
+     ],
+     "upper": 0.95,
+     "link": "upper * sigmoid"
+    }
+   },
+   "support_box": {
+    "nu_E": [
+     1.10265625,
+     9.49446875
+    ],
+    "nu_I": [
+     5.471125,
+     35.38775
+    ],
+    "q_rec": [
+     0.24981245311327832,
+     0.8178755179164959
+    ]
+   },
+   "delay_ticks": 12,
+   "delay_status": "resolved_positive",
+   "tau_c_s": 0.0030303886802574963,
+   "rho_definition": "c = rho min(400 nu_E, 100 nu_I) (own recurrent arrivals)",
+   "q_rec_definition": "nu_E / (nu_E + u_E) (recurrent fraction of E arrivals)",
+   "b_pA": 10.0,
+   "timing_law": "b-free (no b input anywhere)"
+  },
+  "I": {
+   "version": "tf-stationary-shared-map-1",
+   "circuit": "shared@b10",
+   "population": "I",
+   "standardization": {
+    "mean": {
+     "nu_E": 4.17834921875,
+     "nu_I": 17.711875,
+     "q_rec": 0.5096291818524278
+    },
+    "scale": {
+     "nu_E": 2.3870823436827333,
+     "nu_I": 7.856311084239457,
+     "q_rec": 0.1533441611502028
+    }
+   },
+   "outputs": {
+    "rho": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.6841041963433547,
+      0.07804375447600087,
+      -0.571869630479924,
+      0.4159279691129036,
+      0.1845044630933771,
+      -0.07659249315987898,
+      0.01507753751929538,
+      0.05929638350049554,
+      -0.3476920369233113,
+      -0.039228678794021116
+     ],
+     "upper": 1.0,
+     "link": "upper * sigmoid"
+    },
+    "a_e": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.6228516932050423,
+      -0.35910420828112954,
+      -0.806759619952648,
+      0.2089548160372734,
+      0.009283050888780304,
+      -0.16959970689412981,
+      0.2460279808294264,
+      0.29027441786937896,
+      -0.44586792499797473,
+      -0.16020249488116925
+     ],
+     "upper": 0.95,
+     "link": "upper * sigmoid"
+    }
+   },
+   "support_box": {
+    "nu_E": [
+     1.10265625,
+     9.49446875
+    ],
+    "nu_I": [
+     5.471125,
+     35.38775
+    ],
+    "q_rec": [
+     0.24981245311327832,
+     0.8178755179164959
+    ]
+   },
+   "delay_ticks": 5,
+   "delay_status": "resolved_positive",
+   "tau_c_s": 0.0029233183342117085,
+   "rho_definition": "c = rho min(400 nu_E, 100 nu_I) (own recurrent arrivals)",
+   "q_rec_definition": "nu_E / (nu_E + u_E) (recurrent fraction of E arrivals)",
+   "b_pA": 10.0,
+   "timing_law": "b-free (no b input anywhere)"
+  }
+ },
+ "domain": {
+  "cells": {
+   "RS": {
+    "f_e_hz": [
+     0.694,
+     21.637
+    ],
+    "f_i_hz": [
+     0.12,
+     51.172
+    ],
+    "w_pa": [
+     0.0,
+     522.621
+    ],
+    "mu_mV": [
+     -60.651,
+     -42.328
+    ],
+    "sigma_mV": [
+     2.582,
+     4.457
+    ],
+    "tau_V_ms": [
+     5.521,
+     12.551
+    ]
+   },
+   "FS": {
+    "f_e_hz": [
+     0.885,
+     20.352
+    ],
+    "f_i_hz": [
+     0.0,
+     52.41
+    ],
+    "w_pa": [
+     0.0,
+     0.0
+    ],
+    "mu_mV": [
+     -59.906,
+     -43.461
+    ],
+    "sigma_mV": [
+     2.537,
+     4.502
+    ],
+    "tau_V_ms": [
+     5.49,
+     12.699
+    ]
+   }
+  },
+  "map_state": {
+   "nu_E_hz": [
+    0.217,
+    10.656
+   ],
+   "nu_I_hz": [
+    2.388,
+    38.986
+   ],
+   "W_pa": [
+    0.0,
+    139.305
+   ],
+   "q_rec": [
+    0.191,
+    0.88
+   ],
+   "u_E_hz": [
+    0.899,
+    8.1
+   ]
+  },
+  "rule": "inside = every listed coordinate within [lo, hi]; outside stops at the declared outer boundary (declared_domain_exit); coverage flags inside are continuation flags"
+ },
+ "map_note": "The lab bundle stores this map once per adaptation value (b0, b10, b100, b2.5, b30, b45, b5, b60) with identical coefficients, training boxes, pair delay and correlation time; it has no b_E input. The 40 training networks behind it, and behind the dispersion law, span several adaptation values.",
+ "policy": "declared_domain: support flags (statistics map, calibration cells, moments) are recorded and the forecast continues; it stops on an undefined or unrealizable law, an inadmissible state or input, and at the declared outer boundary",
+ "provenance": {
+  "study": "moment_response_calibration_v1 (ADR0030), lab repository",
+  "sources": [
+   {
+    "parent_path": "data/processed/calibrations/moment_response_calibration_v1/distribution/records/candidate.json",
+    "sha256": "fb342442069725ce83dd29b47dcc052b61b2d45968a37c97f757ac032b12bf41"
+   },
+   {
+    "parent_path": "data/processed/calibrations/moment_response_calibration_v1/map_curve/maps/m40-o0.json",
+    "sha256": "cbf48f2e1872ae28f51eac7401fd2bb0bb680df1f3d3342a8c65ba20558f96f9"
+   },
+   {
+    "parent_path": "data/processed/calibrations/moment_response_calibration_v1/cell_design/domain.json",
+    "sha256": "610eb0e7ef4a495464abd255c9ede4473e82367905ad9e53adb02d68dbcc9884"
+   },
+   {
+    "parent_path": "data/processed/calibrations/moment_response_calibration_v1/summary.json",
+    "sha256": "d7180c181483f1c2cb67bc897e6ccf9bd64545bef105795290241f071b691c87"
+   }
+  ],
+  "candidate_content_sha256": "c92c754aef6eea91e07804116be4e599574c00dffd225da722e13938c2d8e3af",
+  "figure2_record": "data/recurrent_inputs/joint_response_g111.json",
+  "figure2_response_content_sha256": "f972ba403f107f6e876f138287bea76fecda0fc8b56f3d5d60ad037e4d0ba02a",
+  "extracted": "2026-12-05 12:17:58 +0100"
+ }
+}

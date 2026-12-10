@@ -1,0 +1,66 @@
+{
+ "cohort": "figure1_panel",
+ "title": "Cells-to-network panel (Figure 1)",
+ "purpose": "The network reference of Figure 1: forecasts of the mean field with the three cell-fitted responses are compared with these futures. Its constant and Gaussian runs of trial seeds 54340-54343 are also the sixteen replay parents of notebook 03, whose recurrent arrivals are replayed into isolated cells.",
+ "used_by": [
+  "notebooks/02_cells_to_network.ipynb (sections 4-6)",
+  "notebooks/03_recurrent_input_replay.ipynb (replay parents)",
+  "recipes/network_regenerate_events.py (replay parents)"
+ ],
+ "data_in_this_repository": [
+  "data/figure_cases/fig1_network_panel.npz: every run (2 graphs x 3 histories x 8 trials x 800 bins x 3 channels) and the starts",
+  "data/figure_cases/fig1_network_panel.json: identities and stored scores"
+ ],
+ "circuit": "b10 (sciml_mf1.circuit.b10()): 8,000 RS and 2,000 FS AdEx neurons, Bernoulli connectivity p = 0.05, RS spike-triggered adaptation b_E",
+ "conditions": {
+  "nominal": {"b_E_pA": 10.0, "tau_e_ms": 5.0, "tau_i_ms": 5.0}
+ },
+ "run": "Each run simulates 10 s of the network: a 6 s preparation with every external excitatory Poisson source at u_E = 2.5 Hz and u_I = 0 Hz, then the 4 s history (the external input u(t) of the future, written in forecast time: 0 = the end of the preparation). Integration step 0.1 ms. Observation on 5 ms bins: nu_E and nu_I (spike count / (population size x 5 ms), Hz) and W (bin mean of the mean RS adaptation, pA). A 'future' is one (graph, history) pair; its trials differ only in the trial seed. The trials of one graph share their seeds across histories, so their 6 s preparations are identical.",
+ "starts": [
+  "20 ms past-only start: E and I rates averaged over the last 20 ms of the preparation [5.98, 6) s and over the trials, and the trial-mean W at the 6 s edge (the start of Figure 1)"
+ ],
+ "graphs": [51, 52],
+ "trials_per_future": 8,
+ "seed_rules": {
+  "graph_seed": "the graph number: it draws the connectivity (Bernoulli p = 0.05)",
+  "initializer_seed": "draws the starting membrane voltages of the graph",
+  "trial_seed": "draws the external Poisson counts of one run",
+  "initializer_seed_rule": "73102 (graph 51) and 73103 (graph 52), as listed",
+  "trial_seed_rule": "54340 + (k - 1), k = 1..8, for both graphs"
+ },
+ "counts": {
+  "conditions": 1,
+  "graphs": 2,
+  "histories": 3,
+  "futures": 6,
+  "runs": 48,
+  "simulated_seconds": 480
+ },
+ "regeneration": {
+  "command": "python recipes/network_simulate_cohort.py figure1_panel --graph 51 --history oscillatory --trial 1",
+  "cost": "48 runs, about 60-80 CPU-minutes; about 75-100 s and 0.4 GB per run on one laptop core (two timed regenerations: 73 s at the nominal condition, 100 s at tau_e = 6 ms)"
+ },
+ "seeds": {
+  "initializer_seed": {
+   "51": 73102,
+   "52": 73103
+  },
+  "trial_seeds": {
+   "51": [54340, 54341, 54342, 54343, 54344, 54345, 54346, 54347],
+   "52": [54340, 54341, 54342, 54343, 54344, 54345, 54346, 54347]
+  }
+ },
+ "futures": [
+  [51, "constant"],
+  [51, "gaussian"],
+  [51, "oscillatory"],
+  [52, "constant"],
+  [52, "gaussian"],
+  [52, "oscillatory"]
+ ],
+ "histories": {
+  "constant": {"family": "constant", "levels": {"E": [[0.0, 2.5]], "I": [[0.0, 0.0]]}, "components": []},
+  "gaussian": {"family": "gaussian", "levels": {"E": [[0.0, 2.5]], "I": [[0.0, 0.0]]}, "components": [{"pop": "E", "kind": "asymmetric_gaussian", "amplitude": 5.0, "t_peak": 2.0, "sigma_before": 0.01, "sigma_after": 0.2}]},
+  "oscillatory": {"family": "oscillatory", "levels": {"E": [[0.0, 2.5]], "I": [[0.0, 0.0]]}, "components": [{"pop": "E", "kind": "raised_cosine", "amplitude": 1.0, "frequency_hz": 5.0, "t_on": 1.8, "t_off": null}]}
+ }
+}

@@ -1,0 +1,776 @@
+{
+ "kind": "sciml_mf1.joint_response_forecast/1",
+ "label": "J (joint response)",
+ "what": "one new closed-loop MF1 forecast of the frozen ADR0030 joint generalized-moment response (study label 'Moment joint') on the graph-111 evoked probe of the sealed comparison; an additional, illustrative comparison on a graph evaluated before, not a sealed score and not part of the ADR0030 evaluation",
+ "made": "2026-12-03 20:44:02 +0100",
+ "model": {
+  "study": "moment_response_calibration_v1 (ADR0030)",
+  "bundle_summary_sha256": "d7180c181483f1c2cb67bc897e6ccf9bd64545bef105795290241f071b691c87",
+  "candidate_content_sha256": "c92c754aef6eea91e07804116be4e599574c00dffd225da722e13938c2d8e3af",
+  "arm_spec": {
+   "kind": "arm",
+   "arm": "moment_joint",
+   "builder": "mesoreduce.analysis.moment_response_model:build_model",
+   "records": {
+    "candidate": "distribution/records/candidate.json",
+    "maps": "map_curve/maps/m40-o0.json#maps"
+   },
+   "model": "Moment joint",
+   "policy": "declared_domain",
+   "group": "moment_joint",
+   "domain": "cell_design/domain.json#boxes",
+   "circuit": "b10"
+  },
+  "identity": {
+   "label": "experimental network-informed MF1 (ADR0022): statistics map from training networks, controlled-cell erfc TF; not the matched cell-calibrated MF1, never in MF2",
+   "arm": "moment_joint",
+   "response_content_sha256": "f972ba403f107f6e876f138287bea76fecda0fc8b56f3d5d60ad037e4d0ba02a",
+   "equations": "X1: dnu_p/dt = (F_eff,p - nu_p)/T, dW/dt = -W/tau_w + b nu_E",
+   "closure_time_s": 0.005,
+   "tau_w_s": 0.5,
+   "b_E_A": 1e-11,
+   "mapping": {
+    "convention": "source_pN",
+    "authority": "docs/decisions/0005 decision 1 (Y.B, 2026-10-27)",
+    "pathways": [
+     {
+      "name": "E->E",
+      "kind": "recurrent",
+      "synapse": "excitatory",
+      "indegree_used": 400.0,
+      "exact_expected_indegree": 399.95000000000005
+     },
+     {
+      "name": "I->E",
+      "kind": "recurrent",
+      "synapse": "inhibitory",
+      "indegree_used": 100.0,
+      "exact_expected_indegree": 100.0
+     },
+     {
+      "name": "external_exc->E",
+      "kind": "external",
+      "synapse": "excitatory",
+      "indegree_used": 400.0,
+      "exact_expected_indegree": 400.0
+     },
+     {
+      "name": "external_inh->E",
+      "kind": "external",
+      "synapse": "inhibitory",
+      "indegree_used": 100.0,
+      "exact_expected_indegree": 100.0
+     },
+     {
+      "name": "E->I",
+      "kind": "recurrent",
+      "synapse": "excitatory",
+      "indegree_used": 400.0,
+      "exact_expected_indegree": 400.0
+     },
+     {
+      "name": "I->I",
+      "kind": "recurrent",
+      "synapse": "inhibitory",
+      "indegree_used": 100.0,
+      "exact_expected_indegree": 99.95
+     },
+     {
+      "name": "external_exc->I",
+      "kind": "external",
+      "synapse": "excitatory",
+      "indegree_used": 400.0,
+      "exact_expected_indegree": 400.0
+     },
+     {
+      "name": "external_inh->I",
+      "kind": "external",
+      "synapse": "inhibitory",
+      "indegree_used": 100.0,
+      "exact_expected_indegree": 100.0
+     }
+    ],
+    "calibration_afferents": {
+     "excitatory": 400,
+     "inhibitory": 100
+    },
+    "conversion": "f_s = (sum over sources of K x rate) / K_cal,s; K_cal applied once, inside the transfer function",
+    "inputs": "external u per source (Hz) on the shared pool endpoints",
+    "not_represented": "correlations of shared network inputs; realized indegree variability"
+   },
+   "constants_from": "the matched run-local MF1 configuration (artifact never loaded)",
+   "registered": false,
+   "policy": "declared_domain",
+   "circuit": "b10",
+   "declared_domain_sha256": "c80d0d10208246b7a9749fc22ae28295bd9e262a979441bd1db1d8e701f95899"
+  },
+  "identity_equals_retained_b10_runs": true,
+  "builder": "mesoreduce.analysis.moment_response_model:build_model",
+  "policy": "declared_domain: continue through statistics-map, calibration and moment support exits (flagged); stop on a declared-domain exit, an undefined or unrealizable input law or a violated MF1 condition (nu >= 0, T F >= 0)"
+ },
+ "case": {
+  "graph": 111,
+  "history": "probe_evoked",
+  "cohort": "b10_i06a_final_v2 sealed test (circuit b10: N = 10,000, p = 0.05, b_E = 10 pA)",
+  "case_index": 120,
+  "definition": {
+   "name": "probe_evoked",
+   "absolute_channels": [
+    {
+     "amplitude": -2.5,
+     "baseline": 2.5,
+     "hold_s": 0.0005,
+     "quantity": "poisson_source_rate",
+     "t_off": 10.0,
+     "t_on": 6.0,
+     "target": "external_exc",
+     "unit": "Hz",
+     "waveform": "pulse"
+    },
+    {
+     "baseline": 0.0,
+     "quantity": "poisson_source_rate",
+     "target": "external_inh",
+     "unit": "Hz",
+     "waveform": "constant"
+    },
+    {
+     "amplitude": 2.5,
+     "baseline": 0.0,
+     "hold_s": 0.0005,
+     "quantity": "poisson_source_rate",
+     "t_off": 6.5,
+     "t_on": 6.0,
+     "target": "external_exc",
+     "unit": "Hz",
+     "waveform": "pulse"
+    },
+    {
+     "amplitude": 4.0,
+     "baseline": 0.0,
+     "hold_s": 0.0005,
+     "quantity": "poisson_source_rate",
+     "t_off": 7.0,
+     "t_on": 6.5,
+     "target": "external_exc",
+     "unit": "Hz",
+     "waveform": "pulse"
+    },
+    {
+     "amplitude": 2.5,
+     "baseline": 0.0,
+     "hold_s": 0.0005,
+     "quantity": "poisson_source_rate",
+     "t_off": 10.0,
+     "t_on": 7.0,
+     "target": "external_exc",
+     "unit": "Hz",
+     "waveform": "pulse"
+    },
+    {
+     "amplitude": 0.5,
+     "baseline": 0.0,
+     "hold_s": 0.0005,
+     "quantity": "poisson_source_rate",
+     "sigma_after": 0.1,
+     "sigma_before": 0.01,
+     "t_off": null,
+     "t_on": 7.5,
+     "target": "external_inh",
+     "unit": "Hz",
+     "waveform": "asymmetric_gaussian"
+    },
+    {
+     "amplitude": 0.4,
+     "baseline": 0.0,
+     "frequency_hz": 3.0,
+     "hold_s": 0.0005,
+     "quantity": "poisson_source_rate",
+     "t_off": null,
+     "t_on": 8.0,
+     "target": "external_exc",
+     "unit": "Hz",
+     "waveform": "raised_cosine"
+    }
+   ],
+   "components": [
+    {
+     "amplitude": 0.5,
+     "kind": "asymmetric_gaussian",
+     "pop": "I",
+     "sigma_after": 0.1,
+     "sigma_before": 0.01,
+     "t_peak": 1.5
+    },
+    {
+     "amplitude": 0.4,
+     "frequency_hz": 3.0,
+     "kind": "raised_cosine",
+     "pop": "E",
+     "t_off": null,
+     "t_on": 2.0
+    }
+   ],
+   "drive_sha256": "66df96d929ee04bec7a56e5b5b36eb8a24a23fe92ae62e65624ade31e62e4dc9",
+   "family": "probe",
+   "graph": null,
+   "levels": {
+    "E": [
+     [
+      0.0,
+      2.5
+     ],
+     [
+      0.5,
+      4.0
+     ],
+     [
+      1.0,
+      2.5
+     ]
+    ],
+    "I": [
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "mode": "EI",
+   "params": {
+    "rule": "E rectangular +1.5 Hz on [0.5, 1) s, I Gaussian 0.5 Hz at 1.5 s, E raised cosine 0.4 Hz at 3 Hz from 2 s (evoked probe)"
+   },
+   "summary": {
+    "channels": 7,
+    "onsets_s": [
+     0.0,
+     0.5,
+     1.0,
+     1.48,
+     2.0
+    ],
+    "u_E_mean_hz": 2.8875,
+    "u_E_range_hz": [
+     2.5,
+     4.0
+    ],
+    "u_I_mean_hz": 0.017233,
+    "u_I_range_hz": [
+     0.0,
+     0.5
+    ]
+   }
+  },
+  "start_x1": [
+   4.7334140625000005,
+   16.2183125,
+   23.664393418337824
+  ],
+  "start_rule": "1 s past-only start of the sealed comparison: E and I rates averaged over the last second of the 6 s preparation, W at the 6 s edge, trial means (panel x0_1s)",
+  "time_origin": "forecast time 0 = end of the 6 s preparation",
+  "bins": "800 bin averages of 5 ms over [0, 4) s",
+  "channels": [
+   "nu_E",
+   "nu_I",
+   "W"
+  ],
+  "units": [
+   "Hz",
+   "Hz",
+   "pA"
+  ]
+ },
+ "integration": {
+  "function": "mesoreduce.analysis.correlated_input_response.run (production rk4_bin_averages per 5 ms bin), as b10ws_compare.arm_job for the sealed C / G context forecasts",
+  "drive": "mesoreduce.analysis.b10ws_inputs.relative_spec(history)",
+  "step_s": 0.0005,
+  "closure_time_s": 0.005
+ },
+ "run": {
+  "status": "completed",
+  "run_status": "completed",
+  "stop": null,
+  "stop_class": null,
+  "valid_bins": 800,
+  "valid_until_s": 4.0,
+  "support_events": [
+   {
+    "flag": "calibration_support_exit",
+    "kind": "exit",
+    "time_s": 0.0,
+    "bracket_s": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "flag": "moment_support_exit",
+    "kind": "exit",
+    "time_s": 0.0,
+    "bracket_s": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "flag": "calibration_support_exit",
+    "kind": "re_entry",
+    "time_s": 0.5
+   },
+   {
+    "flag": "calibration_support_exit",
+    "kind": "exit",
+    "time_s": 0.501,
+    "bracket_s": [
+     0.5005,
+     0.501
+    ]
+   },
+   {
+    "flag": "calibration_support_exit",
+    "kind": "re_entry",
+    "time_s": 1.0035
+   },
+   {
+    "flag": "calibration_support_exit",
+    "kind": "exit",
+    "time_s": 1.0115,
+    "bracket_s": [
+     1.0110000000000001,
+     1.0115
+    ]
+   },
+   {
+    "flag": "calibration_support_exit",
+    "kind": "re_entry",
+    "time_s": 1.4965
+   },
+   {
+    "flag": "calibration_support_exit",
+    "kind": "exit",
+    "time_s": 1.5045,
+    "bracket_s": [
+     1.504,
+     1.5045
+    ]
+   },
+   {
+    "flag": "statistics_map_support_exit",
+    "kind": "exit",
+    "time_s": 4.0,
+    "bracket_s": [
+     3.9995,
+     4.0
+    ]
+   }
+  ],
+  "time_outside_s": {
+   "statistics_map_support_exit": 0.0,
+   "calibration_support_exit": 3.9829999999999997,
+   "moment_support_exit": 4.0
+  },
+  "outside_at_end": {
+   "statistics_map_support_exit": true,
+   "calibration_support_exit": true,
+   "moment_support_exit": true
+  },
+  "max_distance_outside": {
+   "map": 1.1876844916521505,
+   "calibration": 0.018177476151786907
+  },
+  "accepted_states": 8001,
+  "closure_time_s": 0.005,
+  "step_s": 0.0005,
+  "start": [
+   4.7334140625000005,
+   16.2183125,
+   23.664393418337824
+  ],
+  "policy": "declared_domain",
+  "integrator": "first_order.rk4_bin_averages per 5 ms bin (production), the policy's flags at every RK stage, MF1 conditions at every accepted state",
+  "wall_s": 135.93030910007656,
+  "declared_domain": {
+   "accepted_states": 8001,
+   "populations": {
+    "E": {
+     "evaluations": 8001,
+     "calibration_support_exit": {
+      "intervals_s": [
+       [
+        0.0,
+        0.5
+       ],
+       [
+        0.501,
+        1.0035
+       ],
+       [
+        1.0115,
+        1.4965
+       ],
+       [
+        1.5045,
+        4.0
+       ]
+      ],
+      "time_outside_s": 3.9829999999999997,
+      "fraction_outside": 0.995750531183602
+     },
+     "moment_support_exit": {
+      "intervals_s": [
+       [
+        0.0,
+        4.0
+       ]
+      ],
+      "time_outside_s": 4.0,
+      "fraction_outside": 1.0
+     },
+     "statistics_map_support_exit": {
+      "intervals_s": [],
+      "time_outside_s": 0.0,
+      "fraction_outside": 0.0
+     },
+     "inside_intervals_s": [],
+     "max_map_distance": 0.0,
+     "max_calibration_excess": 2.473291431205812e-05,
+     "min_within_radius": null,
+     "max_domain_excess": 0.0,
+     "affected_checks": []
+    },
+    "I": {
+     "evaluations": 8001,
+     "calibration_support_exit": {
+      "intervals_s": [],
+      "time_outside_s": 0.0,
+      "fraction_outside": 0.0
+     },
+     "moment_support_exit": {
+      "intervals_s": [
+       [
+        0.0,
+        4.0
+       ]
+      ],
+      "time_outside_s": 4.0,
+      "fraction_outside": 1.0
+     },
+     "statistics_map_support_exit": {
+      "intervals_s": [],
+      "time_outside_s": 0.0,
+      "fraction_outside": 0.0
+     },
+     "inside_intervals_s": [],
+     "max_map_distance": 0.0,
+     "max_calibration_excess": 0.0,
+     "min_within_radius": null,
+     "max_domain_excess": 0.0,
+     "affected_checks": []
+    }
+   },
+   "boxes_sha256": "c80d0d10208246b7a9749fc22ae28295bd9e262a979441bd1db1d8e701f95899"
+  },
+  "n_breakpoints": 5773,
+  "grid": {
+   "t_start": 0.0,
+   "t_end": 4.0,
+   "dt": 0.0001,
+   "coarse_dt": 0.005
+  }
+ },
+ "checks": {
+  "same_case_as_companion": {
+   "history": true,
+   "start": true,
+   "case_index": true
+  },
+  "A_reproduces_retained_forecast": {
+   "case": "b10/g71/oscillatory (ADR0030 development, retained)",
+   "retained_run": "data/processed/calibrations/moment_response_calibration_v1/development/runs/curve-Moment_joint_declared_domain-b10-g71-oscillatory-h500us",
+   "valid_bins": [
+    800,
+    800
+   ],
+   "max_abs_difference": 0.0,
+   "bitwise_equal": true,
+   "same_support_events": true,
+   "same_time_outside_s": true,
+   "same_identity": true,
+   "spec_template_equal": true
+  },
+  "B_probe_path_reproduces_bundled_C_G": {
+   "C": {
+    "run_status": "completed",
+    "valid_bins": 800,
+    "max_abs_difference_vs_bundled_continuation": 8.171241461241152e-14,
+    "max_abs_difference_vs_sealed_strict_prefix": 3.197442310920451e-14
+   },
+   "G": {
+    "run_status": "completed",
+    "valid_bins": 800,
+    "max_abs_difference_vs_bundled_continuation": 7.460698725481052e-14,
+    "max_abs_difference_vs_sealed_strict_prefix": 3.375077994860476e-14
+   }
+  }
+ },
+ "lab_checkout": {
+  "head": "86af284a0b9ec507a12f812aa9078cc5fb63f814",
+  "status_entries": 12,
+  "code": {
+   "src/mesoreduce/__init__.py": {
+    "sha256": "67026e40f1ee6b18e35ea046b0b6d83dffc0fc4d51bf9ce4a9f7b47a2d48e841",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/__init__.py": {
+    "sha256": "66fe5d98068bd6ce59a59e5ae29d0dc9df0fa2a3109c9edbcc95493ad475f7cf",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/b0_response_models.py": {
+    "sha256": "4b044abf0a3bdd86f9dd922885374476a34900f2c3c457e5fd2e915d44b3dc80",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/b10ws_compare.py": {
+    "sha256": "c5c3c0192783d0b1659c48663fae984c30041d72bc4ed07ab9b743c24232059d",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/b10ws_inputs.py": {
+    "sha256": "80d231f54717b8ae0678fd672e163f6885008302b95f8c636a0c9fc65f6ea60f",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/calibration_efficiency_newp.py": {
+    "sha256": "6b88ab7b580231096b4c4f76a344d2bc2147b5df3a6f82fd33fe8f12e41e4e00",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/calibration_efficiency_rollouts.py": {
+    "sha256": "cc51bdf9c11cb3fa1bcada33bb9fdc896fa26d337073a27330f75edaeb0e1493",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/correlated_input.py": {
+    "sha256": "acff40a4c17f2127c514f7b4cde261b7fad5c417a1c3f5931062f8ed15eb1fca",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/correlated_input_calibration.py": {
+    "sha256": "3f1c4a03b7e82c9081539cf21eb2776d5f309672d919e3ebfc7e803da76eb43f",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/correlated_input_map.py": {
+    "sha256": "198abde917a51f56df6b8609e6f10648cfc1612ce462ddacfbec8f1e3761899a",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/correlated_input_response.py": {
+    "sha256": "34a04c5e62bbfcc81b8c0288094c31244752f0d241dae8138f4fe534084f07be",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/joint_response_law.py": {
+    "sha256": "34e310c5a93c43c565f05148bf0aa894257f18f2fc2d8a90cba269f187952f36",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/lean_response_policy.py": {
+    "sha256": "78152e2d725f3be2bce3d75e1ef2a19311e570b637c55b669a509fd65d9550a9",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/mf1_input_calibration.py": {
+    "sha256": "b5b3a15b481b1e6fd1d43b81b9ced47180c0072fb2806d8f91bb2ba85bee1023",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/mf1_input_calibration_cells.py": {
+    "sha256": "2719b0a02a5887512f45edeb636ad1b45bc7c69af70ae0e9e21b32f543e8de68",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/mf1_input_calibration_snn.py": {
+    "sha256": "1392bc07cb29def118024480d60057cb7ba7e62c7bcd80c8f383abec97120e7c",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/moment_response_cells.py": {
+    "sha256": "88eb4b373db97e19aa78bbd02b8746eb9670b056fa893233e314e692c74a0521",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/moment_response_model.py": {
+    "sha256": "0171deefca0ffe210cbe587564daa947b369a039709615b180740eb74dc8b410",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/moment_response_spectra.py": {
+    "sha256": "003db00ad100c05976c8a9af5f1ac30fe94ee0d8cce734199192e0d2c813cc42",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/operating_point.py": {
+    "sha256": "8d129b26b871e1f74caf51e700439710b6fa2d02ae7f9d2c57caf56c8d87e5fe",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/parent_pilot.py": {
+    "sha256": "5ad38c366f9f05f7ac06a1a936a5fa2211ce0def9497450ee800b1d14f295cb6",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/regimes.py": {
+    "sha256": "33aecd59da6c4f19bd0b4ce242852c868306d096da877a79f7efa6a77228dd1e",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/source_calibration.py": {
+    "sha256": "5eb0382976021db614673fc78b16e1e30e2c1c142fc529b8137a46e3a3aa6eff",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/source_effective_response.py": {
+    "sha256": "5cd074f83251fa96c59c4450a15bfae9cd8b930be6603fba2bfa4ff57d69a942",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/source_mf1_control.py": {
+    "sha256": "a2a9a52eae43f3b4bdee7f8b83eac2f47814e13c8687d7106d73628741783bc8",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/stage_journal.py": {
+    "sha256": "def017f69634e978fcc57ad93e850efb72b5fd83d43b931f2582e7effe54e2e7",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/statistics.py": {
+    "sha256": "8592b521ff07acd78da5379c0881216f9bf43155503efb6d7532363e5b19e2a9",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/tf_capacity_cells.py": {
+    "sha256": "5160d5a9abddf27d3afc64be2683288c5b846a9e4948ae363b511a433bc28c29",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/tf_capacity_network.py": {
+    "sha256": "373b7984ac5c0551dfc35b8488360c1e1f981a6027695e99f373876b82ec1d9c",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/tf_pipeline_cells.py": {
+    "sha256": "582f14d2e4e789b9393b9bffa2b18d2f709ccc6e3592c6d7b992129f17d22ba3",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/tf_pipeline_mf.py": {
+    "sha256": "ebca2c3d46943857307ed434d5c773ec3d6259a809f07e4355575dc62d687160",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/tf_stationary_members.py": {
+    "sha256": "f54d500ea21ee2af7a5f671058180c000fbbc6f3e89b74ffa3371f25cd62d0f7",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/tf_stationary_science.py": {
+    "sha256": "a3454d54bc06bb3ed024ee43be6cf9450ae0a4d4042fcde8f1ddb195a71eb53d",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/analysis/visual_benchmark.py": {
+    "sha256": "65209c14dfa667a9b0b09a27ebc64284cf042fb4872e6bb2e9259c819b3bafbb",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/__init__.py": {
+    "sha256": "659d4c0479078984afe623d3d56851c60a5f49c8dcfc70b4aeba9f35819bb42d",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/config.py": {
+    "sha256": "247ccf7e0e4b878e7ee2315bfc42a32673c55765fec1c39c4ba3308b1829e2fd",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/inputs.py": {
+    "sha256": "8ac91ca010f8d7e59d65f511274f329628120dfe733a129d3a726281c89e31d6",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/parameters.py": {
+    "sha256": "0fbd3c8be3ed54aa17320f303f0aac6ea2d6aae64257e2a32fc042fc1ef91bb2",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/placeholders.py": {
+    "sha256": "61e8b3eaf94cad90ba4daf030f4c03f108197a1404a9d0028ea958bb2ddc55ef",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/protocols.py": {
+    "sha256": "1902f76e33eb86a535e0182ec8dac14f85d4bb92f04457b69e814fd7e81fcc9f",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/results.py": {
+    "sha256": "4b0208d775ef8c2612beaf5fe56b048d4a1235c94acfa7df79970eba8ed0dede",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/seeds.py": {
+    "sha256": "bc8cee01aad705fae438f08f5c4c2786c67ab96c275a703da5f5335c42513661",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/state.py": {
+    "sha256": "bdce188955f7cfc11947a28e8a34186111fbadd65431ba272cee7754a1baf6e2",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/core/status.py": {
+    "sha256": "7bf9582b7c082d12b0f75386f0f5e4ff8cc0c317fc16eb9e72bc3965749abe4e",
+    "differs_from_head": true
+   },
+   "src/mesoreduce/core/timegrid.py": {
+    "sha256": "2f91cf7de22ef365a68a1b66a26bdc6d3f4ef0458892b61a0a19ecdbf4eed719",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/__init__.py": {
+    "sha256": "a9c177b510f6d00cee8746b3afe04d07ba409056df31e2e373650c89869631a5",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/closure_diagnostics.py": {
+    "sha256": "60020165d4911b99256a1f3269d880210e35626d038f8eb9758d1b1fa3bdf7fa",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/conditional_calibration.py": {
+    "sha256": "a5444d5d5bbbe4b0aed040f1f37c24ac67f64de709e863e488b9eee2b7339436",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/effective_transfer.py": {
+    "sha256": "d81f8f677c042afb83e0c154a4d69525c4613bf398488bcb8e1bf42cdd380dd4",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/first_order.py": {
+    "sha256": "08a7b41ffcef844eb0fda2a39f0b75cb4611d929a7310c488302545dfcad73d0",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/input_statistics_mf1.py": {
+    "sha256": "2859a5ca59091ef78c6b1725752e9f076a5c745552082f68b203c7fdbcf4fde9",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/mapping.py": {
+    "sha256": "ffd366949bc28b80e90904f6a13cbffb03881852a0820d3100fb843112a4b854",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/neural_transfer.py": {
+    "sha256": "418a1b5d11d4213e7bde75f2f81b43a89ee28c9e88d0b7ccfbad9ec2c68b7064",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/parent_preparation.py": {
+    "sha256": "b807d9bf8657aeec07759e6e5780d48df3c50c7c7653517abb8a52b715713df6",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/second_order.py": {
+    "sha256": "91002e095096863b355d66bc01fc3dd9d196a164c9cb8b65f1b8c62c6b383991",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/smooth_threshold.py": {
+    "sha256": "709e87eac47738bc3d81e09db160966a11b8c7a8581313acb6738a7b0c61ec38",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/mechanistic_mean_fields/transfer_function.py": {
+    "sha256": "03bc1dc6a6c69179b2f0739601028018a875285f11c85b8889b9e47fb000fd0d",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/snn_reference/__init__.py": {
+    "sha256": "cb6a4f997b12768146a7bd4b89fc21bf339d68e949f96a3bb2f1b6727edf8f5e",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/snn_reference/base.py": {
+    "sha256": "58fbf980acc16e6a4fdb7e0a38ab8ed0138021ad67589159d3f5cc29f72a6155",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/snn_reference/connectivity.py": {
+    "sha256": "76f104e5ea99144e25f559536c93192f8d7138175b342c145edd29ca616ed8e7",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/snn_reference/neurons.py": {
+    "sha256": "63a4118a9024c58c1bd61d5a36197176693bbc091a565fbdefee0723c857d54c",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/snn_reference/projection.py": {
+    "sha256": "4c1f74197f037c2d7613a829afb37ab858de42ec203d8984fa705a87af96704b",
+    "differs_from_head": false
+   },
+   "src/mesoreduce/snn_reference/rsfs_adex.py": {
+    "sha256": "4337027ebf16350736bd5e3a4ed09c69100b6b1c2001a2b4787b439030410a14",
+    "differs_from_head": true
+   }
+  },
+  "note": "modules imported by the J run, with SHA-256; 'differs_from_head' marks uncommitted changes of the lab checkout at the time of the run"
+ },
+ "regenerate": "maintainer extraction script tools/extract_inputs_joint_g111.py (not shipped; needs the lab checkout): rebuilds the model from the frozen records above and integrates this case"
+}

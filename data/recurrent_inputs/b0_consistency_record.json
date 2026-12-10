@@ -1,0 +1,1179 @@
+{
+ "study": "fs_response_input_law_v1 (ADR0027), consistency stage",
+ "matrix": {
+  "th_nn": {
+   "RS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.041917473516061815,
+     "se_hz": 0.027645840716947423,
+     "rmse_hz": 0.0843037493151849,
+     "measured_se_median_hz": 0.07608582302580705,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 1.9840590889839382,
+     "se_hz": 0.44760556319573813,
+     "rmse_hz": 2.310615859463921,
+     "measured_se_median_hz": 0.054411826489053475,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -0.4756513811201776,
+      "se_hz": 0.008040763748783491,
+      "rmse_hz": 0.47666974372880927,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -0.45149885559351893,
+      "se_hz": 0.03315820643163931,
+      "rmse_hz": 0.4539274720809302,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.43916966883822867,
+      "se_hz": 0.03389652370457716,
+      "rmse_hz": 0.4417781645418766,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": -0.5559063342562486,
+      "se_hz": 0.08550333390367043,
+      "rmse_hz": 0.5816142475049852,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     },
+     "b10": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": 0.5178493474681269,
+      "se_hz": 0.04094085243168419,
+      "rmse_hz": 0.5242829009842841,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     }
+    }
+   },
+   "FS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.02795498043520106,
+     "se_hz": 0.04363640666218636,
+     "rmse_hz": 0.11878734291096163,
+     "measured_se_median_hz": 0.13667605164728636,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 3.4460684570647984,
+     "se_hz": 0.5498460230307496,
+     "rmse_hz": 3.740548402851657,
+     "measured_se_median_hz": 0.12352462396350272,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -0.09978143198833256,
+      "se_hz": 0.07205817686400594,
+      "rmse_hz": 0.2963815901234549,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -0.07336286945320698,
+      "se_hz": 0.16707447978062434,
+      "rmse_hz": 0.24740629378077836,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.20095613311948787,
+      "se_hz": 0.10711504905451005,
+      "rmse_hz": 0.2516557865542486,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": -1.149187333052888,
+      "se_hz": 0.14538907975401283,
+      "rmse_hz": 1.1854043464135282,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     },
+     "b10": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": 1.0889757172819576,
+      "se_hz": 0.06693915556483841,
+      "rmse_hz": 1.0971743321007326,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     }
+    }
+   }
+  },
+  "fit20_w0": {
+   "RS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.10585743651890794,
+     "se_hz": 0.146064894672329,
+     "rmse_hz": 0.4006874980029007,
+     "measured_se_median_hz": 0.07608582302580705,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 1.9201191259810921,
+     "se_hz": 0.537894923690189,
+     "rmse_hz": 2.3900155021422167,
+     "measured_se_median_hz": 0.054411826489053475,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -0.5790176257791473,
+      "se_hz": 0.00994719344081902,
+      "rmse_hz": 0.5802978638795396,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -0.5503731214078437,
+      "se_hz": 0.03999224406840598,
+      "rmse_hz": 0.5532714812273147,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.39040752306890614,
+      "se_hz": 0.041528116936866484,
+      "rmse_hz": 0.39480020651139813,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": -1.4617059361473748,
+      "se_hz": 0.08550333390367047,
+      "rmse_hz": 1.4716750742616536,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     },
+     "b10": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": -0.09402399510248131,
+      "se_hz": 0.040941021222170006,
+      "rmse_hz": 0.12468031332126227,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     }
+    }
+   },
+   "FS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 1.6237438111628326,
+     "se_hz": 1.189225816787284,
+     "rmse_hz": 3.540670878164657,
+     "measured_se_median_hz": 0.13667605164728636,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 5.097767248662832,
+     "se_hz": 1.5645913959583788,
+     "rmse_hz": 6.566799416434793,
+     "measured_se_median_hz": 0.12352462396350272,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": 2.724265515615394,
+      "se_hz": 0.14350275486203348,
+      "rmse_hz": 2.7803809468067686,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 2.7568072599812425,
+      "se_hz": 0.3281585863162591,
+      "rmse_hz": 2.7955969638400058,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 1.7264706570809214,
+      "se_hz": 0.18303601993306498,
+      "rmse_hz": 1.7457678250406907,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": -2.7913304637767475,
+      "se_hz": 0.14538907975401302,
+      "rmse_hz": 2.8064350511021963,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     },
+     "b10": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": -0.0487929011994868,
+      "se_hz": 0.0669396603127315,
+      "rmse_hz": 0.1424935777450984,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     }
+    }
+   }
+  },
+  "tvbsim_default": {
+   "RS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.18586236593802707,
+     "se_hz": 0.08141811587004166,
+     "rmse_hz": 0.2845121899231627,
+     "measured_se_median_hz": 0.07608582302580705,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 1.840114196561973,
+     "se_hz": 0.5293768252422483,
+     "rmse_hz": 2.3125092471412625,
+     "measured_se_median_hz": 0.054411826489053475,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -0.3199120057978489,
+      "se_hz": 0.00859273324952966,
+      "rmse_hz": 0.32163833326279145,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -0.29710934326141264,
+      "se_hz": 0.03286119265485841,
+      "rmse_hz": 0.3007219277316294,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.35933027979042337,
+      "se_hz": 0.035264998025404795,
+      "rmse_hz": 0.3627747099037191,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": 0.08096825468498117,
+      "se_hz": 0.08550333390367042,
+      "rmse_hz": 0.18920660321802246,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     },
+     "b10": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": 1.2449832136746717,
+      "se_hz": 0.04094110564664197,
+      "rmse_hz": 1.247672993559607,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     }
+    }
+   },
+   "FS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -1.1482767110286267,
+     "se_hz": 0.15281643885749008,
+     "rmse_hz": 1.217378106007462,
+     "measured_se_median_hz": 0.13667605164728636,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 2.3257467264713725,
+     "se_hz": 0.6867284529762882,
+     "rmse_hz": 2.9513165896905655,
+     "measured_se_median_hz": 0.12352462396350272,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -0.7495100255881522,
+      "se_hz": 0.08847124767582286,
+      "rmse_hz": 0.824119350238122,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -0.7349052125965692,
+      "se_hz": 0.20146999441705862,
+      "rmse_hz": 0.7882042811368305,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -1.3725678959521097,
+      "se_hz": 0.09851614884391897,
+      "rmse_hz": 1.3796207783896541,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": 0.0234322753474689,
+      "se_hz": 0.14538907975401283,
+      "rmse_hz": 0.2917207733001447,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     },
+     "b10": {
+      "n": 5,
+      "undefined": 0,
+      "bias_hz": 2.373531568421547,
+      "se_hz": 0.06693974623330472,
+      "rmse_hz": 2.3773043189286405,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": []
+     }
+    }
+   }
+  },
+  "C_alpha_one": {
+   "RS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.009165402807153361,
+     "se_hz": 0.042421771645441905,
+     "rmse_hz": 0.11261106329035131,
+     "measured_se_median_hz": 0.07608582302580705,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 1.2468036851214719,
+     "se_hz": 0.2955514004872867,
+     "rmse_hz": 1.471724784578441,
+     "measured_se_median_hz": 0.054411826489053475,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -1.6360095379653399,
+      "se_hz": 0.00766408849053187,
+      "rmse_hz": 1.6362787910681436,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -1.6128797689160521,
+      "se_hz": 0.031372723665338574,
+      "rmse_hz": 1.6134898960201336,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -0.5436911343456664,
+      "se_hz": 0.029886655626930634,
+      "rmse_hz": 0.5453315266287132,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 2,
+      "undefined": 0,
+      "bias_hz": -1.0526026173424383,
+      "se_hz": 0.1920664062499999,
+      "rmse_hz": 1.069982137442463,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": [
+       "ADR0024 g73-75: b0/g73 (provider not scored)",
+       "ADR0024 g73-75: b0/g74 (provider not scored)",
+       "ADR0024 g73-75: b0/g75 (provider not scored)"
+      ]
+     },
+     "b10": {
+      "n": 2,
+      "undefined": 0,
+      "bias_hz": 0.08398725299785684,
+      "se_hz": 0.11318538587796302,
+      "rmse_hz": 0.1409425068688272,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": [
+       "ADR0024 g73-75: b10/g73 (provider not scored)",
+       "ADR0024 g73-75: b10/g74 (provider not scored)",
+       "ADR0024 g73-75: b10/g75 (provider not scored)"
+      ]
+     }
+    }
+   },
+   "FS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 0.05314408734161935,
+     "se_hz": 0.07294241801485418,
+     "rmse_hz": 0.20017109791463333,
+     "measured_se_median_hz": 0.13667605164728636,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 2.1328534072863166,
+     "se_hz": 0.3539427031954332,
+     "rmse_hz": 2.3293758213285125,
+     "measured_se_median_hz": 0.12352462396350272,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -1.9909912965254632,
+      "se_hz": 0.0653015603414058,
+      "rmse_hz": 2.0069904707261266,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -1.9652183436226238,
+      "se_hz": 0.1519146110755239,
+      "rmse_hz": 1.976926714935914,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -1.4498461408785068,
+      "se_hz": 0.09840917460829955,
+      "rmse_hz": 1.4565104062499767,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 2,
+      "undefined": 0,
+      "bias_hz": -2.480418680824708,
+      "se_hz": 0.32781250000000045,
+      "rmse_hz": 2.5019867840059495,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": [
+       "ADR0024 g73-75: b0/g73 (provider not scored)",
+       "ADR0024 g73-75: b0/g74 (provider not scored)",
+       "ADR0024 g73-75: b0/g75 (provider not scored)"
+      ]
+     },
+     "b10": {
+      "n": 2,
+      "undefined": 0,
+      "bias_hz": -0.10474126825856539,
+      "se_hz": 0.18769929051608183,
+      "rmse_hz": 0.21494593956772773,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": [
+       "ADR0024 g73-75: b10/g73 (provider not scored)",
+       "ADR0024 g73-75: b10/g74 (provider not scored)",
+       "ADR0024 g73-75: b10/g75 (provider not scored)"
+      ]
+     }
+    }
+   }
+  },
+  "G_alpha_one": {
+   "RS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.014619270071843216,
+     "se_hz": 0.029229191211961988,
+     "rmse_hz": 0.07870287408838095,
+     "measured_se_median_hz": 0.07608582302580705,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 1.0268754381336107,
+     "se_hz": 0.2237764758448837,
+     "rmse_hz": 1.1853288756429523,
+     "measured_se_median_hz": 0.054411826489053475,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -2.062096753595906,
+      "se_hz": 0.007594424382828986,
+      "rmse_hz": 2.062306512237299,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -2.0404662384913297,
+      "se_hz": 0.02974376653964953,
+      "rmse_hz": 2.040899765720719,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -0.8129109324014999,
+      "se_hz": 0.02819935301569288,
+      "rmse_hz": 0.81388856180615,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 2,
+      "undefined": 0,
+      "bias_hz": -1.000032692453336,
+      "se_hz": 0.1920664062499999,
+      "rmse_hz": 1.01830982043053,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": [
+       "ADR0024 g73-75: b0/g73 (provider not scored)",
+       "ADR0024 g73-75: b0/g74 (provider not scored)",
+       "ADR0024 g73-75: b0/g75 (provider not scored)"
+      ]
+     },
+     "b10": {
+      "n": 2,
+      "undefined": 0,
+      "bias_hz": 0.2415508117985307,
+      "se_hz": 0.11318591016512694,
+      "rmse_hz": 0.266754278204563,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": [
+       "ADR0024 g73-75: b10/g73 (provider not scored)",
+       "ADR0024 g73-75: b10/g74 (provider not scored)",
+       "ADR0024 g73-75: b10/g75 (provider not scored)"
+      ]
+     }
+    }
+   },
+   "FS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 0.11882621604546428,
+     "se_hz": 0.10857543815591757,
+     "rmse_hz": 0.3108698280871428,
+     "measured_se_median_hz": 0.13667605164728636,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 1.3850851260525485,
+     "se_hz": 0.20771157428942155,
+     "rmse_hz": 1.4901239858040447,
+     "measured_se_median_hz": 0.12352462396350272,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -3.1915105442025347,
+      "se_hz": 0.06937556275370702,
+      "rmse_hz": 3.2028009748291986,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -3.1681516866069956,
+      "se_hz": 0.1603842899129459,
+      "rmse_hz": 3.1762605923085894,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -2.5563199729165835,
+      "se_hz": 0.09622800744241064,
+      "rmse_hz": 2.5599397381119964,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "b0": {
+      "n": 2,
+      "undefined": 0,
+      "bias_hz": -2.567242077314758,
+      "se_hz": 0.3278124999999998,
+      "rmse_hz": 2.5880867293604446,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": [
+       "ADR0024 g73-75: b0/g73 (provider not scored)",
+       "ADR0024 g73-75: b0/g74 (provider not scored)",
+       "ADR0024 g73-75: b0/g75 (provider not scored)"
+      ]
+     },
+     "b10": {
+      "n": 2,
+      "undefined": 0,
+      "bias_hz": 0.04518371808071192,
+      "se_hz": 0.18770017837111047,
+      "rmse_hz": 0.19306197279667464,
+      "source": "retained late-window bias (same provenance); undefined = strict run stopped before the late window",
+      "not_scored": [
+       "ADR0024 g73-75: b10/g73 (provider not scored)",
+       "ADR0024 g73-75: b10/g74 (provider not scored)",
+       "ADR0024 g73-75: b10/g75 (provider not scored)"
+      ]
+     }
+    }
+   }
+  },
+  "C2": {
+   "RS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.07706667587279387,
+     "se_hz": 0.05197347524359761,
+     "rmse_hz": 0.15763238065943258,
+     "measured_se_median_hz": 0.07608582302580705,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 0.7601178905676407,
+     "se_hz": 0.176166354078773,
+     "rmse_hz": 0.891639668098528,
+     "measured_se_median_hz": 0.054411826489053475,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": 0.9553005089153144,
+      "se_hz": 0.014957430518289546,
+      "rmse_hz": 0.9570553449249948,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.9719577002163167,
+      "se_hz": 0.039560361585807564,
+      "rmse_hz": 0.9735665439133531,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 1.051546566053216,
+      "se_hz": 0.03365222192016399,
+      "rmse_hz": 1.052622973651363,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "status": "N/A: not run (gate failed)"
+    }
+   },
+   "FS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.005732623046502905,
+     "se_hz": 0.07788461932874616,
+     "rmse_hz": 0.20614305824567364,
+     "measured_se_median_hz": 0.13667605164728636,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 1.560827606669642,
+     "se_hz": 0.2604854714494407,
+     "rmse_hz": 1.7062097126659854,
+     "measured_se_median_hz": 0.12352462396350272,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": 1.195259933428695,
+      "se_hz": 0.07847732557010084,
+      "rmse_hz": 1.2332990991197157,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 1.2124269281403386,
+      "se_hz": 0.17935659860466757,
+      "rmse_hz": 1.2386753549683183,
+      "flags": [
+       "calibration_support_exit"
+      ],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.6172377561093292,
+      "se_hz": 0.10269721701685149,
+      "rmse_hz": 0.6340945389552668,
+      "flags": [
+       "calibration_support_exit"
+      ],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "status": "N/A: not run (gate failed)"
+    }
+   }
+  },
+  "G2": {
+   "RS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.01588157481047217,
+     "se_hz": 0.03345469745128001,
+     "rmse_hz": 0.08992631366489673,
+     "measured_se_median_hz": 0.07608582302580705,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.09063761802245573,
+     "se_hz": 0.049701767524117445,
+     "rmse_hz": 0.15970922849332944,
+     "measured_se_median_hz": 0.054411826489053475,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -0.21610264443860772,
+      "se_hz": 0.013563950460545983,
+      "rmse_hz": 0.22239618750059878,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -0.19984727380078926,
+      "se_hz": 0.03658856048846913,
+      "rmse_hz": 0.20643734730625743,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.21780865830752769,
+      "se_hz": 0.03099738895537144,
+      "rmse_hz": 0.2221762540818134,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "status": "N/A: not run (gate failed)"
+    }
+   },
+   "FS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 0.14935007322793137,
+     "se_hz": 0.06791294628753876,
+     "rmse_hz": 0.23364636159668167,
+     "measured_se_median_hz": 0.13667605164728636,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 0.6356108563936282,
+     "se_hz": 0.21049648586499584,
+     "rmse_hz": 0.8450813893915948,
+     "measured_se_median_hz": 0.12352462396350272,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": 1.0529158400258076,
+      "se_hz": 0.09232979580729168,
+      "rmse_hz": 1.1119818497100098,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 1.0662922371933827,
+      "se_hz": 0.2099423606032497,
+      "rmse_hz": 1.1068562348607875,
+      "flags": [
+       "calibration_support_exit"
+      ],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.1156216289344106,
+      "se_hz": 0.10782411361944229,
+      "rmse_hz": 0.19136467812290578,
+      "flags": [
+       "calibration_support_exit"
+      ],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "status": "N/A: not run (gate failed)"
+    }
+   }
+  },
+  "selected": {
+   "RS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.01588157481047217,
+     "se_hz": 0.03345469745128001,
+     "rmse_hz": 0.08992631366489673,
+     "measured_se_median_hz": 0.07608582302580705,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.09063761802245573,
+     "se_hz": 0.049701767524117445,
+     "rmse_hz": 0.15970922849332944,
+     "measured_se_median_hz": 0.054411826489053475,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": -0.21610264443860772,
+      "se_hz": 0.013563950460545983,
+      "rmse_hz": 0.22239618750059878,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": -0.19984727380078926,
+      "se_hz": 0.03658856048846913,
+      "rmse_hz": 0.20643734730625743,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.21780865830752769,
+      "se_hz": 0.03099738895537144,
+      "rmse_hz": 0.2221762540818134,
+      "flags": [],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "status": "N/A: not run (gate failed)"
+    }
+   },
+   "FS": {
+    "independent_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": -0.005732623046502905,
+     "se_hz": 0.07788461932874616,
+     "rmse_hz": 0.20614305824567364,
+     "measured_se_median_hz": 0.13667605164728636,
+     "exposure": "new common subset (never fitted)"
+    },
+    "network_cells": {
+     "n": 8,
+     "undefined": 0,
+     "bias_hz": 1.560827606669642,
+     "se_hz": 0.2604854714494407,
+     "rmse_hz": 1.7062097126659854,
+     "measured_se_median_hz": 0.12352462396350272,
+     "exposure": "new common subset (never fitted)"
+    },
+    "open_loop": {
+     "b0_parents": {
+      "n": 16,
+      "undefined": 0,
+      "bias_hz": 1.195259933428695,
+      "se_hz": 0.07847732557010084,
+      "rmse_hz": 1.2332990991197157,
+      "exposure": "16 ADR0026 parents"
+     },
+     "b0": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 1.2124269281403386,
+      "se_hz": 0.17935659860466757,
+      "rmse_hz": 1.2386753549683183,
+      "flags": [
+       "calibration_support_exit"
+      ],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     },
+     "b10": {
+      "n": 3,
+      "undefined": 0,
+      "bias_hz": 0.6172377561093292,
+      "se_hz": 0.10269721701685149,
+      "rmse_hz": 0.6340945389552668,
+      "flags": [
+       "calibration_support_exit"
+      ],
+      "exposure": "ADR0024 graphs 73-75 (exposed)"
+     }
+    },
+    "forecast": {
+     "status": "N/A: not run (gate failed)"
+    }
+   }
+  }
+ },
+ "providers": {
+  "th_nn": {
+   "factorial": "control-th_nn",
+   "forecast_label": "th_nn MF1"
+  },
+  "fit20_w0": {
+   "factorial": "control-fit20_w0",
+   "forecast_label": "FIT20 MF1"
+  },
+  "tvbsim_default": {
+   "factorial": "control-tvbsim_default",
+   "forecast_label": "TVBSim default MF1"
+  },
+  "C_alpha_one": {
+   "factorial": "parent-C-alpha_one",
+   "forecast_label": "C (alpha=1) [strict]"
+  },
+  "G_alpha_one": {
+   "factorial": "parent-G-alpha_one",
+   "forecast_label": "G (alpha=1) [strict]"
+  },
+  "C2": {
+   "factorial": "joint-C2-averaged-new-none",
+   "forecast_label": null
+  },
+  "G2": {
+   "factorial": "joint-G2-averaged-new-none",
+   "forecast_label": null
+  },
+  "selected": {
+   "factorial": "joint-GC-averaged-new-none",
+   "forecast_label": null
+  }
+ },
+ "labels": {
+  "providers": [
+   "th_nn",
+   "fit20_w0",
+   "C_alpha_one",
+   "G_alpha_one",
+   "C2",
+   "G2",
+   "selected"
+  ],
+  "columns": {
+   "independent_cells": "the common-subset independent-law conditions (8 RS + 8 FS): measured rate and each provider's prediction (th_nn / FIT20 / TVBSim see mean rates only; C / G / joint see the law)",
+   "network_cells": "the common-subset new-law conditions (network-like input)",
+   "open_loop": "F(recorded SNN state) - nu at the 16 b0 parents and per b at the ADR0024 measured states (never pooled across b)",
+   "forecast": "autonomous late-window error: retained ADR0024 / ADR0025 scores (controls) and this campaign's development / final rollouts (repair; N/A when not run)"
+  },
+  "labels": "n, uncertainty, exposure, coverage, physical units; FIT20 cell errors recomputed on the common subset (historical 10-14 Hz never quoted as universal); FIT20 original / full / subset cohorts distinguished; TVBSim unknown empirical coverage",
+  "costs": "data generation, fitting and inference costs from the recorded costs; no equal-budget or efficiency claim without a matched design"
+ },
+ "knockout_cell_effects": {
+  "RS": {
+   "regularity (new - old)": {
+    "pairs": 8,
+    "measured_mean_hz": -1.0736328125,
+    "measured_se_hz": 0.03374064320838465,
+    "predicted_C2_hz": -0.4047216976625886,
+    "predicted_G2_hz": -1.1259906691691735,
+    "predicted_selected_hz": -1.1259906691691735,
+    "predicted_th_nn_hz": 0.0,
+    "predicted_C_alpha_one_hz": 0.0,
+    "predicted_G_alpha_one_hz": 0.0
+   },
+   "pairing (new - pairing_off)": {
+    "pairs": 8,
+    "measured_mean_hz": -1.145703125,
+    "measured_se_hz": 0.03527145750597406,
+    "predicted_C2_hz": -0.7804886872955246,
+    "predicted_G2_hz": -1.328454462082076,
+    "predicted_selected_hz": -1.328454462082076,
+    "predicted_th_nn_hz": 0.0,
+    "predicted_C_alpha_one_hz": -0.8391898555927604,
+    "predicted_G_alpha_one_hz": -1.326164711457574
+   },
+   "network law (new - independent)": {
+    "pairs": 8,
+    "measured_mean_hz": -2.0259765625000004,
+    "measured_se_hz": 0.03623096385916677,
+    "predicted_C2_hz": -1.1887919960595656,
+    "predicted_G2_hz": -2.1007326057119835,
+    "predicted_selected_hz": -2.1007326057119835,
+    "predicted_th_nn_hz": 0.0,
+    "predicted_C_alpha_one_hz": -0.7700074745713748,
+    "predicted_G_alpha_one_hz": -0.9844818542945462
+   }
+  },
+  "FS": {
+   "regularity (new - old)": {
+    "pairs": 8,
+    "measured_mean_hz": -1.7572265625,
+    "measured_se_hz": 0.0680684934032301,
+    "predicted_C2_hz": -0.38737988105806576,
+    "predicted_G2_hz": -1.1527742736223177,
+    "predicted_selected_hz": -0.38737988105806576,
+    "predicted_th_nn_hz": 0.0,
+    "predicted_C_alpha_one_hz": 0.0,
+    "predicted_G_alpha_one_hz": 0.0
+   },
+   "pairing (new - pairing_off)": {
+    "pairs": 8,
+    "measured_mean_hz": -2.3056640625,
+    "measured_se_hz": 0.06722692133665058,
+    "predicted_C2_hz": -1.600644135051658,
+    "predicted_G2_hz": -2.38882583971865,
+    "predicted_selected_hz": -1.600644135051658,
+    "predicted_th_nn_hz": 0.0,
+    "predicted_C_alpha_one_hz": -1.506845088944273,
+    "predicted_G_alpha_one_hz": -2.808108815812259
+   },
+   "network law (new - independent)": {
+    "pairs": 8,
+    "measured_mean_hz": -3.4740234374999996,
+    "measured_se_hz": 0.06868617410230075,
+    "predicted_C2_hz": -1.9074632077838545,
+    "predicted_G2_hz": -2.9877626543343023,
+    "predicted_selected_hz": -1.9074632077838545,
+    "predicted_th_nn_hz": 0.0,
+    "predicted_C_alpha_one_hz": -1.3943141175553024,
+    "predicted_G_alpha_one_hz": -2.207764527492915
+   }
+  }
+ },
+ "selected": "GC",
+ "gate_passed": false,
+ "sign": "bias = predicted minus measured (cells), F(state) - nu (open loop), forecast minus SNN trial mean (late window [3, 4) s)"
+}

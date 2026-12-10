@@ -1,0 +1,239 @@
+{
+ "summary": {
+  "b100": {
+   "count_fano_e_L5": {
+    "mean": 1.0771252169345105,
+    "min": 1.0421254408728668,
+    "max": 1.153792410717382
+   },
+   "count_fano_e_L25": {
+    "mean": 1.191915512375116,
+    "min": 1.0128428752155554,
+    "max": 1.5576255367760896
+   },
+   "count_fano_e_L50": {
+    "mean": 1.2089761465071347,
+    "min": 0.9586288625273757,
+    "max": 1.805672856024994
+   },
+   "count_fano_e_L100": {
+    "mean": 1.1501148396028373,
+    "min": 0.8660006658917074,
+    "max": 1.9344339499501055
+   },
+   "covint_ratio_e_H25_adr0022": {
+    "mean": 1.252120173404355,
+    "min": 0.9597122084776579,
+    "max": 1.8976364294498451
+   },
+   "count_fano_i_L5": {
+    "mean": 0.917345481203506,
+    "min": 0.8182280094828887,
+    "max": 1.0237703833828535
+   },
+   "count_fano_i_L25": {
+    "mean": 0.8111652463808305,
+    "min": 0.6777971380805354,
+    "max": 1.02350031984753
+   },
+   "count_fano_i_L50": {
+    "mean": 0.8106759211598291,
+    "min": 0.6686292152617145,
+    "max": 1.0688588862895256
+   },
+   "count_fano_i_L100": {
+    "mean": 0.7964042332699943,
+    "min": 0.646749632580486,
+    "max": 1.1008117812767229
+   },
+   "covint_ratio_i_H25_adr0022": {
+    "mean": 0.8115500951563456,
+    "min": 0.6768297417690714,
+    "max": 1.0593698563027043
+   }
+  },
+  "b10": {
+   "count_fano_e_L5": {
+    "mean": 1.1404520774785583,
+    "min": 1.0420111917253883,
+    "max": 1.2643618696524168
+   },
+   "count_fano_e_L25": {
+    "mean": 1.2174033602286067,
+    "min": 0.9852233756047224,
+    "max": 1.6276927645024455
+   },
+   "count_fano_e_L50": {
+    "mean": 1.2122106722085724,
+    "min": 0.9764634731993105,
+    "max": 1.7802610942137025
+   },
+   "count_fano_e_L100": {
+    "mean": 1.1763472845567269,
+    "min": 0.926601800026535,
+    "max": 1.9770407747651224
+   },
+   "covint_ratio_e_H25_adr0022": {
+    "mean": 1.2374681449051932,
+    "min": 0.9979319111284907,
+    "max": 1.8430192592291046
+   },
+   "count_fano_i_L5": {
+    "mean": 0.8984616152773263,
+    "min": 0.7652847084388217,
+    "max": 1.0444422986960733
+   },
+   "count_fano_i_L25": {
+    "mean": 0.7842892245845877,
+    "min": 0.6084152705607535,
+    "max": 1.0446395050787505
+   },
+   "count_fano_i_L50": {
+    "mean": 0.783826177461119,
+    "min": 0.6177093835009624,
+    "max": 1.0810489214507981
+   },
+   "count_fano_i_L100": {
+    "mean": 0.7711658804629972,
+    "min": 0.6137049434008854,
+    "max": 1.153985032763097
+   },
+   "covint_ratio_i_H25_adr0022": {
+    "mean": 0.7900183073743352,
+    "min": 0.6198819479220947,
+    "max": 1.0906780888158494
+   }
+  }
+ },
+ "rule": "panel-level count Fano = 1 + sum_{|h|<L} (1 - |h|/L) excess(h) / (panel-mean recurrent rate dt), from the retained panel-weighted mean excess lag curves (ratio of panel means); the ADR0022 values are panel means of per-target rectangular ratios",
+ "count_fano_check": {
+  "law": {
+   "lambda_e": 1623.0,
+   "lambda_i": 915.0,
+   "lambda_rec_e": 623.0,
+   "lambda_rec_i": 915.0,
+   "c": 62.300000000000004,
+   "delay": 0.001,
+   "a_e": 0.3,
+   "a_i": 0.1,
+   "tau_c": 0.008,
+   "delay_z_i": 0.001
+  },
+  "rows": [
+   {
+    "population": "E",
+    "window_ms": 5.0,
+    "count_fano_exact": 1.0715307084856163,
+    "count_fano_direct": 1.069626818948349,
+    "count_fano_direct_se": 0.00428112155166553,
+    "rectangular_integral_ratio": 1.1305673091518564
+   },
+   {
+    "population": "I",
+    "window_ms": 5.0,
+    "count_fano_exact": 1.0326045985077492,
+    "count_fano_direct": 1.0344717734771591,
+    "count_fano_direct_se": 0.004134819344055007,
+    "rectangular_integral_ratio": 1.0595142251944767
+   },
+   {
+    "population": "E",
+    "window_ms": 25.0,
+    "count_fano_exact": 1.1936032426398184,
+    "count_fano_direct": 1.2028008676962032,
+    "count_fano_direct_se": 0.00959687002908615,
+    "rectangular_integral_ratio": 1.266760794108079
+   },
+   {
+    "population": "I",
+    "window_ms": 25.0,
+    "count_fano_exact": 1.0882467981893247,
+    "count_fano_direct": 1.0842139486920583,
+    "count_fano_direct_se": 0.007145183953163861,
+    "rectangular_integral_ratio": 1.1215929322334501
+   },
+   {
+    "population": "E",
+    "window_ms": 50.0,
+    "count_fano_exact": 1.2343968860124237,
+    "count_fano_direct": 1.2430981106812775,
+    "count_fano_direct_se": 0.015012630664270395,
+    "rectangular_integral_ratio": 1.2784048478679408
+   },
+   {
+    "population": "I",
+    "window_ms": 50.0,
+    "count_fano_exact": 1.1068410550056058,
+    "count_fano_direct": 1.1015583951098495,
+    "count_fano_direct_se": 0.01229888293205474,
+    "rectangular_integral_ratio": 1.1269004386999808
+   },
+   {
+    "population": "E",
+    "window_ms": 100.0,
+    "count_fano_exact": 1.2566254304286353,
+    "count_fano_direct": 1.273739204618824,
+    "count_fano_direct_se": 0.024024601097586185,
+    "rectangular_integral_ratio": 1.2789389301968384
+   },
+   {
+    "population": "I",
+    "window_ms": 100.0,
+    "count_fano_exact": 1.1169731057212509,
+    "count_fano_direct": 1.096018712208232,
+    "count_fano_direct_se": 0.01724189188796818,
+    "rectangular_integral_ratio": 1.127143880157118
+   }
+  ],
+  "rule": "count Fano factor of L-long windows F_L = [D(0) + 2 sum_{h=1}^{L-1} (1 - h/L) D(h)] / mean(n) (triangular weights); the ADR0022 fano_*_H (rectangular sum over |h| <= H divided by the mean count) is renamed covint_ratio_*_H; the 64 stationary members get the panel-level count Fano (ratio of panel-weighted means) from their retained panel-mean excess lag curves; checked on a declared correlated generator against directly accumulated non-overlapping counts"
+ },
+ "delays": {
+  "by_regime": {
+   "b100": {
+    "E": {
+     "member_mean_centroid_ms": 1.6930487280830737,
+     "member_se_ms": 0.49549498510305157,
+     "members": 32,
+     "delay_ticks": 17,
+     "delay_ms": 1.7000000000000002,
+     "status": "resolved_positive",
+     "represented_delay_ticks": 17,
+     "label": "frozen ADR0022 delay (resolved positive centroid)"
+    },
+    "I": {
+     "member_mean_centroid_ms": -0.7507841738375246,
+     "member_se_ms": 1.2722885243728546,
+     "members": 32,
+     "delay_ticks": 0,
+     "delay_ms": 0.0,
+     "status": "unidentified",
+     "represented_delay_ticks": 0,
+     "label": "unidentified sign / delay: represented by delay 0 (the paired generator cannot place I before E); an assumption, not a finding"
+    }
+   },
+   "b10": {
+    "E": {
+     "member_mean_centroid_ms": 0.6612420159429929,
+     "member_se_ms": 0.043075093142649575,
+     "members": 32,
+     "delay_ticks": 7,
+     "delay_ms": 0.7,
+     "status": "resolved_positive",
+     "represented_delay_ticks": 7,
+     "label": "frozen ADR0022 delay (resolved positive centroid)"
+    },
+    "I": {
+     "member_mean_centroid_ms": 0.584456446828193,
+     "member_se_ms": 0.05804962622025599,
+     "members": 32,
+     "delay_ticks": 6,
+     "delay_ms": 0.6000000000000001,
+     "status": "resolved_positive",
+     "represented_delay_ticks": 6,
+     "label": "frozen ADR0022 delay (resolved positive centroid)"
+    }
+   }
+  },
+  "rule": "per b and target population, the member-mean cross-covariance centroid with its member SE; |centroid| > 2 SE and positive: resolved (frozen ADR0022 delay kept); otherwise unidentified: represented by delay 0 with that label (the generator cannot place I before E); never a hidden clamp"
+ }
+}

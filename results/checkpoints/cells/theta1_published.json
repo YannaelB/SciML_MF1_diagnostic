@@ -1,0 +1,134 @@
+{
+ "g12": {
+  "at_bound": 5,
+  "bound_v": 0.002,
+  "cases": 144,
+  "objective_final": 0.003994095414090112,
+  "objectives": {
+   "erfc-g12-perturbed0": 7.115121276985878,
+   "erfc-g12-zero": 0.003994095414090112
+  },
+  "provider": "mf1erfc_arr_g12@b10",
+  "selected": "erfc-g12-zero"
+ },
+ "g6": {
+  "at_bound": 5,
+  "bound_v": 0.002,
+  "cases": 72,
+  "objective_final": 0.004636583828111,
+  "objectives": {
+   "erfc-g6-perturbed0": 0.004637204602429248,
+   "erfc-g6-zero": 0.004636583828111
+  },
+  "provider": "mf1erfc_arr_g6@b10",
+  "selected": "erfc-g6-zero"
+ },
+ "h2": {
+  "at_bound": 1,
+  "bound_v": 0.002,
+  "cases": 48,
+  "objective_final": 0.0036909794354029763,
+  "objectives": {
+   "erfc-h2-perturbed0": 0.003691431972293622,
+   "erfc-h2-zero": 0.0036909794354029763
+  },
+  "provider": "mf1erfc_arr_h2@b10",
+  "selected": "erfc-h2-zero"
+ },
+ "h8": {
+  "at_bound": 13,
+  "bound_v": 0.002,
+  "cases": 192,
+  "objective_final": 0.0037248578706519406,
+  "objectives": {
+   "erfc-h8-perturbed0": 0.0037248578706519406,
+   "erfc-h8-zero": 0.003724857874383534
+  },
+  "provider": "mf1erfc_arr_h8@b10",
+  "selected": "erfc-h8-perturbed0"
+ },
+ "main": {
+  "at_bound": 9,
+  "bound_v": 0.002,
+  "cases": 288,
+  "objective_final": 0.003786080791416065,
+  "objectives": {
+   "erfc-main-perturbed0": 1.154424162133529,
+   "erfc-main-zero": 0.003786080791416065
+  },
+  "provider": "mf1erfc_arr_main@b10",
+  "selected": "erfc-main-zero"
+ },
+ "main_t8": {
+  "at_bound": 11,
+  "bound_v": 0.002,
+  "cases": 288,
+  "objective_final": 0.006313425494352412,
+  "objectives": {
+   "erfc-main_t8-perturbed0": 0.006313425494352412,
+   "erfc-main_t8-zero": 0.0063134255126234985
+  },
+  "provider": "mf1erfc_arr_main_t8@b10",
+  "selected": "erfc-main_t8-perturbed0"
+ },
+ "main_wide": {
+  "at_bound": 0,
+  "bound_v": 0.004,
+  "cases": 288,
+  "objective_final": 0.003708164713326666,
+  "objectives": {
+   "erfc-main_wide-perturbed0": 0.0037081673736702164,
+   "erfc-main_wide-zero": 0.003708164713326666
+  },
+  "provider": "mf1erfc_arr_main_wide@b10",
+  "selected": "erfc-main_wide-zero"
+ },
+ "sh_g12": {
+  "at_bound": 0,
+  "bound_v": 0.002,
+  "cases": 48,
+  "objective_final": 0.003945746824576077,
+  "objectives": {
+   "erfc-sh_g12-perturbed0": 0.003945760740182175,
+   "erfc-sh_g12-zero": 0.003945746824576077
+  },
+  "provider": "mf1erfc_arr_sh_g12@b10",
+  "selected": "erfc-sh_g12-zero"
+ },
+ "sh_g24": {
+  "at_bound": 2,
+  "bound_v": 0.002,
+  "cases": 96,
+  "objective_final": 0.0037787685169312964,
+  "objectives": {
+   "erfc-sh_g24-perturbed0": 0.003779034614621778,
+   "erfc-sh_g24-zero": 0.0037787685169312964
+  },
+  "provider": "mf1erfc_arr_sh_g24@b10",
+  "selected": "erfc-sh_g24-zero"
+ },
+ "sh_g3": {
+  "at_bound": 8,
+  "bound_v": 0.002,
+  "cases": 12,
+  "objective_final": 0.003205280992622709,
+  "objectives": {
+   "erfc-sh_g3-perturbed0": 0.0032052809929968163,
+   "erfc-sh_g3-zero": 0.003205280992622709
+  },
+  "provider": "mf1erfc_arr_sh_g3@b10",
+  "selected": "erfc-sh_g3-zero"
+ },
+ "sh_g6": {
+  "at_bound": 5,
+  "bound_v": 0.002,
+  "cases": 24,
+  "objective_final": 0.004560283847889842,
+  "objectives": {
+   "erfc-sh_g6-perturbed0": 0.0045619000446961,
+   "erfc-sh_g6-zero": 0.004560283847889842
+  },
+  "provider": "mf1erfc_arr_sh_g6@b10",
+  "selected": "erfc-sh_g6-zero"
+ }
+}

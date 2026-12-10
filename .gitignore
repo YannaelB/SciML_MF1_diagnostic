@@ -1,0 +1,25 @@
+# Python (and the local environment the README setup creates)
+/.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Regenerated outputs: every notebook or recipe run writes to a fresh directory here
+results/runs/
+
+# Local maintainer copy of the lab-archive extracts (not published; see DATASETS.md for
+# the data and how to regenerate or request them)
+archive/
+
+# Maintainer material, kept on disk but not published for simplicity and readability:
+# the extraction and verification records of the lab-archive export (their essentials
+# are in data/README.md and DATASETS.md) and the maintainer tools, including the
+# percent-format notebook sources and their build / run helpers (tools/nb/). The six
+# notebooks in notebooks/ are the published sources.
+/provenance/
+/tools/

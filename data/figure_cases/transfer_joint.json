@@ -1,0 +1,3298 @@
+{
+ "kind": "sciml_mf1.transfer_joint/1",
+ "what": "J (joint generalized-moment response) on the physiological-transfer assessment: 14 conditions x 48 cases (12 graphs x 4 histories), the cases, starts and inputs of data/figure_cases/transfer_cases.*; one closed-loop forecast per case under J's declared-domain continuation, scored against the 12-trial mean like every other model.",
+ "made": "2026-12-05 13:03:24 +0100",
+ "conditions": [
+  "nominal",
+  "bE0",
+  "bE5",
+  "bE20",
+  "bE30",
+  "bE100",
+  "tauE4p0",
+  "tauE4p5",
+  "tauE5p5",
+  "tauE6p0",
+  "tauI4p0",
+  "tauI4p5",
+  "tauI5p5",
+  "tauI6p0"
+ ],
+ "cases": [
+  "225/g225_gaussian",
+  "225/g225_irregular",
+  "225/g225_oscillation",
+  "226/g226_gaussian",
+  "226/g226_irregular",
+  "226/g226_oscillation",
+  "227/g227_gaussian",
+  "227/g227_irregular",
+  "227/g227_oscillation",
+  "228/g228_gaussian",
+  "228/g228_irregular",
+  "228/g228_oscillation",
+  "229/g229_gaussian",
+  "229/g229_irregular",
+  "229/g229_oscillation",
+  "230/g230_gaussian",
+  "230/g230_irregular",
+  "230/g230_oscillation",
+  "231/g231_gaussian",
+  "231/g231_irregular",
+  "231/g231_oscillation",
+  "232/g232_gaussian",
+  "232/g232_irregular",
+  "232/g232_oscillation",
+  "233/g233_gaussian",
+  "233/g233_irregular",
+  "233/g233_oscillation",
+  "234/g234_gaussian",
+  "234/g234_irregular",
+  "234/g234_oscillation",
+  "235/g235_gaussian",
+  "235/g235_irregular",
+  "235/g235_oscillation",
+  "236/g236_gaussian",
+  "236/g236_irregular",
+  "236/g236_oscillation",
+  "225/probe_constant",
+  "226/probe_constant",
+  "227/probe_constant",
+  "228/probe_constant",
+  "229/probe_constant",
+  "230/probe_constant",
+  "231/probe_constant",
+  "232/probe_constant",
+  "233/probe_constant",
+  "234/probe_constant",
+  "235/probe_constant",
+  "236/probe_constant"
+ ],
+ "identity": {
+  "bin_s": 0.005,
+  "candidate_content_sha256": "c92c754aef6eea91e07804116be4e599574c00dffd225da722e13938c2d8e3af",
+  "code_sha256": {
+   "input_statistics.py": "411625d645a87d52dc75e46b230d8428c3caca6e7a143b7805b3417bc693fb97",
+   "joint_response.py": "6ec0bc058f9af9a801feeefb4afcd6e5e2837732091cd51d06f66273b2c851bf"
+  },
+  "frozen_record": "results/checkpoints/joint_response/frozen.json",
+  "frozen_record_sha256": "cea40ad920643f6432c17cba344b3567f918f48e79cf6f68106da10ccf3e3063",
+  "horizon_s": 4.0,
+  "model": "J (joint response), declared-domain continuation",
+  "step_s": 0.0005
+ },
+ "transfer_rule": "frozen thresholds, calibration boxes, statistics map (one record for every adaptation value), renewal predictor, dispersion law and declared domain; the setting's b_E in the adaptation equation, its tau_e / tau_i with the fixed synaptic peaks in every voltage-moment kernel; nothing selected or refitted on these graphs",
+ "policy": "declared_domain: support flags recorded and continued; stops on an undefined or unrealizable law, an inadmissible state or input, a negative rate and at the declared outer boundary; a stopped forecast keeps its completed bins and has no score",
+ "regenerate": "python recipes/transfer_joint_forecasts.py --full --workers 6 (or one shard: --shard N, N = 0 ... 167; about 3 min per shard on one core)",
+ "arrays": {
+  "loss, rmse, late": "as in transfer_cases.npz: (condition, case[, channel]); NaN where the forecast is not complete",
+  "valid, valid_bins": "complete = 800 valid bins",
+  "outside_s": "time (s) outside each support, channels ['statistics_map_support_exit', 'calibration_support_exit', 'moment_support_exit']",
+  "first_support_exit_s, stop_s": "time of the first support exit, of the stop (NaN: none)",
+  "check_bins": "whole forecasts (condition, case, 800, 3) of graph 225 at ['nominal', 'bE100', 'tauE6p0', 'tauI4p0'], cases check_case_index, for the notebooks' rerun check"
+ },
+ "units": "Hz, Hz, pA; times in s",
+ "coverage": {
+  "cases": 672,
+  "complete": 653,
+  "stopped": 19,
+  "complete_per_condition": {
+   "nominal": 48,
+   "bE0": 47,
+   "bE5": 48,
+   "bE20": 48,
+   "bE30": 48,
+   "bE100": 47,
+   "tauE4p0": 48,
+   "tauE4p5": 48,
+   "tauE5p5": 47,
+   "tauE6p0": 39,
+   "tauI4p0": 42,
+   "tauI4p5": 47,
+   "tauI5p5": 48,
+   "tauI6p0": 48
+  },
+  "stop_classes": {
+   "declared_domain_exit": 19
+  },
+  "first_exit_within_5ms": 672,
+  "never_left_a_support": 0
+ },
+ "unavailable": {
+  "nominal": {},
+  "bE0": {
+   "35": {
+    "valid_bins": 0,
+    "class": "declared_domain_exit",
+    "time_s": 0.0015,
+    "left": [
+     "state:nu_E_hz"
+    ],
+    "state_at_stop": [
+     10.882916487240196,
+     29.722524173538513,
+     0.0005042762895611888
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_E_hz outside its declared box); nothing was clipped and no later bin was filled"
+   }
+  },
+  "bE5": {},
+  "bE20": {},
+  "bE30": {},
+  "bE100": {
+   "1": {
+    "valid_bins": 0,
+    "class": "declared_domain_exit",
+    "time_s": 0.0,
+    "left": [
+     "RS:mu_mV"
+    ],
+    "state_at_stop": [
+     1.5331354166666669,
+     9.260583333333331,
+     76.45950644369478
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (RS:mu_mV outside its declared box); nothing was clipped and no later bin was filled"
+   }
+  },
+  "tauE4p0": {},
+  "tauE4p5": {},
+  "tauE5p5": {
+   "35": {
+    "valid_bins": 0,
+    "class": "declared_domain_exit",
+    "time_s": 0.002,
+    "left": [
+     "state:nu_E_hz"
+    ],
+    "state_at_stop": [
+     10.910671138184819,
+     31.878621857547554,
+     26.809908719626456
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_E_hz outside its declared box); nothing was clipped and no later bin was filled"
+   }
+  },
+  "tauE6p0": {
+   "0": {
+    "valid_bins": 553,
+    "class": "declared_domain_exit",
+    "time_s": 2.7672499999999998,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     10.034525433727804,
+     39.06243059204022,
+     33.1241482622586
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "4": {
+    "valid_bins": 631,
+    "class": "declared_domain_exit",
+    "time_s": 3.15575,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     9.838109373185908,
+     39.029604491831634,
+     29.11700781359512
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "9": {
+    "valid_bins": 623,
+    "class": "declared_domain_exit",
+    "time_s": 3.11975,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     9.85157271235604,
+     39.04197117386929,
+     33.714877963451144
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "13": {
+    "valid_bins": 441,
+    "class": "declared_domain_exit",
+    "time_s": 2.20775,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     9.697238828957001,
+     39.020542895581265,
+     31.141775184450225
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "15": {
+    "valid_bins": 0,
+    "class": "declared_domain_exit",
+    "time_s": 0.00275,
+    "left": [
+     "state:nu_E_hz"
+    ],
+    "state_at_stop": [
+     10.815443979759731,
+     33.90255739541244,
+     28.659556106245667
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_E_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "19": {
+    "valid_bins": 247,
+    "class": "declared_domain_exit",
+    "time_s": 1.2392500000000002,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     9.706518340967477,
+     39.07026367144521,
+     32.47768979462388
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "31": {
+    "valid_bins": 473,
+    "class": "declared_domain_exit",
+    "time_s": 2.3680000000000003,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     9.7332226574441,
+     38.994603858929366,
+     32.4842064751922
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "33": {
+    "valid_bins": 0,
+    "class": "declared_domain_exit",
+    "time_s": 0.003,
+    "left": [
+     "state:nu_E_hz"
+    ],
+    "state_at_stop": [
+     10.794113713024565,
+     34.14798711260001,
+     29.19575691270562
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_E_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "35": {
+    "valid_bins": 0,
+    "class": "declared_domain_exit",
+    "time_s": 0.00125,
+    "left": [
+     "state:nu_E_hz"
+    ],
+    "state_at_stop": [
+     10.746519033211882,
+     31.73125493319591,
+     29.13952326285468
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_E_hz outside its declared box); nothing was clipped and no later bin was filled"
+   }
+  },
+  "tauI4p0": {
+   "4": {
+    "valid_bins": 632,
+    "class": "declared_domain_exit",
+    "time_s": 3.1605000000000003,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     8.822227766541696,
+     39.004934769987436,
+     25.272578325028952
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "9": {
+    "valid_bins": 624,
+    "class": "declared_domain_exit",
+    "time_s": 3.1215,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     8.831575805328498,
+     39.00267906002851,
+     29.31116440871439
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "13": {
+    "valid_bins": 442,
+    "class": "declared_domain_exit",
+    "time_s": 2.212,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     8.69744111408202,
+     39.006602568575154,
+     27.099386760623158
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "19": {
+    "valid_bins": 248,
+    "class": "declared_domain_exit",
+    "time_s": 1.242,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     8.694734410908575,
+     39.03488780903425,
+     28.38577374009929
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "31": {
+    "valid_bins": 474,
+    "class": "declared_domain_exit",
+    "time_s": 2.37375,
+    "left": [
+     "state:nu_I_hz"
+    ],
+    "state_at_stop": [
+     8.60898877999178,
+     38.99495377064318,
+     28.330602986143205
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_I_hz outside its declared box); nothing was clipped and no later bin was filled"
+   },
+   "35": {
+    "valid_bins": 0,
+    "class": "declared_domain_exit",
+    "time_s": 0.0015,
+    "left": [
+     "state:nu_E_hz"
+    ],
+    "state_at_stop": [
+     11.298505052830675,
+     35.385273626204494,
+     31.515256530186306
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_E_hz outside its declared box); nothing was clipped and no later bin was filled"
+   }
+  },
+  "tauI4p5": {
+   "35": {
+    "valid_bins": 0,
+    "class": "declared_domain_exit",
+    "time_s": 0.0025,
+    "left": [
+     "state:nu_E_hz"
+    ],
+    "state_at_stop": [
+     10.752217089782238,
+     33.361207921806894,
+     27.415964318081077
+    ],
+    "reason": "J stopped at the declared outer boundary of its operating domain (state:nu_E_hz outside its declared box); nothing was clipped and no later bin was filled"
+   }
+  },
+  "tauI5p5": {},
+  "tauI6p0": {}
+ },
+ "first_support_exit": {
+  "nominal": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ],
+  "bE0": [
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "statistics_map_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ],
+  "bE5": [
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ],
+  "bE20": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   }
+  ],
+  "bE30": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   }
+  ],
+  "bE100": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   }
+  ],
+  "tauE4p0": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   }
+  ],
+  "tauE4p5": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ],
+  "tauE5p5": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ],
+  "tauE6p0": [
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ],
+  "tauI4p0": [
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ],
+  "tauI4p5": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ],
+  "tauI5p5": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ],
+  "tauI6p0": [
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "moment_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   },
+   {
+    "time_s": 0.0,
+    "class": "calibration_support_exit"
+   }
+  ]
+ },
+ "check": {
+  "conditions": [
+   "nominal",
+   "bE100",
+   "tauE6p0",
+   "tauI4p0"
+  ],
+  "graph": 225
+ },
+ "scoring": {
+  "reference": "12-trial mean of each case (local full archive, not in this repository)",
+  "sources": [
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/nominal.npz",
+    "sha256": "e8e3a6b2d5b6a2c935b593706b722d67e6c81601ed22d76b6647b6e7d40b6e81"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/bE0.npz",
+    "sha256": "340b3bc023e0dbd2e48dfd98ee7e93d78b666be56a0ce46ddcc274adb417608d"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/bE5.npz",
+    "sha256": "b2d9529cbe1b3d7c101a13b3d21b8b3728197eecf33a808c0f42900f86b72e99"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/bE20.npz",
+    "sha256": "d81f208cc556bcf253467c38ab1601ba070cbe8761b7cda62f66442edec30376"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/bE30.npz",
+    "sha256": "832b870b9e4560f0f8af4f38747ba473edb99562cb226c1e23f17cf94245f353"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/bE100.npz",
+    "sha256": "13f4fa0310cf1f53c08db3680e295635380d41131870b0cde490f5f34245eead"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/tauE4p0.npz",
+    "sha256": "142f1d4fba487f321b4c9f3435c38f677f4ce1e63747706901bdeb10fedd81b2"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/tauE4p5.npz",
+    "sha256": "db407b93c33b31aba36158f0596530a4144bbb93416a7496bfe0baa1648be4c1"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/tauE5p5.npz",
+    "sha256": "0b6fee1b0833bcd9dcc2a2677e41bb28697dc9c46ef78226fc8b1154659b5027"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/tauE6p0.npz",
+    "sha256": "da269d529989f18d0d30924b1ced2e6180fcd8d2cd3193ecf3839dca54d05252"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/tauI4p0.npz",
+    "sha256": "034f182a23842e5c0bb7d77f37d84ee4eec7f81e9a22831cc15421c762653623"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/tauI4p5.npz",
+    "sha256": "c8359f10e67f2112e15e9ed6d22c98c0717262f205c5e0c411eba6a0d4772d87"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/tauI5p5.npz",
+    "sha256": "efa369c23c452ec318668955eb2d1b1509c3b5ff953659eaea2ea46227029e48"
+   },
+   {
+    "path": "archive/sciml_mf1_full_v1/transfer/assessment/tauI6p0.npz",
+    "sha256": "4a74afcc8a6eb4717eb8716158c2b36598928788c319e6cd8375abb2593a8539"
+   }
+  ],
+  "path_check": {
+   "what": "the scoring code applied to the retained TVBSim forecasts of the same archive files: largest difference from the bundled scores (loss relative to max(1, |stored|), others absolute)",
+   "loss": 0.0,
+   "rmse": 0.0,
+   "late": 0.0,
+   "snn_late": 0.0,
+   "x0": 0.0
+  }
+ },
+ "run": {
+  "shards": 168,
+  "shard_wall_s": {
+   "min": 101.96560753509402,
+   "median": 163.5336455181241,
+   "max": 381.1036196015775,
+   "sum": 28767.381926119328
+  },
+  "hosts": [
+   "node01",
+   "node02"
+  ],
+  "versions": {
+   "python": "3.11.15",
+   "numpy": "2.3.5"
+  },
+  "parent_package_imported": false,
+  "cluster": {
+   "cluster": "Arrakis (Slurm 23.02.6, partition workq, nodes of 64 cores, 2 x EPYC 7502)",
+   "job_directory": "~/sciml_mf1_joint (separate from every other campaign)",
+   "authorized_cap": "at most 2 nodes and 128 CPUs across simultaneous jobs",
+   "submission": "sbatch --array=0-167%120 (1 CPU, 2 GB per task, --exclude=node03,node04): at most 120 CPUs on node01 and node02",
+   "smoke_job": {
+    "job_id": 2182072,
+    "array": "0,60,108,120",
+    "tasks": 4,
+    "states": [
+     "COMPLETED"
+    ],
+    "exit_codes": [
+     "0:0"
+    ],
+    "first_start": "2026-12-05T12:48:57",
+    "last_end": "2026-12-05T12:55:19",
+    "task_elapsed_s": {
+     "min": 161,
+     "median": 166,
+     "max": 382,
+     "sum": 871
+    },
+    "cpu_hours": 0.24,
+    "tasks_per_node": {
+     "node01": 4
+    },
+    "cpus_per_task": [
+     "1"
+    ],
+    "req_mem": [
+     "2G"
+    ]
+   },
+   "full_job": {
+    "job_id": 2182076,
+    "array": "0-167%120",
+    "tasks": 168,
+    "states": [
+     "COMPLETED"
+    ],
+    "exit_codes": [
+     "0:0"
+    ],
+    "first_start": "2026-12-05T12:56:11",
+    "last_end": "2026-12-05T13:01:39",
+    "task_elapsed_s": {
+     "min": 1,
+     "median": 166,
+     "max": 238,
+     "sum": 28299
+    },
+    "cpu_hours": 7.86,
+    "tasks_per_node": {
+     "node01": 89,
+     "node02": 79
+    },
+    "cpus_per_task": [
+     "1"
+    ],
+    "req_mem": [
+     "2G"
+    ]
+   },
+   "max_rss_kb": 44700,
+   "failed_tasks": 0,
+   "retries": 0,
+   "note": "The four smoke shards were finished before the full array and were skipped by it (their tasks ran 1 to 3 s); a shard is finished only when its JSON, written last, verifies the SHA-256 of its arrays.",
+   "software": "Python 3.11.15, NumPy 2.3.5, SciPy 1.17.1 (the versions of the laptop run); one thread per task; the parent package blocked from import",
+   "transfer": {
+    "archive": "jr_results.tar.gz",
+    "sha256": "d12871ce17755d9e991af853fbbe4b3bbf5d1be5ca04d6809125a41e994cd990",
+    "shard_files_verified": 336
+   }
+  }
+ }
+}

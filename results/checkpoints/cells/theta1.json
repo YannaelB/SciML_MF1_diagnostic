@@ -1,0 +1,190 @@
+{
+ "kind": "sciml_mf1.quadratic-erfc/1.0.0",
+ "label": "theta_1: b10 network refit of the erfc threshold",
+ "status": "derived record: the cellular quadratic's coefficients plus the 20 corrections of the selected network refit; prefactors and calibration box unchanged from the cellular quadratic",
+ "formula": {
+  "rate": "alpha * erfc((V_thr(x) - mu_V) / (sqrt(2) sigma_V)) / (2 tau_V)",
+  "moments": "production membrane moments (Zerlaut et al. 2018, W in mu_V as di Volo et al. 2019); mesoreduce.mechanistic_mean_fields.transfer_function",
+  "normalization": {
+   "mu_V": [
+    -0.06,
+    0.01
+   ],
+   "sigma_V": [
+    0.004,
+    0.006
+   ],
+   "tau_N": [
+    0.5,
+    1.0
+   ]
+  },
+  "coordinates": "x = (V, S, T) = ((mu_V + 60 mV)/10 mV, (sigma_V - 4 mV)/6 mV, tau_N - 0.5)",
+  "coefficient_units": "V",
+  "alpha": "multiplies the rate outside erfc; ceiling alpha / tau_V",
+  "derivatives": "exact fixed-W gradient and Hessian (forward-mode moments, analytic surface)",
+  "undefined": "an all-zero input has no defined moments (NaN); never repaired"
+ },
+ "fits": {
+  "RS": {
+   "surface": {
+    "family": "quadratic",
+    "basis_names": [
+     "1",
+     "V",
+     "S",
+     "T",
+     "V^2",
+     "S^2",
+     "T^2",
+     "V*S",
+     "V*T",
+     "S*T"
+    ]
+   },
+   "coefficients_V": [
+    -0.047528500282986136,
+    -0.0007372255729101451,
+    -0.013235038664473037,
+    0.0006403249130615637,
+    0.0013791318327611723,
+    0.01828489222281416,
+    -0.010020214578638316,
+    0.0062896204232128425,
+    -0.0041625711908878996,
+    -0.03485168707569259
+   ],
+   "delta_V": [
+    0.0008468406615882774,
+    -0.0019999999999996123,
+    -0.001490420682090457,
+    -0.0019999999966509984,
+    0.00022278254525603152,
+    -0.001999999994161278,
+    0.0019999999999999996,
+    0.0019999999997654962,
+    -0.0019999999962514534,
+    -0.0019999999999999996
+   ],
+   "alpha": 1.1993221786580641,
+   "alpha_mode": "frozen at the cellular quadratic's value"
+  },
+  "FS": {
+   "surface": {
+    "family": "quadratic",
+    "basis_names": [
+     "1",
+     "V",
+     "S",
+     "T",
+     "V^2",
+     "S^2",
+     "T^2",
+     "V*S",
+     "V*T",
+     "S*T"
+    ]
+   },
+   "coefficients_V": [
+    -0.04736238607480902,
+    -0.004309238848044799,
+    0.026852136907891556,
+    -0.0037817094430958524,
+    -9.363080276789831e-05,
+    -0.007557262676039121,
+    0.05162952778939637,
+    0.0007016866226320284,
+    -0.00935878162718408,
+    0.08979937567729544
+   ],
+   "delta_V": [
+    0.0016397573640852324,
+    -0.0019999999997631947,
+    -0.0019999999999702404,
+    -0.001045878013365515,
+    -0.0019999999999999996,
+    0.0019999999993765287,
+    0.0019999997695692292,
+    -0.001999999999991818,
+    -0.0019999998770756527,
+    0.001999999997709944
+   ],
+   "alpha": 1.3329737206278571,
+   "alpha_mode": "frozen at the cellular quadratic's value"
+  }
+ },
+ "support": {
+  "RS": {
+   "source_rate_hz": {
+    "external_exc": [
+     0.25,
+     20.141
+    ],
+    "external_inh": [
+     0.25,
+     40.354
+    ]
+   },
+   "adaptation_A": [
+    0.0,
+    1.34404e-10
+   ],
+   "normalized_moments": {
+    "V": [
+     -1.9322828861916066,
+     5.014750591149645
+    ],
+    "S": [
+     -0.5892221665540643,
+     0.10178792569269729
+    ],
+    "T": [
+     -0.19162561001237544,
+     0.6291208791208793
+    ]
+   },
+   "note": "bounding boxes of the fitted training conditions (held W, isolated cells, independent Poisson drive; shared b100/b10 conditional kernel): a necessary guard, never sufficient"
+  },
+  "FS": {
+   "source_rate_hz": {
+    "external_exc": [
+     0.25,
+     20.141
+    ],
+    "external_inh": [
+     0.25,
+     40.354
+    ]
+   },
+   "adaptation_A": [
+    0.0,
+    0.0
+   ],
+   "normalized_moments": {
+    "V": [
+     -1.8118869530165282,
+     5.014750591149645
+    ],
+    "S": [
+     -0.5824203396351807,
+     0.10740267444129846
+    ],
+    "T": [
+     -0.19161436286673478,
+     0.6291208791208793
+    ]
+   },
+   "note": "bounding boxes of the fitted training conditions (held W, isolated cells, independent Poisson drive; shared b100/b10 conditional kernel): a necessary guard, never sufficient"
+  }
+ },
+ "lineage": {
+  "base": "results/checkpoints/cells/quad_start_b10.json",
+  "fit": "results/checkpoints/cells/theta1_fit_erfc-main-zero.json",
+  "selected": "erfc-main-zero",
+  "bound_V": 0.002,
+  "coefficients_at_bound": 9,
+  "training": "autonomous MF1 forecasts (strict RK4, 0.125 ms, T = 5 ms) of b10 SNN trial-mean trajectories; 288 futures of 24 training graphs",
+  "training_objective_final": 0.003786080791416065,
+  "host": "node04"
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "frozen_utc": "2026-11-12T17:00:23+00:00",
+ "frozen_sha256": "6d1a665c47c3cf6f265efa83a2c4faa2daa17fa65cd0693cb50175e55e6a89e8",
+ "files_sha256": {
+  "fits_final/fits.json": "f1596bb71f07018b6b56f2d48526f8769acea7cbbc78e861a52332588a9836ab",
+  "fits_final/frozen.json": "234fed10c5889d226e9e1e5dea600b16d09208dd917f8872df0ac2e05c1da1a5",
+  "statmap/statmap.json": "873b6842a7562391192a7f8d7b90989c87037a4678a694501911673bf5838c97",
+  "cells/design.json": "1f2a5079cf1bbe77245da1bfa735c85411e81ceb901f0ee1d7038bdae491eaf2",
+  "dev_mf/dev_mf.json": "b7c226d6d6dbce2f8407668ca878a80ee8b320396a9b20efcf972ec548166e65",
+  "cells_dt/dt.json": "1e4b433d3148b789bf65e4e5910e09b949e06ae7c1f71be22f805257557dd446",
+  "setup/frozen_v1/frozen.json": "e598176e70144b49d3f0d7f7238a6d64571f568625eb5d3b303874baf5a3febc"
+ },
+ "arms": [
+  "independent",
+  "pooled",
+  "C",
+  "G"
+ ],
+ "confirmation_conditions_sha256": "221c74db2b187e6a89b4e65546d7e6c5cf552029613e44193cb7456339abe18d",
+ "closures": {
+  "closure_time_s": 0.005,
+  "horizon_s": 4.0,
+  "steps_s": [
+   0.0005,
+   0.00025
+  ],
+  "refinement_steps_s": [
+   0.000125,
+   6.25e-05
+  ],
+  "criteria": {
+   "rate_hz": 0.001,
+   "w_pa": 0.001,
+   "covariance_hz2": 0.01
+  },
+  "policies": {
+   "strict": "any flag (map, calibration or moment support; undefined, unrealizable law) stops at the last accepted state",
+   "diagnostic": "continue through statistics_map_support_exit, calibration_support_exit and moment_support_exit (exit / re-entry, duration and largest distance outside recorded); undefined moments, unrealizable law, negative rates, non-finite states and solver failures stop; no clipping, projection or epsilon"
+  },
+  "start": "the cohort's observed trailing 20 ms count rates and the start-of-step all-E W at 6 s (ADR0007 proxy, mean over the trials; MF2 / S29 also get the n - 1 sample covariance), identical for every MF1-type model of a cohort",
+  "own_root": "the constant own-prepared equilibrium of every MF1-type model at u = (2.5, 0) where a supported root exists"
+ },
+ "windows": {
+  "forecast_origin_s": 6.0,
+  "scores": {
+   "all": {
+    "full": [
+     0.0,
+     4.0
+    ],
+    "late": [
+     3.0,
+     4.0
+    ]
+   },
+   "gaussian": {
+    "pre_response": [
+     1.0,
+     1.8
+    ],
+    "pulse": [
+     1.8,
+     2.7
+    ]
+   },
+   "oscillatory": {
+    "pre_response": [
+     1.0,
+     1.8
+    ],
+    "oscillation": [
+     2.0,
+     4.0
+    ]
+   }
+  },
+  "rule": "forecast-time windows [a, b) on 5 ms bins; a stopped forecast is scored only on complete windows and never ranked on a prefix against a full horizon; late oscillatory summaries are not stationary biases"
+ },
+ "models": [
+  {
+   "label": "th_nn MF1",
+   "kind": "control",
+   "provider": "th_nn",
+   "variant": "mf1"
+  },
+  {
+   "label": "th_nn published MF2",
+   "kind": "control",
+   "provider": "th_nn",
+   "variant": "published_mf2"
+  },
+  {
+   "label": "th_nn S29",
+   "kind": "control",
+   "provider": "th_nn",
+   "variant": "s29_diagnostic"
+  },
+  {
+   "label": "FIT20 MF1",
+   "kind": "control",
+   "provider": "fit20_w0",
+   "variant": "mf1"
+  },
+  {
+   "label": "ADR0022 C / G (old map, old TFs)",
+   "kind": "historical",
+   "arms": [
+    "C",
+    "G"
+   ],
+   "policies": [
+    "strict",
+    "diagnostic"
+   ]
+  },
+  {
+   "label": "independent refit / pooled original / C / G (+ G+residual if triggered)",
+   "kind": "experimental",
+   "policies": [
+    "strict",
+    "diagnostic"
+   ]
+  }
+ ],
+ "final_members": 192,
+ "final_members_sha256": "56f8a6790ca9530c5c59028c7250fc4152875d6e1f7277c1b568a50dd2668366",
+ "rule": "frozen before any graph-71/72 member or confirmation cell was simulated"
+}

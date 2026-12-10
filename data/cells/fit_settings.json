@@ -1,0 +1,130 @@
+{
+ "objectives": {
+  "loss": "rate_mse",
+  "residual": "(F - r) / 1 Hz",
+  "weights": "equal total weight per stratum (local, response, guard) over the rows entering the objective, equal within a stratum; the sum of the weighted squared residuals is the loss; identical rows, weights and noise estimates for every CELL arm",
+  "alpha_bounds": [
+   0.25,
+   4.0
+  ],
+  "lambda_grid": [
+   0.0,
+   1e-06,
+   0.0001,
+   0.01
+  ],
+  "penalty": "polynomial arms: lambda x sum over the family's nonlinear coefficients of (P / 1 mV)^2 added to the dimensionless weighted loss",
+  "lambda_rule": "per arm and cell type, the identifiable lambda of lowest stratum-weighted development rate MSE (Hz^2; ties: the smaller lambda)",
+  "noise": "per-row SE of the pooled cell mean (reported, standardized residuals, precision rule); never a fitting weight"
+ },
+ "multistart": {
+  "key": [
+   "cell_type",
+   "training_rows_sha256",
+   "family",
+   "objective",
+   "alpha_treatment",
+   "regularization"
+  ],
+  "starts": {
+   "inverse_threshold": "the cell type's own threshold-only ridge fit (alpha 1, same lambda) on the same training rows",
+   "incumbent": "the compatible released provider's coefficients of that family (quadratic: fin-quadratic; cubic: fin-cubic); the arm's alpha start is the incumbent's where free, else the fixed value",
+   "perturbed": "the inverse-threshold start plus a Gaussian perturbation of relative scale 0.05 x max(|P|, 1 mV) per coefficient from the ML stream"
+  },
+  "ml_seed": 91001,
+  "stream": "tfc-start:{arm}:{cell_type}:{lambda}",
+  "selection": "per key, the start of lowest final training objective is the fit; every start's training objective, development rate / derivative performance and termination are recorded; a disagreement between starts beyond 1e-6 Hz^2 of training objective is flagged",
+  "old_ranking_check": "the corrected-start quadratic and cubic (free alpha) are also refitted on the ADR0015 final training rows only, to record whether the initialization change materially affects the old cubic-over-quadratic cell ranking; not a rerun of the 32 old arms"
+ },
+ "arms": {
+  "quad_start": {
+   "family": "quadratic",
+   "objective": "rate_mse",
+   "alpha": "free",
+   "role": "expanded quadratic CELL baseline (corrected starts); its selected alpha per type is frozen for the threshold MLP and the cubic capacity control"
+  },
+  "cubic_start": {
+   "family": "cubic",
+   "objective": "rate_mse",
+   "alpha": "frozen_from_quad_start",
+   "role": "expanded cubic capacity control (corrected starts, frozen alpha)"
+  },
+  "cubic_free": {
+   "family": "cubic",
+   "objective": "rate_mse",
+   "alpha": "free",
+   "role": "historical / optimizer-reproduction control (free alpha, corrected starts)"
+  },
+  "quad_alpha1": {
+   "family": "quadratic",
+   "objective": "rate_mse",
+   "alpha": "one",
+   "role": "cheap alpha-1 control"
+  },
+  "th_nn": {
+   "family": "mlp_threshold",
+   "features": "moments",
+   "head": "erfc_threshold",
+   "alpha": "frozen_from_quad_start",
+   "role": "threshold capacity beyond polynomials: V_eff = g_theta(x) in mV inside the existing erfc expression"
+  },
+  "rate_nn_mom": {
+   "family": "mlp_rate",
+   "features": "moments",
+   "head": "softplus_rate",
+   "role": "output parameterization / link: F = (1 Hz) softplus(g_theta(x)), no polynomial threshold or erfc"
+  },
+  "rate_nn_raw": {
+   "family": "mlp_rate",
+   "features": "raw",
+   "head": "softplus_rate",
+   "role": "input representation / conditioning: the same direct head on standardized (f_e, f_i, W) (FS: f_e, f_i)"
+  },
+  "controls": {
+   "released_quadratic": "fin-quadratic 7ddb201ba31ede4e (b100 domain)",
+   "prior_cubic": "fin-cubic add2e7f624d483d7 (b100 domain)"
+  }
+ },
+ "mlp": {
+  "architecture": "g_theta(x) = c + v^T tanh(A x + a): affine hidden layer, tanh, affine scalar output; existing NumPy/SciPy only; no invertibility requirement",
+  "hidden": [
+   16,
+   32
+  ],
+  "ridge": [
+   1e-06,
+   0.001
+  ],
+  "ridge_rule": "lambda x (sum A_ij^2 + sum (v_j / s_out)^2) with s_out = 1 mV (threshold head) or 1 (dimensionless rate head); the biases a and c are never penalized; inputs are standardized by training-row means and SDs (recorded with their physical units)",
+  "starts": 2,
+  "ml_seed": 91001,
+  "stream": "tfc-mlp:{arm}:{cell_type}:{hidden}:{ridge}:{start}",
+  "init": "A ~ N(0, 1/sqrt(d_in)), a ~ U(-1, 1), v ~ N(0, 1/sqrt(H)) x s_out x 0.1 from the ML stream; c from a finite training-response summary: the weighted mean of the invertible V_eff (threshold head, mV) or softplus^-1 of the weighted mean training rate (rate head); no runtime epsilon repair",
+  "head": "threshold: V_eff(x) = g_theta(x) mV in F = alpha erfc((V_eff - mu_V) / (sqrt(2) sigma_V)) / (2 tau_V) with the frozen alpha; rate: F = (1 Hz) softplus(g_theta), softplus(g) = max(g, 0) + log1p(exp(-|g|)) (stable), never clipped",
+  "features": "moments: the production normalized x = (V, S, T); raw: ((f_e - m_e)/s_e, (f_i - m_i)/s_i, (W - m_W)/s_W) with training means/SDs (Hz, Hz, pA); FS raw has two inputs (W = 0 fixed)",
+  "optimizer": "SciPy least_squares trf, x_scale jac, analytic parameter Jacobian, max_nfev 2000 (the initial bound), xtol/ftol/gtol 1e-10; termination recorded; a fit stopped by the budget is labelled budget-limited and stays in the tables",
+  "max_nfev": 2000,
+  "selection": "per arm and cell type, the (hidden, ridge, start) of lowest development rate MSE among fits with finite parameters; every fit reported",
+  "derivatives": "exact fixed-W gradient and Hessian in (f_e, f_i): analytic input derivatives of g_theta composed with the forward-mode moment jets (moment features) or the standardization (raw features), checked by central differences on four steps",
+  "range_report": "CELL rows inside versus at or above the erfc reference range (r >= alpha / tau_V of the frozen quadratic alpha) are reported with their SE; a direct-head gain only on range-violating rows is different evidence from a gain inside the representable range",
+  "units": "provider W arguments in A; the raw feature normalization stores pA explicitly; rates in Hz"
+ },
+ "cell_protocol": {
+  "protocol_id": "source-conditional-poisson-v1",
+  "count_law": "poisson",
+  "estimand": "F_RS(f_e, f_i, W) at held W (fixed-W intervention: no dw/dt, no spike increment, -W kept in the membrane); F_FS(f_e, f_i, 0)",
+  "method": "heun",
+  "dt_s": 0.0001,
+  "input_dt_s": 0.0001,
+  "discard_s": 2.0,
+  "measure_s": 10.0,
+  "bin_width_s": 1.0,
+  "cells_per_condition_per_batch": 64,
+  "stencil_cells_per_batch": 256,
+  "chunk_conditions": 100,
+  "circuit": "the b100 run-local circuit (the kernel is b-invariant at held W: kernel_equivalence); rows are never generated twice for the two circuits"
+ },
+ "seeds": {
+  "ml": 91001
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "kind": "mesoreduce.smooth-threshold-transfer/1.0.0",
+ "label": "final quadratic/rate_mse/free (ADR0015)",
+ "status": "experimental cell-only smooth-threshold TF candidate of the ADR0015 campaign; fitted to isolated held-W cells only; independent review pending; never a global pin",
+ "formula": {
+  "rate": "alpha * erfc((V_thr(x) - mu_V) / (sqrt(2) sigma_V)) / (2 tau_V)",
+  "moments": "production membrane moments (Zerlaut et al. 2018, W in mu_V as di Volo et al. 2019); mesoreduce.mechanistic_mean_fields.transfer_function",
+  "normalization": {
+   "mu_V": [
+    -0.06,
+    0.01
+   ],
+   "sigma_V": [
+    0.004,
+    0.006
+   ],
+   "tau_N": [
+    0.5,
+    1.0
+   ]
+  },
+  "coordinates": "x = (V, S, T) = ((mu_V + 60 mV)/10 mV, (sigma_V - 4 mV)/6 mV, tau_N - 0.5)",
+  "coefficient_units": "V",
+  "alpha": "multiplies the rate outside erfc; ceiling alpha / tau_V",
+  "derivatives": "exact fixed-W gradient and Hessian (forward-mode moments, analytic surface)",
+  "undefined": "an all-zero input has no defined moments (NaN); never repaired"
+ },
+ "physical_fingerprint": {
+  "cells": {
+   "FS": {
+    "cell_type": "FS",
+    "values": {
+     "C": 2e-10,
+     "gL": 1e-08,
+     "EL": -0.065,
+     "Delta": 0.0005,
+     "VT": -0.05,
+     "Vcut": -0.0475,
+     "Vr": -0.065,
+     "tau_w": 1000000.0,
+     "a": 0.0,
+     "b": 0.0,
+     "refractory": 0.005,
+     "v_init": -0.06,
+     "tau_e": 0.005,
+     "E_e": 0.0,
+     "Q_e": 1.5000000000000002e-09,
+     "tau_i": 0.005,
+     "E_i": -0.08,
+     "Q_i": 5e-09
+    },
+    "units": {
+     "C": "F",
+     "gL": "S",
+     "EL": "V",
+     "Delta": "V",
+     "VT": "V",
+     "Vcut": "V",
+     "Vr": "V",
+     "tau_w": "s",
+     "a": "S",
+     "b": "A",
+     "refractory": "s",
+     "v_init": "V",
+     "tau_e": "s",
+     "E_e": "V",
+     "Q_e": "S",
+     "tau_i": "s",
+     "E_i": "V",
+     "Q_i": "S"
+    },
+    "w_init": 0.0
+   },
+   "RS": {
+    "cell_type": "RS",
+    "values": {
+     "C": 2e-10,
+     "gL": 1e-08,
+     "EL": -0.065,
+     "Delta": 0.002,
+     "VT": -0.05,
+     "Vcut": -0.04,
+     "Vr": -0.065,
+     "tau_w": 0.5,
+     "a": 0.0,
+     "b": 1e-10,
+     "refractory": 0.005,
+     "v_init": -0.06,
+     "tau_e": 0.005,
+     "E_e": 0.0,
+     "Q_e": 1.5000000000000002e-09,
+     "tau_i": 0.005,
+     "E_i": -0.08,
+     "Q_i": 5e-09
+    },
+    "units": {
+     "C": "F",
+     "gL": "S",
+     "EL": "V",
+     "Delta": "V",
+     "VT": "V",
+     "Vcut": "V",
+     "Vr": "V",
+     "tau_w": "s",
+     "a": "S",
+     "b": "A",
+     "refractory": "s",
+     "v_init": "V",
+     "tau_e": "s",
+     "E_e": "V",
+     "Q_e": "S",
+     "tau_i": "s",
+     "E_i": "V",
+     "Q_i": "S"
+    },
+    "w_init": 0.0
+   }
+  },
+  "afferents_per_cell": {
+   "excitatory": 400,
+   "inhibitory": 100
+  },
+  "input": "independent Poisson afferents at rate f each; aggregate arrivals K f",
+  "units": {
+   "source_rate": "Hz",
+   "adaptation": "A",
+   "output_rate": "Hz"
+  }
+ },
+ "fits": {
+  "RS": {
+   "surface": {
+    "family": "quadratic",
+    "basis_names": [
+     "1",
+     "V",
+     "S",
+     "T",
+     "V^2",
+     "S^2",
+     "T^2",
+     "V*S",
+     "V*T",
+     "S*T"
+    ]
+   },
+   "coefficients_V": [
+    -0.04839177781284791,
+    -0.0007540232600724786,
+    0.01426482340365804,
+    -0.008369661137219271,
+    0.001416637950268684,
+    -0.033759363826447224,
+    -0.01078618776392743,
+    0.0070330032101761225,
+    -0.004717801186312449,
+    0.1252231850341944
+   ],
+   "alpha": 1.1066490507608004,
+   "alpha_mode": "free",
+   "objective": {
+    "name": "rate_mse",
+    "eligibility": "invertible",
+    "weights": "equal total weight per stratum (local, response, guard), equal within a stratum, over the rows entering the objective",
+    "residual": "(F - r) / 1 Hz"
+   },
+   "regularization": {
+    "lambda": 0.0,
+    "penalty": "lambda x sum of (P / 1 mV)^2 over the nonlinear coefficients",
+    "penalized": [
+     "V^2",
+     "S^2",
+     "T^2",
+     "V*S",
+     "V*T",
+     "S*T"
+    ]
+   }
+  },
+  "FS": {
+   "surface": {
+    "family": "quadratic",
+    "basis_names": [
+     "1",
+     "V",
+     "S",
+     "T",
+     "V^2",
+     "S^2",
+     "T^2",
+     "V*S",
+     "V*T",
+     "S*T"
+    ]
+   },
+   "coefficients_V": [
+    -0.04885635034862237,
+    -0.003399057059485197,
+    0.03870690577320557,
+    -0.0060021724662699906,
+    0.0019055490772485635,
+    -0.027260814511497988,
+    0.043249699177013136,
+    0.004170403840500526,
+    -0.010606232106409801,
+    0.1515039192000896
+   ],
+   "alpha": 1.232713063817281,
+   "alpha_mode": "free",
+   "objective": {
+    "name": "rate_mse",
+    "eligibility": "invertible",
+    "weights": "equal total weight per stratum (local, response, guard), equal within a stratum, over the rows entering the objective",
+    "residual": "(F - r) / 1 Hz"
+   },
+   "regularization": {
+    "lambda": 0.0,
+    "penalty": "lambda x sum of (P / 1 mV)^2 over the nonlinear coefficients",
+    "penalized": [
+     "V^2",
+     "S^2",
+     "T^2",
+     "V*S",
+     "V*T",
+     "S*T"
+    ]
+   }
+  }
+ },
+ "support": {
+  "RS": {
+   "source_rate_hz": {
+    "external_exc": [
+     1.781,
+     20.13
+    ],
+    "external_inh": [
+     4.667,
+     40.354
+    ]
+   },
+   "adaptation_A": [
+    6e-11,
+    1.34404e-10
+   ],
+   "normalized_moments": {
+    "V": [
+     -1.6081520803937113,
+     3.997258020290649
+    ],
+    "S": [
+     -0.46317660304204133,
+     0.09559315240870835
+    ],
+    "T": [
+     -0.19161436286673478,
+     0.1202263934395883
+    ]
+   },
+   "note": "bounding boxes of the fitted training conditions (held W, isolated cells, independent Poisson drive): a necessary guard, never sufficient"
+  },
+  "FS": {
+   "source_rate_hz": {
+    "external_exc": [
+     1.781,
+     20.13
+    ],
+    "external_inh": [
+     4.667,
+     40.354
+    ]
+   },
+   "adaptation_A": [
+    0.0,
+    0.0
+   ],
+   "normalized_moments": {
+    "V": [
+     -1.503183398148468,
+     4.070377479206654
+    ],
+    "S": [
+     -0.45682170332343713,
+     0.10740267444129846
+    ],
+    "T": [
+     -0.19161436286673478,
+     0.0576923076923076
+    ]
+   },
+   "note": "bounding boxes of the fitted training conditions (held W, isolated cells, independent Poisson drive): a necessary guard, never sufficient"
+  }
+ },
+ "lineage": {
+  "campaign": "tf-pipeline-campaign-v1",
+  "cell_protocol": "source-conditional-poisson-v1",
+  "circuit_sha256": "c49a73927726d12dea6b7610c2b9718fc0e1482d43bedfedc1005e53c5b02ebf",
+  "design_sha256": "6f0e9ddf4293e8a948b46ea97dd30693af4bf794bbfb12e33528a4cdfddd5dec",
+  "rows_sha256": "9e4c06beeb71a8e6197080c7ce185c90293fd63d84133c9728cd32879e4b5d6f",
+  "regeneration": "examples/tf_pipeline_campaign.py run --experiment configs/experiments/tf_pipeline_campaign.yaml --output-dir <bundle>",
+  "training": "owned + round-1 + round-2 training rows (precision batches pooled)",
+  "development": "owned development/validation + round-1 development rows",
+  "stage": "final",
+  "arm": "quadratic/rate_mse/free",
+  "lambda": {
+   "RS": 0.0,
+   "FS": 0.0
+  }
+ },
+ "content_sha256": "7ddb201ba31ede4e2141f98208699148ead108cb77212b5d6dabeb5fc5ee433c",
+ "artifact_id": "7ddb201ba31ede4e"
+}

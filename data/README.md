@@ -1,0 +1,92 @@
+# The bundled data
+
+Everything the notebooks and recipes read, in six folders. All files are reference material:
+nothing in the repository writes here (new results go to `results/runs/`). Units: rates in Hz,
+the adaptation W in pA, times in seconds unless stated; network trajectories are on 5 ms bins
+with the channels (nu_E, nu_I, W). How the simulations behind these files were made, and how to
+regenerate them, is in [`DATASETS.md`](../DATASETS.md). The frozen models are in
+`results/checkpoints/` (one JSON record per model; `joint_response/frozen.json` holds the
+candidate, statistics map and declared domain of J).
+
+Every file was extracted from the retained, hash-checked study records of the MesoReduce
+project; the notebooks recompute the numbers they show from these files and compare them with
+the recorded values.
+
+## `cohorts/`: who was simulated
+
+One file per network cohort: purpose, circuit and conditions, graphs, history definitions,
+trials and every seed. Format and contents: [`DATASETS.md`](../DATASETS.md#the-cohort-files).
+
+| File | Cohort |
+|---|---|
+| `figure1_panel.json` | the cells-to-network panel of Figure 1 (graphs 51, 52) |
+| `training.json` | training cohort of the network fits (24 graphs) |
+| `development.json` | development cohort of the network fits (6 graphs) |
+| `sealed_test.json` | sealed test cohort of Figure 3 (24 graphs); its graph 111 is also the probe of Figure 2 |
+| `exposed_assessment.json` | exposed six-graph assessment (graphs 173-178) |
+| `transfer_assessment.json` | physiological transfer of Figure 4 (14 conditions, 12 graphs) |
+| `transfer_refit_training.json` | training graphs of the two local refits (237-240) |
+
+## `network_fits/`: the data of the network fits
+
+| File | Contents | Used by |
+|---|---|---|
+| `training_panel.npz` | for the 288 training futures (rows in the order of `cohorts/training.json`): `trial_mean` (288 x 800 x 3, mean of 16 trials), `start_1s` and `start_20ms` (past-only starts), `graph`, `history` | `recipes/network_fit_*.py --full` |
+| `development_panel.npz` | the same for the 48 development futures | `recipes/network_fit_mlptf.py`, `network_fit_x1mlp.py --full` |
+
+## `cells/`: isolated cells (notebook 02)
+
+| File | Contents |
+|---|---|
+| `cell_rows.csv` | the 2,297 isolated-cell conditions: cell type, role (train, development, final), stratum, input rates f_e and f_i (Hz per afferent), held W, mean firing rate with its SD and SE over 64 cells |
+| `fit_settings.json` | the recorded settings of the cellular fits (losses, weights, regularization grids, starts, MLP grid, optimizer, selection rules, seeds) and the cell simulation protocol |
+| `retained_fit_summary.json` | what the retained cellular fits recorded (objectives, coefficients, MLP grid results, held-out errors), to compare with a refit |
+
+## `figure_cases/`: per-case results behind the figures and scores (notebooks 02 to 05)
+
+| File | Contents |
+|---|---|
+| `fig1_network_panel.npz`, `.json` | Figure 1 network panel: every trial (2 graphs x 3 histories x 8 trials x 800 bins x 3), the starts, the identities and the stored scores |
+| `fig1_frozen_forecasts.npz` | the stored forecasts of the three cell-fitted responses on that panel |
+| `d06_cases.json` | sealed comparison: the 144 futures, the history definitions, the forecast keys with their validity, support exits, origin offsets and the stored scores |
+| `d06_per_case.npz` | sealed comparison, one row per future: each model's loss, per-trial losses, late error, channel RMSE and evoked-change errors; the 16-trial sampling term; the 1 s starts; the disjoint-block losses |
+| `fig2_graph111.npz` | graph 111 of the sealed comparison: its six futures with all 16 trials, the drive, the start and the eleven stored forecasts (Figures 2 and 3) |
+| `d06_exposed_assessment.npz`, `.json` | exposed six-graph assessment: per-future and per-trial losses of every model and of every X1-MLP start, identities, validity, stored losses and the bank selection record |
+| `transfer_cases.npz`, `.json` | physiological transfer, one value per condition (14), case (48) and model: loss, RMSE, late means, validity; SNN late means of every trial; the sampling term; the starts; conditions, cases, history definitions, unavailable scores and stored summaries |
+| `transfer_traces.npz` | plot traces of graph 225 (trial mean and SE, stored forecasts) under seven conditions |
+| `transfer_joint.npz`, `.json` | J (joint response) on the same 14 conditions and 48 cases, made with this package (`recipes/transfer_joint_forecasts.py`), not extracted: loss, RMSE, late means, validity and valid bins per case; time outside each support, first support exit and stop time; the whole forecasts of graph 225 at four settings for the rerun check; the sidecar holds the model identity, one outcome per case, the stop reasons and the record of the cluster run |
+| `transfer_refit_panels.npz` | the local refits at b_E = 0 pA and tau_e = 6 ms: trial means and starts of the 48 assessment and 16 training futures, refit losses and late means |
+
+## `recurrent_inputs/`: the network's input and the input-statistics models (notebook 03)
+
+| File | Contents |
+|---|---|
+| `arrival_statistics_b10.npz`, `arrival_statistics_record.json` | lag covariances of the recurrent arrivals at 128 E and 128 I target neurons of the statistics-map networks (graphs 58, 59), and the recorded Fano factors and E-I delays |
+| `replay_events_b10-g51-s54340.npz` | the events delivered to 64 sampled RS neurons of one replay parent over [8, 10) s (counts per 0.1 ms tick, start states, spikes) |
+| `replay_probes_b10.npz`, `replay_ledger_record.json` | matched replay of the replay parents: late firing rates of 64 RS and 64 FS targets under recorded and Poisson input; the recorded group means |
+| `replay_witness_b10.npz` | exact-replay witnesses: two targets per population, their network state and spikes over the first 0.2 s |
+| `generator_reference.json`, `generator_member_reference.npz`, `.json`, `generator_replay_parent_reference.npz`, `generator_event_example.npz`, `.json` | references of the network generator: one sealed run (all its arrays and digests), the sixteen replay parents (spike counts, late means, sampled targets) and a short event example; read by `recipes/network_simulate_member.py` and `network_regenerate_events.py` |
+| `controlled_cells.npz` | isolated-cell conditions of the C and G response fits: input-law descriptors (pair rate, regularity, delays) and the measured rates |
+| `response_fit_record.json` | recorded scores and settings of the C and G response fits |
+| `statistics_map_points_b10.npz`, `statistics_map_record.json` | training points and recorded fits of the statistics map |
+| `cg_forecasts_nb03.npz` | the C and G forecasts of section 4, made with this package (their graph-111 evoked runs are the C and G curves of Figure 2) |
+| `evoked_panel_g71_g72_b10.npz`, `evoked_panel_record.json` | fresh graphs 71 and 72: SNN trial means and SD under three histories with the stored forecasts; starts, members and response metrics |
+| `limiting_case_g111.npz`, `limiting_case_record.json` | graph 111 of the sealed comparison under the two probes: SNN mean and SE, the C, G and th_nn forecasts and their strict stops |
+| `joint_response_g111.npz`, `joint_response_g111.json` | J, the joint response of section 5, on the graph-111 evoked probe (Figure 2, section 8): one new forecast of the frozen model made with the laboratory's implementation (800 bins, bin-edge states, start) and its record (identity, case, integration, support events, the checks of that run, code provenance); `recipes/inputs_joint_forecast.py` reruns it with this package |
+| `joint_response_lab_points.json` | values of the laboratory's implementation of J, given each transfer setting's cells, at the 168 observed late states of the transfer cohort and at states on both sides of declared bounds: the independent reference of `sciml_mf1.joint_response` (tests, notebook 05) |
+| `joint_candidate_b100_w.npz`, `joint_candidate_record.json` | the joint response on six b100 cohorts: W trials and forecasts, and the recorded development gates |
+| `b0_consistency_record.json`, `b0_common_cells.json`, `b0_open_loop_parents.json`, `b0_replay_ledger.json`, `b0_forecast_late_bias.json` | the b_E = 0 study (section 6): consistency matrix, common cell conditions, parent states with open-loop residuals, the exact-replay ledger and the forecast biases |
+| `conductance_matched_moments.json`, `conductance_renewal_cells.json`, `drive_renewal_cells.json` | the conductance and drive-distance cell tests (section 7) |
+
+## `learners/`: the learner validation (notebook 06)
+
+| File | Contents |
+|---|---|
+| `known_flow.json` | known-field (teacher) recovery: the historical gates and the later task-matched controls, per seed |
+| `convergence.json` | stage ends and per-iteration traces of the frozen fits and of the X1 starts; the sampling contributions |
+| `learning_curves.json` | development losses of every learning-curve fit (training subsets, status) |
+| `architecture.json` | one layer of 16 against two layers of 32, and the ridge screen |
+| `start_bank.json` | the X1 starts with a changed initialization, the selection and the 20 s stability check |
+| `trees.json`, `trees.npz` | boosted-tree and discrete-step MLP check: design, one-bin losses, recursive 4 s forecasts and targets of the 48 development futures |
+| `safeguards.json` | step halving, constant-drive roots and 20 s rollouts, refused stage ends, pulse responses |
+| `fast_transients.json`, `fast_transients.npz` | the first milliseconds after the share probes: starts, drive and SNN means; the priming panel and the conductance controls |

@@ -1,0 +1,1402 @@
+{
+ "units": {
+  "loss": "scaled loss",
+  "wall_s": "s",
+  "stage_cpu_s": "CPU s"
+ },
+ "mlptf-s141001": {
+  "source": "data/processed/learning/b10_state_information_v1/fits/main-mlptf-h16-1s-s141001/record.json",
+  "spec": {
+   "arch": "h16",
+   "family": "response",
+   "field_recipe": {
+    "ridge_rule": "weights"
+   },
+   "hidden": [
+    16
+   ],
+   "label": "development",
+   "ml_seed": 141001,
+   "name": "main-mlptf-h16-1s-s141001",
+   "objective": "common",
+   "plan": [
+    {
+     "budget": 60,
+     "horizon_ms": 300,
+     "label": "h0.3s",
+     "solver": "lm"
+    },
+    {
+     "budget": 60,
+     "horizon_ms": 500,
+     "label": "h0.5s",
+     "solver": "lm"
+    },
+    {
+     "budget": 80,
+     "horizon_ms": 1000,
+     "label": "h1s",
+     "solver": "lm"
+    },
+    {
+     "budget": 100,
+     "horizon_ms": 2000,
+     "label": "h2s",
+     "solver": "lm"
+    },
+    {
+     "budget": 200,
+     "horizon_ms": 4000,
+     "label": "h4s",
+     "solver": "lm"
+    },
+    {
+     "budget": 150,
+     "extension": 1,
+     "horizon_ms": 4000,
+     "label": "h4s+1",
+     "solver": "lm"
+    },
+    {
+     "budget": 150,
+     "extension": 2,
+     "horizon_ms": 4000,
+     "label": "h4s+2",
+     "solver": "lm"
+    }
+   ],
+   "provenance": {
+    "dataset_manifest_sha256": "c7b42dbececa4158ca73ad4b697a5d47fe56aaac563b5d710d147cb0dcb4c5b5",
+    "dataset_members_digest_sha256": "7bbfdca3b724e2c655118766a4a4a50a83cec58155b2d99634bfb3f788b0fa96",
+    "decision": "docs/decisions/0036-b10-direct-snn-learning.md",
+    "dev_panel": {
+     "futures": 48,
+     "label": "dev",
+     "members_digest_sha256": "6f0b27dfddcb39207e00a9d804c68f0ada2295ff1d9d92cf88f6d4b34f23b85e",
+     "start_sha256": "368db615b17b94aaba18019b636d997462f9fb541526ea29481393447a7a446c"
+    },
+    "protocol": "configs/protocols/b10_state_information.yaml",
+    "train_panel": {
+     "futures": 288,
+     "label": "train-g24-all12-t16",
+     "members_digest_sha256": "f77692e3098f76a3a97d92fd106c6e04bf2ae1a7f9cc6f73720b6ee2993a05ab",
+     "start_sha256": "30b3f148e04f8f44d28eaf11f5781ce13ae167b8e3ffb5b4c109c1d3059aab7d"
+    }
+   },
+   "ridge": 1e-06,
+   "scale": [
+    4.690372395833335,
+    16.15673958333333,
+    23.466453936987634
+   ],
+   "start_rule": "1s",
+   "subset": {
+    "graphs": null,
+    "histories": "all12",
+    "name": "full",
+    "panel": "train-g24-all12-t16",
+    "trials": null
+   }
+  },
+  "selection_rule": "lowest development common loss among the admissible ends of stages trained on the full 4 s horizon (and, for a nested fit, the zero-update parent of stage 0); admissible: every training and every development rollout valid under the eligibility guard",
+  "selected_stage": "h4s+1",
+  "status": "complete",
+  "initial": {
+   "admissible": true,
+   "dev": 0.0445032903282123,
+   "train": 0.06437765300794426
+  },
+  "dev_common_selected": 0.003319819465963854,
+  "train_common_selected": 0.0034456996498542164,
+  "stages": [
+   {
+    "stage": "initial",
+    "plan": {
+     "label": "initial",
+     "solver": "none"
+    },
+    "admissible": true,
+    "dev_common": 0.0445032903282123,
+    "train_common": 0.06437765300794426,
+    "dev_valid": 48,
+    "train_valid": 288
+   },
+   {
+    "stage": "h0.3s",
+    "plan": {
+     "budget": 60,
+     "horizon_ms": 300,
+     "label": "h0.3s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 59.07506913691759,
+    "workers": 7,
+    "rows": 51840,
+    "dev_common": 0.007587584993134146,
+    "train_common": 0.009095735482271586,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 42,
+     "nfev": 60,
+     "cost": 0.001365932023046703,
+     "data": 0.0013654909976030158,
+     "ridge": 4.410254436872122e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.17574399338376245,
+     "gradient_norm": 0.014856677980909956
+    }
+   },
+   {
+    "stage": "h0.5s",
+    "plan": {
+     "budget": 60,
+     "horizon_ms": 500,
+     "label": "h0.5s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 89.62998096644878,
+    "workers": 7,
+    "rows": 86400,
+    "dev_common": 0.004734863447731343,
+    "train_common": 0.00504629360503516,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 46,
+     "nfev": 60,
+     "cost": 0.0014670014808212152,
+     "data": 0.001466260591929469,
+     "ridge": 7.408888917461146e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.21789103706305496,
+     "gradient_norm": 0.001117980973265438
+    }
+   },
+   {
+    "stage": "h1s",
+    "plan": {
+     "budget": 80,
+     "horizon_ms": 1000,
+     "label": "h1s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 222.0848849415779,
+    "workers": 7,
+    "rows": 172800,
+    "dev_common": 0.00410604387823725,
+    "train_common": 0.003964786497977879,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 64,
+     "nfev": 80,
+     "cost": 0.001627877056870689,
+     "data": 0.0016262196248315762,
+     "ridge": 1.6574320391128647e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.0020077429413453193,
+     "gradient_norm": 3.9056811862629994e-05
+    }
+   },
+   {
+    "stage": "h2s",
+    "plan": {
+     "budget": 100,
+     "horizon_ms": 2000,
+     "label": "h2s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 551.6616428047419,
+    "workers": 7,
+    "rows": 345600,
+    "dev_common": 0.003395542683746863,
+    "train_common": 0.00351271690329345,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 87,
+     "nfev": 100,
+     "cost": 0.0016985604025102955,
+     "data": 0.0016953460288854371,
+     "ridge": 3.214373624858338e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.08646103424115299,
+     "gradient_norm": 0.00011705150570164091
+    }
+   },
+   {
+    "stage": "h4s",
+    "plan": {
+     "budget": 200,
+     "horizon_ms": 4000,
+     "label": "h4s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 2214.1280507966876,
+    "workers": 7,
+    "rows": 691200,
+    "dev_common": 0.003320353730607684,
+    "train_common": 0.0034466722809244703,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 182,
+     "nfev": 200,
+     "cost": 0.001727501759002218,
+     "data": 0.001723336140462235,
+     "ridge": 4.1656185399831935e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.0019840207542609224,
+     "gradient_norm": 1.741592569845542e-05
+    }
+   },
+   {
+    "stage": "h4s+1",
+    "plan": {
+     "budget": 150,
+     "extension": 1,
+     "horizon_ms": 4000,
+     "label": "h4s+1",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 1539.7943345494568,
+    "workers": 7,
+    "rows": 691200,
+    "dev_common": 0.003319819465963854,
+    "train_common": 0.0034456996498542164,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 121,
+     "nfev": 150,
+     "cost": 0.0017270938438029228,
+     "data": 0.001722849824927108,
+     "ridge": 4.244018875814785e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.06349248670709502,
+     "gradient_norm": 5.5380896424490995e-05
+    }
+   },
+   {
+    "stage": "h4s+2",
+    "plan": {
+     "budget": 150,
+     "extension": 2,
+     "horizon_ms": 4000,
+     "label": "h4s+2",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "skipped": true,
+    "skip_reason": "the previous extension gained less than 2 % on development",
+    "wall_s": 1539.7943345494568,
+    "workers": 7,
+    "rows": 691200,
+    "dev_common": 0.003319819465963854,
+    "train_common": 0.0034456996498542164,
+    "dev_valid": 48,
+    "train_valid": 288
+   }
+  ],
+  "workers": 7,
+  "wall_s": 4760.229836430401,
+  "stage_cpu_s": 32734.617742370814
+ },
+ "mlptf-s141002": {
+  "source": "data/processed/learning/b10_state_information_v1/fits/main-mlptf-h16-1s-s141002/record.json",
+  "spec": {
+   "arch": "h16",
+   "family": "response",
+   "field_recipe": {
+    "ridge_rule": "weights"
+   },
+   "hidden": [
+    16
+   ],
+   "label": "development",
+   "ml_seed": 141002,
+   "name": "main-mlptf-h16-1s-s141002",
+   "objective": "common",
+   "plan": [
+    {
+     "budget": 60,
+     "horizon_ms": 300,
+     "label": "h0.3s",
+     "solver": "lm"
+    },
+    {
+     "budget": 60,
+     "horizon_ms": 500,
+     "label": "h0.5s",
+     "solver": "lm"
+    },
+    {
+     "budget": 80,
+     "horizon_ms": 1000,
+     "label": "h1s",
+     "solver": "lm"
+    },
+    {
+     "budget": 100,
+     "horizon_ms": 2000,
+     "label": "h2s",
+     "solver": "lm"
+    },
+    {
+     "budget": 200,
+     "horizon_ms": 4000,
+     "label": "h4s",
+     "solver": "lm"
+    },
+    {
+     "budget": 150,
+     "extension": 1,
+     "horizon_ms": 4000,
+     "label": "h4s+1",
+     "solver": "lm"
+    },
+    {
+     "budget": 150,
+     "extension": 2,
+     "horizon_ms": 4000,
+     "label": "h4s+2",
+     "solver": "lm"
+    }
+   ],
+   "provenance": {
+    "dataset_manifest_sha256": "c7b42dbececa4158ca73ad4b697a5d47fe56aaac563b5d710d147cb0dcb4c5b5",
+    "dataset_members_digest_sha256": "7bbfdca3b724e2c655118766a4a4a50a83cec58155b2d99634bfb3f788b0fa96",
+    "decision": "docs/decisions/0036-b10-direct-snn-learning.md",
+    "dev_panel": {
+     "futures": 48,
+     "label": "dev",
+     "members_digest_sha256": "6f0b27dfddcb39207e00a9d804c68f0ada2295ff1d9d92cf88f6d4b34f23b85e",
+     "start_sha256": "368db615b17b94aaba18019b636d997462f9fb541526ea29481393447a7a446c"
+    },
+    "protocol": "configs/protocols/b10_state_information.yaml",
+    "train_panel": {
+     "futures": 288,
+     "label": "train-g24-all12-t16",
+     "members_digest_sha256": "f77692e3098f76a3a97d92fd106c6e04bf2ae1a7f9cc6f73720b6ee2993a05ab",
+     "start_sha256": "30b3f148e04f8f44d28eaf11f5781ce13ae167b8e3ffb5b4c109c1d3059aab7d"
+    }
+   },
+   "ridge": 1e-06,
+   "scale": [
+    4.690372395833335,
+    16.15673958333333,
+    23.466453936987634
+   ],
+   "start_rule": "1s",
+   "subset": {
+    "graphs": null,
+    "histories": "all12",
+    "name": "full",
+    "panel": "train-g24-all12-t16",
+    "trials": null
+   }
+  },
+  "selection_rule": "lowest development common loss among the admissible ends of stages trained on the full 4 s horizon (and, for a nested fit, the zero-update parent of stage 0); admissible: every training and every development rollout valid under the eligibility guard",
+  "selected_stage": "h4s+1",
+  "status": "complete",
+  "initial": {
+   "admissible": true,
+   "dev": 0.04319356024075693,
+   "train": 0.06046468717274166
+  },
+  "dev_common_selected": 0.0033480704963358547,
+  "train_common_selected": 0.0034372449191427184,
+  "stages": [
+   {
+    "stage": "initial",
+    "plan": {
+     "label": "initial",
+     "solver": "none"
+    },
+    "admissible": true,
+    "dev_common": 0.04319356024075693,
+    "train_common": 0.06046468717274166,
+    "dev_valid": 48,
+    "train_valid": 288
+   },
+   {
+    "stage": "h0.3s",
+    "plan": {
+     "budget": 60,
+     "horizon_ms": 300,
+     "label": "h0.3s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 59.880372017621994,
+    "workers": 7,
+    "rows": 51840,
+    "dev_common": 0.009046229085819693,
+    "train_common": 0.009520529035372975,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 44,
+     "nfev": 60,
+     "cost": 0.0013441083138633304,
+     "data": 0.0013434968933178277,
+     "ridge": 6.114205455026716e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.09172700716606687,
+     "gradient_norm": 0.0011072142555056531
+    }
+   },
+   {
+    "stage": "h0.5s",
+    "plan": {
+     "budget": 60,
+     "horizon_ms": 500,
+     "label": "h0.5s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 93.72990556061268,
+    "workers": 7,
+    "rows": 86400,
+    "dev_common": 0.004490818833238405,
+    "train_common": 0.005025429068133929,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 49,
+     "nfev": 60,
+     "cost": 0.0014441313551552873,
+     "data": 0.0014427872914087596,
+     "ridge": 1.344063746527777e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.1208787011014442,
+     "gradient_norm": 0.000560851359032246
+    }
+   },
+   {
+    "stage": "h1s",
+    "plan": {
+     "budget": 80,
+     "horizon_ms": 1000,
+     "label": "h1s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 199.3601609505713,
+    "workers": 7,
+    "rows": 172800,
+    "dev_common": 0.003787514554987191,
+    "train_common": 0.003780023105032503,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 55,
+     "nfev": 80,
+     "cost": 0.0016266926701341896,
+     "data": 0.001625033564809181,
+     "ridge": 1.6591053250085388e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.002567505234006912,
+     "gradient_norm": 0.0055806423456055
+    }
+   },
+   {
+    "stage": "h2s",
+    "plan": {
+     "budget": 100,
+     "horizon_ms": 2000,
+     "label": "h2s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 532.8368107415736,
+    "workers": 7,
+    "rows": 345600,
+    "dev_common": 0.0033702289576357093,
+    "train_common": 0.003478228636916808,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 83,
+     "nfev": 100,
+     "cost": 0.0017013972993741786,
+     "data": 0.0016993061848556193,
+     "ridge": 2.0911145185592723e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 4.2325806949517595e-05,
+     "gradient_norm": 2.551958741778445e-05
+    }
+   },
+   {
+    "stage": "h4s",
+    "plan": {
+     "budget": 200,
+     "horizon_ms": 4000,
+     "label": "h4s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 2175.2938736975193,
+    "workers": 7,
+    "rows": 691200,
+    "dev_common": 0.00335724653373371,
+    "train_common": 0.003438818260849398,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 177,
+     "nfev": 200,
+     "cost": 0.0017223271375032365,
+     "data": 0.0017194091304246987,
+     "ridge": 2.91800707853777e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.011770955430936599,
+     "gradient_norm": 0.0054040465216854666
+    }
+   },
+   {
+    "stage": "h4s+1",
+    "plan": {
+     "budget": 150,
+     "extension": 1,
+     "horizon_ms": 4000,
+     "label": "h4s+1",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 1597.4778558313847,
+    "workers": 7,
+    "rows": 691200,
+    "dev_common": 0.0033480704963358547,
+    "train_common": 0.0034372449191427184,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 129,
+     "nfev": 150,
+     "cost": 0.0017216932693954823,
+     "data": 0.0017186224595713594,
+     "ridge": 3.070809824122924e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.023541917642526944,
+     "gradient_norm": 0.00953564417759025
+    }
+   },
+   {
+    "stage": "h4s+2",
+    "plan": {
+     "budget": 150,
+     "extension": 2,
+     "horizon_ms": 4000,
+     "label": "h4s+2",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "skipped": true,
+    "skip_reason": "the previous extension gained less than 2 % on development",
+    "wall_s": 1597.4778558313847,
+    "workers": 7,
+    "rows": 691200,
+    "dev_common": 0.0033480704963358547,
+    "train_common": 0.0034372449191427184,
+    "dev_valid": 48,
+    "train_valid": 288
+   }
+  ],
+  "workers": 7,
+  "wall_s": 4742.489013589919,
+  "stage_cpu_s": 32610.052851594985
+ },
+ "mlptf-s141003": {
+  "source": "data/processed/learning/b10_state_information_v1/fits/main-mlptf-h16-1s-s141003/record.json",
+  "spec": {
+   "arch": "h16",
+   "family": "response",
+   "field_recipe": {
+    "ridge_rule": "weights"
+   },
+   "hidden": [
+    16
+   ],
+   "label": "development",
+   "ml_seed": 141003,
+   "name": "main-mlptf-h16-1s-s141003",
+   "objective": "common",
+   "plan": [
+    {
+     "budget": 60,
+     "horizon_ms": 300,
+     "label": "h0.3s",
+     "solver": "lm"
+    },
+    {
+     "budget": 60,
+     "horizon_ms": 500,
+     "label": "h0.5s",
+     "solver": "lm"
+    },
+    {
+     "budget": 80,
+     "horizon_ms": 1000,
+     "label": "h1s",
+     "solver": "lm"
+    },
+    {
+     "budget": 100,
+     "horizon_ms": 2000,
+     "label": "h2s",
+     "solver": "lm"
+    },
+    {
+     "budget": 200,
+     "horizon_ms": 4000,
+     "label": "h4s",
+     "solver": "lm"
+    },
+    {
+     "budget": 150,
+     "extension": 1,
+     "horizon_ms": 4000,
+     "label": "h4s+1",
+     "solver": "lm"
+    },
+    {
+     "budget": 150,
+     "extension": 2,
+     "horizon_ms": 4000,
+     "label": "h4s+2",
+     "solver": "lm"
+    }
+   ],
+   "provenance": {
+    "dataset_manifest_sha256": "c7b42dbececa4158ca73ad4b697a5d47fe56aaac563b5d710d147cb0dcb4c5b5",
+    "dataset_members_digest_sha256": "7bbfdca3b724e2c655118766a4a4a50a83cec58155b2d99634bfb3f788b0fa96",
+    "decision": "docs/decisions/0036-b10-direct-snn-learning.md",
+    "dev_panel": {
+     "futures": 48,
+     "label": "dev",
+     "members_digest_sha256": "6f0b27dfddcb39207e00a9d804c68f0ada2295ff1d9d92cf88f6d4b34f23b85e",
+     "start_sha256": "368db615b17b94aaba18019b636d997462f9fb541526ea29481393447a7a446c"
+    },
+    "protocol": "configs/protocols/b10_state_information.yaml",
+    "train_panel": {
+     "futures": 288,
+     "label": "train-g24-all12-t16",
+     "members_digest_sha256": "f77692e3098f76a3a97d92fd106c6e04bf2ae1a7f9cc6f73720b6ee2993a05ab",
+     "start_sha256": "30b3f148e04f8f44d28eaf11f5781ce13ae167b8e3ffb5b4c109c1d3059aab7d"
+    }
+   },
+   "ridge": 1e-06,
+   "scale": [
+    4.690372395833335,
+    16.15673958333333,
+    23.466453936987634
+   ],
+   "start_rule": "1s",
+   "subset": {
+    "graphs": null,
+    "histories": "all12",
+    "name": "full",
+    "panel": "train-g24-all12-t16",
+    "trials": null
+   }
+  },
+  "selection_rule": "lowest development common loss among the admissible ends of stages trained on the full 4 s horizon (and, for a nested fit, the zero-update parent of stage 0); admissible: every training and every development rollout valid under the eligibility guard",
+  "selected_stage": "h4s+1",
+  "status": "complete",
+  "initial": {
+   "admissible": true,
+   "dev": 0.04386662036376023,
+   "train": 0.06244773029187183
+  },
+  "dev_common_selected": 0.003321385390406479,
+  "train_common_selected": 0.003445669031943854,
+  "stages": [
+   {
+    "stage": "initial",
+    "plan": {
+     "label": "initial",
+     "solver": "none"
+    },
+    "admissible": true,
+    "dev_common": 0.04386662036376023,
+    "train_common": 0.06244773029187183,
+    "dev_valid": 48,
+    "train_valid": 288
+   },
+   {
+    "stage": "h0.3s",
+    "plan": {
+     "budget": 60,
+     "horizon_ms": 300,
+     "label": "h0.3s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 58.16649679839611,
+    "workers": 7,
+    "rows": 51840,
+    "dev_common": 0.008118155049411276,
+    "train_common": 0.010052050141496072,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 42,
+     "nfev": 60,
+     "cost": 0.0013700044622241253,
+     "data": 0.0013695701167941489,
+     "ridge": 4.343454299764036e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.1742458928707,
+     "gradient_norm": 0.005440679100418712
+    }
+   },
+   {
+    "stage": "h0.5s",
+    "plan": {
+     "budget": 60,
+     "horizon_ms": 500,
+     "label": "h0.5s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 87.52939409017563,
+    "workers": 7,
+    "rows": 86400,
+    "dev_common": 0.004928152268630106,
+    "train_common": 0.007392529452335841,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 44,
+     "nfev": 60,
+     "cost": 0.001463736447779181,
+     "data": 0.0014629991481545678,
+     "ridge": 7.37299624613176e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.4563561410465228,
+     "gradient_norm": 0.0019469688883710634
+    }
+   },
+   {
+    "stage": "h1s",
+    "plan": {
+     "budget": 80,
+     "horizon_ms": 1000,
+     "label": "h1s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 205.5534558109939,
+    "workers": 7,
+    "rows": 172800,
+    "dev_common": 0.0038892358031109592,
+    "train_common": 0.00386507554881545,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 58,
+     "nfev": 80,
+     "cost": 0.0016450171972196693,
+     "data": 0.0016440897422509994,
+     "ridge": 9.27454968669861e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.06701930056467433,
+     "gradient_norm": 0.0019515222574070415
+    }
+   },
+   {
+    "stage": "h2s",
+    "plan": {
+     "budget": 100,
+     "horizon_ms": 2000,
+     "label": "h2s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 505.6460171416402,
+    "workers": 7,
+    "rows": 345600,
+    "dev_common": 0.003365951305020541,
+    "train_common": 0.003485339663617233,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 76,
+     "nfev": 100,
+     "cost": 0.001706954760093553,
+     "data": 0.0017049343401607374,
+     "ridge": 2.0204199328155784e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.28397007037869937,
+     "gradient_norm": 6.070417599498678e-05
+    }
+   },
+   {
+    "stage": "h4s",
+    "plan": {
+     "budget": 200,
+     "horizon_ms": 4000,
+     "label": "h4s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 1839.0948176309466,
+    "workers": 7,
+    "rows": 691200,
+    "dev_common": 0.003338806660930841,
+    "train_common": 0.003451871608396063,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 138,
+     "nfev": 200,
+     "cost": 0.001728475037851181,
+     "data": 0.001725935804198032,
+     "ridge": 2.539233653149062e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 9.222599160049204e-05,
+     "gradient_norm": 1.4471227674173857e-05
+    }
+   },
+   {
+    "stage": "h4s+1",
+    "plan": {
+     "budget": 150,
+     "extension": 1,
+     "horizon_ms": 4000,
+     "label": "h4s+1",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 1495.3461256287992,
+    "workers": 7,
+    "rows": 691200,
+    "dev_common": 0.003321385390406479,
+    "train_common": 0.003445669031943854,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 117,
+     "nfev": 150,
+     "cost": 0.0017259423744700507,
+     "data": 0.0017228345159719266,
+     "ridge": 3.1078584981241208e-06,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.04722712525253162,
+     "gradient_norm": 0.0025164699143192916
+    }
+   },
+   {
+    "stage": "h4s+2",
+    "plan": {
+     "budget": 150,
+     "extension": 2,
+     "horizon_ms": 4000,
+     "label": "h4s+2",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "skipped": true,
+    "skip_reason": "the previous extension gained less than 2 % on development",
+    "wall_s": 1495.3461256287992,
+    "workers": 7,
+    "rows": 691200,
+    "dev_common": 0.003321385390406479,
+    "train_common": 0.003445669031943854,
+    "dev_valid": 48,
+    "train_valid": 288
+   }
+  ],
+  "workers": 7,
+  "wall_s": 4275.0055732131,
+  "stage_cpu_s": 29339.35414970666
+ },
+ "bank-x1mlp-h16-1s-s142103:h4s+1": {
+  "source": "data/processed/learning/b10_covariance_information_v1/fits/bank-x1mlp-h16-1s-s142103/record.json",
+  "spec": {
+   "arch": "h16",
+   "family": "mlp",
+   "field_recipe": {
+    "output_time_s": [
+     0.005,
+     0.005,
+     0.5
+    ],
+    "ridge_rule": "weights",
+    "skip": true
+   },
+   "hidden": [
+    16
+   ],
+   "label": "development",
+   "ml_seed": 142103,
+   "name": "bank-x1mlp-h16-1s-s142103",
+   "objective": "common",
+   "plan": [
+    {
+     "budget": 60,
+     "horizon_ms": 300,
+     "label": "h0.3s",
+     "solver": "lm"
+    },
+    {
+     "budget": 60,
+     "horizon_ms": 500,
+     "label": "h0.5s",
+     "solver": "lm"
+    },
+    {
+     "budget": 80,
+     "horizon_ms": 1000,
+     "label": "h1s",
+     "solver": "lm"
+    },
+    {
+     "budget": 100,
+     "horizon_ms": 2000,
+     "label": "h2s",
+     "solver": "lm"
+    },
+    {
+     "budget": 200,
+     "horizon_ms": 4000,
+     "label": "h4s",
+     "solver": "lm"
+    },
+    {
+     "budget": 150,
+     "extension": 1,
+     "horizon_ms": 4000,
+     "label": "h4s+1",
+     "solver": "lm"
+    },
+    {
+     "budget": 150,
+     "extension": 2,
+     "horizon_ms": 4000,
+     "label": "h4s+2",
+     "solver": "lm"
+    }
+   ],
+   "provenance": {
+    "dataset_manifest_sha256": "c7b42dbececa4158ca73ad4b697a5d47fe56aaac563b5d710d147cb0dcb4c5b5",
+    "dataset_members_digest_sha256": "7bbfdca3b724e2c655118766a4a4a50a83cec58155b2d99634bfb3f788b0fa96",
+    "decision": "docs/decisions/0036-b10-direct-snn-learning.md",
+    "dev_panel": {
+     "futures": 48,
+     "label": "dev",
+     "members_digest_sha256": "6f0b27dfddcb39207e00a9d804c68f0ada2295ff1d9d92cf88f6d4b34f23b85e",
+     "start_sha256": "368db615b17b94aaba18019b636d997462f9fb541526ea29481393447a7a446c"
+    },
+    "protocol": "configs/protocols/b10_covariance_information.yaml",
+    "recipe_of": "b10_state_information_v1 fits/main-x1mlp-h16-1s-s141002",
+    "train_panel": {
+     "futures": 288,
+     "label": "train-g24-all12-t16",
+     "members_digest_sha256": "f77692e3098f76a3a97d92fd106c6e04bf2ae1a7f9cc6f73720b6ee2993a05ab",
+     "start_sha256": "30b3f148e04f8f44d28eaf11f5781ce13ae167b8e3ffb5b4c109c1d3059aab7d"
+    }
+   },
+   "ridge": 1e-06,
+   "scale": [
+    4.690372395833335,
+    16.15673958333333,
+    23.466453936987634
+   ],
+   "start_rule": "1s",
+   "subset": {
+    "graphs": null,
+    "histories": "all12",
+    "name": "full",
+    "panel": "train-g24-all12-t16",
+    "trials": null
+   }
+  },
+  "selection_rule": "lowest development common loss among the admissible ends of stages trained on the full 4 s horizon (and, for a nested fit, the zero-update parent of stage 0); admissible: every training and every development rollout valid under the eligibility guard",
+  "selected_stage_of_the_fit": "h4s+1",
+  "bank_end": "h4s+1",
+  "status": "complete",
+  "initial": {
+   "admissible": true,
+   "dev": 0.1106282304620797,
+   "train": 0.16014480399300987
+  },
+  "stages": [
+   {
+    "stage": "initial",
+    "plan": {
+     "label": "initial",
+     "solver": "none"
+    },
+    "admissible": true,
+    "dev_common": 0.1106282304620797,
+    "train_common": 0.16014480399300987,
+    "dev_valid": 48,
+    "train_valid": 288
+   },
+   {
+    "stage": "h0.3s",
+    "plan": {
+     "budget": 60,
+     "horizon_ms": 300,
+     "label": "h0.3s",
+     "solver": "lm"
+    },
+    "admissible": false,
+    "wall_s": 88.69417194277048,
+    "workers": 8,
+    "rows": 51840,
+    "dev_common": 0.046625515616142754,
+    "train_common": 0.07731041588107432,
+    "dev_valid": 48,
+    "train_valid": 279,
+    "fit": {
+     "iterations": 41,
+     "nfev": 60,
+     "cost": 0.0013241893269247,
+     "data": 0.0013240923572244996,
+     "ridge": 9.696970020036669e-08,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.015891195992848516,
+     "gradient_norm": 0.0822940966875535
+    }
+   },
+   {
+    "stage": "h0.5s",
+    "plan": {
+     "budget": 60,
+     "horizon_ms": 500,
+     "label": "h0.5s",
+     "solver": "lm"
+    },
+    "admissible": false,
+    "wall_s": 139.95168491080403,
+    "workers": 8,
+    "rows": 86400,
+    "dev_common": 0.04560886412008528,
+    "train_common": 0.08528157487239908,
+    "dev_valid": 47,
+    "train_valid": 277,
+    "fit": {
+     "iterations": 44,
+     "nfev": 60,
+     "cost": 0.001336809900048989,
+     "data": 0.001336708602139265,
+     "ridge": 1.01297909724049e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.06578052752853522,
+     "gradient_norm": 0.08083037861219666
+    }
+   },
+   {
+    "stage": "h1s",
+    "plan": {
+     "budget": 80,
+     "horizon_ms": 1000,
+     "label": "h1s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 308.96740993484855,
+    "workers": 8,
+    "rows": 172800,
+    "dev_common": 0.008862056019077259,
+    "train_common": 0.020671813654429844,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 51,
+     "nfev": 80,
+     "cost": 0.0013683292258219808,
+     "data": 0.0013682288217217922,
+     "ridge": 1.0040410018862068e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.0005370022336236942,
+     "gradient_norm": 0.12263578661256878
+    }
+   },
+   {
+    "stage": "h2s",
+    "plan": {
+     "budget": 100,
+     "horizon_ms": 2000,
+     "label": "h2s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 909.6240816749632,
+    "workers": 8,
+    "rows": 345600,
+    "dev_common": 0.002848123522910858,
+    "train_common": 0.0027890230321043594,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 83,
+     "nfev": 100,
+     "cost": 0.0013019105687558784,
+     "data": 0.0013018058150904245,
+     "ridge": 1.047536654538735e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.017159656402421657,
+     "gradient_norm": 0.014097164469076575
+    }
+   },
+   {
+    "stage": "h4s",
+    "plan": {
+     "budget": 200,
+     "horizon_ms": 4000,
+     "label": "h4s",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 3603.092274840921,
+    "workers": 8,
+    "rows": 691200,
+    "dev_common": 0.002636391784385392,
+    "train_common": 0.00256942700066138,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 179,
+     "nfev": 200,
+     "cost": 0.0012848283998989419,
+     "data": 0.00128471350033069,
+     "ridge": 1.1489956825203158e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.017625350023658372,
+     "gradient_norm": 0.09072677487767974
+    }
+   },
+   {
+    "stage": "h4s+1",
+    "plan": {
+     "budget": 150,
+     "extension": 1,
+     "horizon_ms": 4000,
+     "label": "h4s+1",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "wall_s": 2949.3485863879323,
+    "workers": 8,
+    "rows": 691200,
+    "dev_common": 0.0026315452112660996,
+    "train_common": 0.0025633566987591184,
+    "dev_valid": 48,
+    "train_valid": 288,
+    "fit": {
+     "iterations": 149,
+     "nfev": 150,
+     "cost": 0.001281805361296679,
+     "data": 0.0012816783493795594,
+     "ridge": 1.270119171195515e-07,
+     "status": 0,
+     "message": "the evaluation limit was reached",
+     "converged": false,
+     "radius": 0.004406337544773,
+     "gradient_norm": 0.08398976972440593
+    }
+   },
+   {
+    "stage": "h4s+2",
+    "plan": {
+     "budget": 150,
+     "extension": 2,
+     "horizon_ms": 4000,
+     "label": "h4s+2",
+     "solver": "lm"
+    },
+    "admissible": true,
+    "skipped": true,
+    "skip_reason": "the previous extension gained less than 2 % on development",
+    "wall_s": 2949.3485863879323,
+    "workers": 8,
+    "rows": 691200,
+    "dev_common": 0.0026315452112660996,
+    "train_common": 0.0025633566987591184,
+    "dev_valid": 48,
+    "train_valid": 288
+   }
+  ],
+  "workers": 8,
+  "wall_s": 8107.34002398327,
+  "stage_cpu_s": 63997.42567753792
+ },
+ "theta1": {
+  "source": "data/processed/learning/b10_arrakis_i06a_v1/erfc/published.json",
+  "selected": "erfc-main-zero",
+  "selection_rule": "the start with the lowest training objective (development data never selects)",
+  "starts": {
+   "erfc-main-perturbed0": {
+    "start": "perturbed0",
+    "objective_start": 1.2140708922030528,
+    "objective_final": 1.154424162133529,
+    "at_bound": 0,
+    "bound_v": 0.002,
+    "step_s": 0.000125,
+    "cases": 288,
+    "members": 4608,
+    "graphs": [
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     133,
+     134
+    ],
+    "zero_start_complete_forecasts": 274,
+    "final_complete_forecasts": 287,
+    "evaluations": 340,
+    "wall_s": 4587.244063627033,
+    "host": "node04",
+    "report": {
+     "cost_initial": 0.6070354461015267,
+     "cost": 0.5772120810667645,
+     "status": 3,
+     "message": "`xtol` termination condition is satisfied.",
+     "nfev": 23,
+     "njev": 15,
+     "accepted_iterations_bound": 100,
+     "batched_rollouts": 339,
+     "wall_s": 4359.532740045048
+    },
+    "scales": [
+     4.690372395833335,
+     16.15673958333333,
+     23.466453936987634
+    ]
+   },
+   "erfc-main-zero": {
+    "start": "zero",
+    "objective_start": 12.834201801216281,
+    "objective_final": 0.003786080791416065,
+    "at_bound": 9,
+    "bound_v": 0.002,
+    "step_s": 0.000125,
+    "cases": 288,
+    "members": 4608,
+    "graphs": [
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     133,
+     134
+    ],
+    "zero_start_complete_forecasts": 274,
+    "final_complete_forecasts": 288,
+    "evaluations": 781,
+    "wall_s": 9050.664419247012,
+    "host": "node04",
+    "report": {
+     "cost_initial": 6.417100900607986,
+     "cost": 0.0018930403957080324,
+     "status": 2,
+     "message": "`ftol` termination condition is satisfied.",
+     "nfev": 44,
+     "njev": 35,
+     "accepted_iterations_bound": 100,
+     "batched_rollouts": 780,
+     "wall_s": 8869.272127436998
+    },
+    "scales": [
+     4.690372395833335,
+     16.15673958333333,
+     23.466453936987634
+    ]
+   }
+  }
+ }
+}

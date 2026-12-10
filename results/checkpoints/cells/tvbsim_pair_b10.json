@@ -1,0 +1,365 @@
+{
+ "kind": "mesoreduce.tvbsim-default-transfer/1.0.0",
+ "label": "TVBSim default AdExMF TF (P_e 150k-labelled, P_i Sacha-labelled)",
+ "status": "imported comparator of unknown empirical coverage (ADR0024); not a MesoReduce calibration, not the matched MF1 TF, not a reproduced 150k calibration",
+ "source": {
+  "repository": "TVBSim (laboratory code, read only)",
+  "revision": "90bb733ca339439660f1be2f8c5196fbec6a1b1d",
+  "path_declared": "../../NeuroPSI_TVBSim_GitHub/TVBSim",
+  "dirty_at_pin": [
+   "scripts/ultimate_fitter.py"
+  ],
+  "files_sha256": {
+   "parameters/AdEx_MF_parameters.py": "c72d3c298caf219b52d5a5ef2349270aa51b4391214f4ef213e604a8a83c4fae",
+   "TVB_sim/models/AdExMF.py": "02251817b8db331e06a3504e9d89a76bec580d560ead2aff15f9008b0e0d25bd",
+   "MF_sim/run_simulations.py": "966f555f37bf0bdd374431b9a1335d9e9a82c7059ae2dd80958d6f304c83c336",
+   "sim/gK_gNa.py": "64a03eba0fef22dfddc5b9b3e4732288d5a05b013a3fa787774fa81d570d3433",
+   "scripts/comparing_TFs.py": "1ef29e89b09b2c6cb7f7a3aa51e03eb623a8a4f1b2b811dd91cd1af73af29f79",
+   "scripts/ultimate_fitter.py": "25656959422a72fbdc907fb61e186a91427ef515ecf88a2cec1c2c82173c3fa0"
+  },
+  "active_path": "MF_sim/run_simulations.py (MFModelParameters fields set on the model) -> TVB_sim/models/AdExMF.py: AdExMF1stOrder.TF / get_fluct_regime_vars / threshold_func_poly / estimate_firing_rate",
+  "defaults": {
+   "g_L_e": 10.0,
+   "g_L_i": 10.0,
+   "E_L_e": -62.0,
+   "E_L_i": -65.0,
+   "C_m": 200.0,
+   "b_e": 5.0,
+   "a_e": 0.0,
+   "b_i": 0.0,
+   "a_i": 0.0,
+   "tau_w_e": 500.0,
+   "tau_w_i": 1.0,
+   "E_e": 0.0,
+   "E_i": -80.0,
+   "Q_e": 1.5,
+   "Q_i": 5.0,
+   "tau_e_e": 5.0,
+   "tau_e_i": 5.0,
+   "tau_i": 5.0,
+   "N_tot": 10000,
+   "p_connect_e": 0.05,
+   "p_connect_i": 0.05,
+   "g": 0.2,
+   "T": 20.0,
+   "K_ext_e": 400,
+   "K_ext_i": 0,
+   "gK_gNa": false,
+   "delta_mu_V_e": 0.0,
+   "delta_mu_V_i": 0.0,
+   "alpha_e": 1.0,
+   "alpha_i": 1.0
+  },
+  "annotations": {
+   "P_e": [
+    "# Polynomial coefficients",
+    "# trained on noise data 150k with overestimation penalization hyperparameters alpha 4 k 4 b 0"
+   ],
+   "P_i": [
+    "# Sacha's inh"
+   ]
+  },
+  "alpha_used_by_active_tf": false,
+  "comparing_listing": {
+   "label": "150k_noise_alpha_4_k_4_b_0",
+   "listed_in": "scripts/comparing_TFs.py",
+   "listed_order": "sklearn PolynomialFeatures (1, V, S, T, V^2, VS, VT, S^2, ST, T^2)",
+   "equals_default_P_e_after_reordering": true,
+   "meaning": "corroborates the label of the default P_e; it does not establish the generating data, script version or sample count"
+  },
+  "fitter_design": {
+   "n_points": 150000,
+   "test_size": 0.3,
+   "fitting_rows": 105000,
+   "held_out_rows": 45000,
+   "noise_ranges": {
+    "b_e": [
+     "0",
+     "10"
+    ],
+    "a_e": [
+     "0",
+     "2"
+    ],
+    "E_L_e": [
+     "-70",
+     "-60"
+    ],
+    "E_L_i": [
+     "-70",
+     "-60"
+    ],
+    "tau_e": [
+     "3",
+     "7"
+    ],
+    "tau_i": [
+     "3",
+     "7"
+    ],
+    "g_L_e": [
+     "7",
+     "13"
+    ],
+    "g_L_i": [
+     "7",
+     "13"
+    ],
+    "iext_e": [
+     "0.01",
+     "30"
+    ],
+    "iext_i": [
+     "0.01",
+     "30"
+    ],
+    "Q_e": [
+     "1.5",
+     "1.5"
+    ],
+    "Q_i": [
+     "5.0",
+     "5.0"
+    ],
+    "E_e": [
+     "0.0",
+     "0.0"
+    ],
+    "E_i": [
+     "-80.0",
+     "-80.0"
+    ],
+    "C_m": [
+     "200.0",
+     "200.0"
+    ],
+    "tau_w": [
+     "500.0",
+     "500.0"
+    ],
+    "a_i": [
+     "0.0",
+     "0.0"
+    ],
+    "b_i": [
+     "0.0",
+     "0.0"
+    ],
+    "n_iext_e": [
+     "n_iext_e",
+     "n_iext_e"
+    ],
+    "n_iext_i": [
+     "n_iext_i",
+     "n_iext_i"
+    ]
+   },
+   "note": "declared configuration of the current, locally modified script; it does not certify how the default arrays were generated, and no raw dataset was located"
+  }
+ },
+ "formula": {
+  "rate": "F = erfc((V_thr - mu_V) / (sqrt(2) sigma_V)) / (2 tau_V) (no prefactor)",
+  "moments": "production membrane moments (Zerlaut et al. 2018, W in mu_V as di Volo et al. 2019), evaluated by smooth_threshold.surface_rates",
+  "basis_names": [
+   "1",
+   "V",
+   "S",
+   "T",
+   "V^2",
+   "S^2",
+   "T^2",
+   "V*S",
+   "V*T",
+   "S*T"
+  ],
+  "basis_order_checked": "AdExMF.exps_e == exps_i == production BASIS_EXPONENTS",
+  "normalization": {
+   "mu_V": [
+    -0.06,
+    0.01
+   ],
+   "sigma_V": [
+    0.004,
+    0.006
+   ],
+   "tau_N": [
+    0.5,
+    1.0
+   ]
+  },
+  "tau_N": "dimensionless tau_V g_L / C (TvN = T_V g_L / C_m in the source)",
+  "coefficient_units": "V (the source multiplies V_thre by 1e3 to mV)",
+  "excluded_source_conventions": [
+   {
+    "what": "units",
+    "source": "rates kHz, times ms, voltages mV, W pA, conductances nS, capacitance pF",
+    "here": "SI (Hz, s, V, A, S, F); converted exactly"
+   },
+   {
+    "what": "recurrent epsilon",
+    "source": "get_fluct_regime_vars: (Fe + 1e-6) and (Fi + 1e-6) kHz before the K (N p (1 - g), N p g) multiplication ('spontaneous release')",
+    "here": "not applied (no undocumented epsilon in the common MF1); measured by parity()"
+   },
+   {
+    "what": "leak of E",
+    "source": "MFModelParameters.E_L_e = -62 mV (E_L_i = -65 mV)",
+    "here": "the common source circuit keeps -65 mV for both; a source-default evaluation is a separate parity check, never the common-circuit comparison"
+   },
+   {
+    "what": "closure time and simulator",
+    "source": "T = 20 ms, TVB integrator, OU noise, Fe_ext clipping at 0, dynamic_T, delta_mu_V, gK_gNa",
+    "here": "not used: the comparator runs through the production MF1 (T = 5 ms, RK4) of the common circuit; only the TF is imported"
+   }
+  ]
+ },
+ "fits": {
+  "RS": {
+   "coefficients_V": [
+    -0.04829391053228397,
+    0.00015312526115162162,
+    -0.0018830942349703766,
+    0.0022357601238549274,
+    0.001287915223600697,
+    -0.011256391905113705,
+    0.007827691831503352,
+    0.0010805275269078643,
+    -0.003810751044498102,
+    0.009008257129081343
+   ],
+   "alpha": 1.0,
+   "source_name": "P_e"
+  },
+  "FS": {
+   "coefficients_V": [
+    -0.05184978,
+    0.0061593,
+    -0.01403522,
+    0.00166511,
+    -0.0020559,
+    0.00318432,
+    -0.03112775,
+    0.00656668,
+    0.00171829,
+    -0.04516385
+   ],
+   "alpha": 1.0,
+   "source_name": "P_i"
+  }
+ },
+ "coverage": {
+  "status": "unknown",
+  "note": "empirical calibration support UNKNOWN: the raw dataset / checkpoint of the default coefficients was not located in the TVBSim checkout; the fitter's declared design is provenance, not a sampled box; nothing is recorded or invented as support"
+ },
+ "physical_fingerprint": {
+  "cells": {
+   "FS": {
+    "cell_type": "FS",
+    "values": {
+     "C": 2e-10,
+     "gL": 1e-08,
+     "EL": -0.065,
+     "Delta": 0.0005,
+     "VT": -0.05,
+     "Vcut": -0.0475,
+     "Vr": -0.065,
+     "tau_w": 1000000.0,
+     "a": 0.0,
+     "b": 0.0,
+     "refractory": 0.005,
+     "v_init": -0.06,
+     "tau_e": 0.005,
+     "E_e": 0.0,
+     "Q_e": 1.5000000000000002e-09,
+     "tau_i": 0.005,
+     "E_i": -0.08,
+     "Q_i": 5e-09
+    },
+    "units": {
+     "C": "F",
+     "gL": "S",
+     "EL": "V",
+     "Delta": "V",
+     "VT": "V",
+     "Vcut": "V",
+     "Vr": "V",
+     "tau_w": "s",
+     "a": "S",
+     "b": "A",
+     "refractory": "s",
+     "v_init": "V",
+     "tau_e": "s",
+     "E_e": "V",
+     "Q_e": "S",
+     "tau_i": "s",
+     "E_i": "V",
+     "Q_i": "S"
+    },
+    "w_init": 0.0
+   },
+   "RS": {
+    "cell_type": "RS",
+    "values": {
+     "C": 2e-10,
+     "gL": 1e-08,
+     "EL": -0.065,
+     "Delta": 0.002,
+     "VT": -0.05,
+     "Vcut": -0.04,
+     "Vr": -0.065,
+     "tau_w": 0.5,
+     "a": 0.0,
+     "b": 1e-11,
+     "refractory": 0.005,
+     "v_init": -0.06,
+     "tau_e": 0.005,
+     "E_e": 0.0,
+     "Q_e": 1.5000000000000002e-09,
+     "tau_i": 0.005,
+     "E_i": -0.08,
+     "Q_i": 5e-09
+    },
+    "units": {
+     "C": "F",
+     "gL": "S",
+     "EL": "V",
+     "Delta": "V",
+     "VT": "V",
+     "Vcut": "V",
+     "Vr": "V",
+     "tau_w": "s",
+     "a": "S",
+     "b": "A",
+     "refractory": "s",
+     "v_init": "V",
+     "tau_e": "s",
+     "E_e": "V",
+     "Q_e": "S",
+     "tau_i": "s",
+     "E_i": "V",
+     "Q_i": "S"
+    },
+    "w_init": 0.0
+   }
+  },
+  "afferents_per_cell": {
+   "excitatory": 400,
+   "inhibitory": 100
+  },
+  "input": "independent Poisson afferents at rate f each; aggregate arrivals K f",
+  "units": {
+   "source_rate": "Hz",
+   "adaptation": "A",
+   "output_rate": "Hz"
+  }
+ },
+ "lineage": {
+  "circuit_view": {
+   "rule": "held-W rows are b-invariant (dw/dt and w += b removed; moments without b, tau_w): only RS b differs between the circuits (field diff checked), so the cellular function is shared; the view carries the target circuit's fingerprint (ADR0017 witness b100 / b10)",
+   "target_circuit": "b10",
+   "coefficients_sha256": "3296e830eee5c78f8ccbd97b4e5ddc838f5b8057aded557b0e60e2d3486f91b8",
+   "source_record": "1abe7af61cbe36bf"
+  }
+ },
+ "content_sha256": "15f956da547a477b2319120c7074f99d7c2c35c51b99eed66a05db9ad4815ea1",
+ "artifact_id": "15f956da547a477b"
+}

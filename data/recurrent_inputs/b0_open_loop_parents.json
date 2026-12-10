@@ -1,0 +1,4910 @@
+{
+ "study": "fs_response_input_law_v1 (ADR0027), factorial stage",
+ "states": {
+  "parent/b0p-b0-g73-s730300-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730300-constant",
+   "nu_E": 7.36675,
+   "nu_I": 21.6175,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g73-s730301-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730301-constant",
+   "nu_E": 7.519,
+   "nu_I": 21.8895,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g73-s730302-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730302-constant",
+   "nu_E": 7.527,
+   "nu_I": 21.912,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g73-s730303-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730303-constant",
+   "nu_E": 7.493375,
+   "nu_I": 21.8525,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g73-s730304-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730304-constant",
+   "nu_E": 7.498,
+   "nu_I": 21.86,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g73-s730305-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730305-constant",
+   "nu_E": 7.51525,
+   "nu_I": 21.883,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g73-s730306-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730306-constant",
+   "nu_E": 7.555375,
+   "nu_I": 21.9775,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g73-s730307-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730307-constant",
+   "nu_E": 7.520125,
+   "nu_I": 21.901,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g74-s730300-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730300-constant",
+   "nu_E": 7.18375,
+   "nu_I": 21.3165,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g74-s730301-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730301-constant",
+   "nu_E": 7.24475,
+   "nu_I": 21.426,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g74-s730302-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730302-constant",
+   "nu_E": 7.170375,
+   "nu_I": 21.299,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g74-s730303-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730303-constant",
+   "nu_E": 7.12775,
+   "nu_I": 21.205,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g74-s730304-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730304-constant",
+   "nu_E": 7.1945,
+   "nu_I": 21.3235,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g74-s730305-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730305-constant",
+   "nu_E": 7.25075,
+   "nu_I": 21.458,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g74-s730306-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730306-constant",
+   "nu_E": 7.209625,
+   "nu_I": 21.3765,
+   "W_pa": 5.417204947864679e-07
+  },
+  "parent/b0p-b0-g74-s730307-constant": {
+   "circuit": "b0",
+   "kind": "b0_parent",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730307-constant",
+   "nu_E": 7.29075,
+   "nu_I": 21.516,
+   "W_pa": 5.417204947864679e-07
+  }
+ },
+ "snn_reference_b0": {
+  "E": {
+   "mean_hz": 7.3541953125,
+   "se_hz": 0.01356860455264796,
+   "per_graph": {
+    "73": 7.499359375,
+    "74": 7.20903125
+   }
+  },
+  "I": {
+   "mean_hz": 21.61334375,
+   "se_hz": 0.025683999479073905,
+   "per_graph": {
+    "73": 21.861625,
+    "74": 21.3650625
+   }
+  }
+ },
+ "input_u_hz": [
+  2.5,
+  0.0
+ ],
+ "knockouts": {
+  "regularity_off": "the renewal remainder replaced by its Poisson limit (the old law); pairing, Cox and means unchanged",
+  "pairing_off": "the paired E / I events replaced by independent Poisson copies of the same intensity c in each stream (E and I counts from independent realizations of the same law); both marginal processes unchanged (E: paired + Cox residual + external; I: paired + renewal remainder + external); moments: the paired cross term (var_pair, S0_pair) removed, every other part unchanged; C form: kappa and kappa V columns zero, excess_e and reg_i unchanged",
+  "independent": "no pairing, no Cox excess, Poisson remainder (c = 0, a_e = 0, renewal off) at the same means; the generalized moments must equal the production moments (relative 1e-12); the response keeps its own fitted coefficients (they are not th_nn's)",
+  "averaging_off": "the point response (zero spread)"
+ },
+ "configs": {
+  "control-th_nn": {
+   "config": {
+    "type": "control",
+    "provider": "th_nn",
+    "roots": true,
+    "feedback": true,
+    "name": "control-th_nn"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 6.9401713896591195,
+      "I": 21.656977672748905
+     },
+     "residual_hz": {
+      "E": -0.4265786103408802,
+      "I": 0.039477672748905235
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 7.07034859807782,
+      "I": 22.13671374580229
+     },
+     "residual_hz": {
+      "E": -0.4486514019221799,
+      "I": 0.24721374580228783
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 7.05447288695355,
+      "I": 22.115201281092638
+     },
+     "residual_hz": {
+      "E": -0.4725271130464499,
+      "I": 0.2032012810926389
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 7.024406061814557,
+      "I": 22.00633789321019
+     },
+     "residual_hz": {
+      "E": -0.4689689381854434,
+      "I": 0.15383789321019137
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 7.030430653098689,
+      "I": 22.02519814865466
+     },
+     "residual_hz": {
+      "E": -0.46756934690131136,
+      "I": 0.16519814865466032
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 7.066618469603227,
+      "I": 22.12379548130099
+     },
+     "residual_hz": {
+      "E": -0.4486315303967734,
+      "I": 0.24079548130099226
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 7.03764913047359,
+      "I": 22.12012094932364
+     },
+     "residual_hz": {
+      "E": -0.5177258695264095,
+      "I": 0.14262094932363922
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 7.045123057592978,
+      "I": 22.08633650055164
+     },
+     "residual_hz": {
+      "E": -0.4750019424070224,
+      "I": 0.18533650055163875
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 6.710572459232459,
+      "I": 20.932209232291534
+     },
+     "residual_hz": {
+      "E": -0.4731775407675407,
+      "I": -0.3842907677084675
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 6.762447101067415,
+      "I": 21.122608755129495
+     },
+     "residual_hz": {
+      "E": -0.48230289893258504,
+      "I": -0.30339124487050384
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 6.681647743686003,
+      "I": 20.854218941917026
+     },
+     "residual_hz": {
+      "E": -0.4887272563139966,
+      "I": -0.44478105808297386
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 6.6921504747478915,
+      "I": 20.8180212756996
+     },
+     "residual_hz": {
+      "E": -0.4355995252521083,
+      "I": -0.38697872430039837
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 6.752943658297269,
+      "I": 21.03435323546816
+     },
+     "residual_hz": {
+      "E": -0.4415563417027304,
+      "I": -0.2891467645318393
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 6.710339742021346,
+      "I": 21.02295354380443
+     },
+     "residual_hz": {
+      "E": -0.540410257978654,
+      "I": -0.43504645619556825
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 6.696147698658838,
+      "I": 20.937575524987146
+     },
+     "residual_hz": {
+      "E": -0.5134773013411618,
+      "I": -0.43892447501285403
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 6.781233777092406,
+      "I": 21.22437490620433
+     },
+     "residual_hz": {
+      "E": -0.5095162229075942,
+      "I": -0.2916250937956697
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    }
+   }
+  },
+  "control-fit20_w0": {
+   "config": {
+    "type": "control",
+    "provider": "fit20_w0",
+    "roots": true,
+    "feedback": true,
+    "name": "control-fit20_w0"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 6.847848800761265,
+      "I": 24.580585442796334
+     },
+     "residual_hz": {
+      "E": -0.5189011992387345,
+      "I": 2.9630854427963342
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 6.978685262959178,
+      "I": 25.29373513872987
+     },
+     "residual_hz": {
+      "E": -0.5403147370408226,
+      "I": 3.4042351387298666
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 6.95797053252657,
+      "I": 25.24670377853845
+     },
+     "residual_hz": {
+      "E": -0.5690294674734302,
+      "I": 3.334703778538451
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 6.927530362158316,
+      "I": 25.083700945793638
+     },
+     "residual_hz": {
+      "E": -0.5658446378416846,
+      "I": 3.2312009457936384
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 6.934010528912741,
+      "I": 25.113137202428756
+     },
+     "residual_hz": {
+      "E": -0.5639894710872593,
+      "I": 3.253137202428757
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 6.974832448415446,
+      "I": 25.27413251735071
+     },
+     "residual_hz": {
+      "E": -0.5404175515845537,
+      "I": 3.3911325173507123
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 6.932460645706445,
+      "I": 25.22702677404829
+     },
+     "residual_hz": {
+      "E": -0.6229143542935551,
+      "I": 3.2495267740482916
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 6.947862957250515,
+      "I": 25.201408724862763
+     },
+     "residual_hz": {
+      "E": -0.5722620427494851,
+      "I": 3.3004087248627627
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 6.601459722140844,
+      "I": 23.463452629564443
+     },
+     "residual_hz": {
+      "E": -0.5822902778591557,
+      "I": 2.146952629564442
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 6.653786921605454,
+      "I": 23.743219585817716
+     },
+     "residual_hz": {
+      "E": -0.5909630783945454,
+      "I": 2.3172195858177176
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 6.568773697156466,
+      "I": 23.337632162855968
+     },
+     "residual_hz": {
+      "E": -0.6016013028435339,
+      "I": 2.0386321628559685
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 6.588651797039392,
+      "I": 23.315011795370125
+     },
+     "residual_hz": {
+      "E": -0.5390982029606075,
+      "I": 2.110011795370127
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 6.6508736719809205,
+      "I": 23.635149722933818
+     },
+     "residual_hz": {
+      "E": -0.5436263280190792,
+      "I": 2.3116497229338187
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 6.589823328172874,
+      "I": 23.55947468152139
+     },
+     "residual_hz": {
+      "E": -0.6609266718271263,
+      "I": 2.101474681521392
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 6.579657496836543,
+      "I": 23.447624078516967
+     },
+     "residual_hz": {
+      "E": -0.6299675031634573,
+      "I": 2.0711240785169664
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 6.668614813910675,
+      "I": 23.879753068717058
+     },
+     "residual_hz": {
+      "E": -0.6221351860893254,
+      "I": 2.3637530687170596
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    }
+   }
+  },
+  "control-tvbsim_default": {
+   "config": {
+    "type": "control",
+    "provider": "tvbsim_default",
+    "roots": true,
+    "feedback": true,
+    "name": "control-tvbsim_default"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 7.096570768693497,
+      "I": 21.00428546690171
+     },
+     "residual_hz": {
+      "E": -0.27017923130650257,
+      "I": -0.6132145330982901
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 7.236665455563799,
+      "I": 21.5557609492762
+     },
+     "residual_hz": {
+      "E": -0.28233454443620154,
+      "I": -0.3337390507238034
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 7.221554563583869,
+      "I": 21.540647218029367
+     },
+     "residual_hz": {
+      "E": -0.3054454364161314,
+      "I": -0.37135278197063215
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 7.18934038444846,
+      "I": 21.41570793162537
+     },
+     "residual_hz": {
+      "E": -0.3040346155515401,
+      "I": -0.43679206837462914
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 7.195641281445927,
+      "I": 21.43655381163351
+     },
+     "residual_hz": {
+      "E": -0.30235871855407304,
+      "I": -0.4234461883664906
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 7.232701786756727,
+      "I": 21.54108103395603
+     },
+     "residual_hz": {
+      "E": -0.28254821324327306,
+      "I": -0.3419189660439699
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 7.2070111293800565,
+      "I": 21.5639173746009
+     },
+     "residual_hz": {
+      "E": -0.34836387061994323,
+      "I": -0.41358262539909774
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 7.21180283124794,
+      "I": 21.508833551697343
+     },
+     "residual_hz": {
+      "E": -0.30832216875205987,
+      "I": -0.3921664483026568
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 6.854964905350796,
+      "I": 20.208783205006668
+     },
+     "residual_hz": {
+      "E": -0.3287850946492039,
+      "I": -1.1077167949933333
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 6.911124326973247,
+      "I": 20.425048809547842
+     },
+     "residual_hz": {
+      "E": -0.33362567302675306,
+      "I": -1.000951190452156
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 6.825195403463429,
+      "I": 20.127577176534192
+     },
+     "residual_hz": {
+      "E": -0.34517959653657115,
+      "I": -1.1714228234658073
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 6.832393752332183,
+      "I": 20.06747083099162
+     },
+     "residual_hz": {
+      "E": -0.2953562476678169,
+      "I": -1.1375291690083777
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 6.897885684850929,
+      "I": 20.31103326632787
+     },
+     "residual_hz": {
+      "E": -0.29661431514907033,
+      "I": -1.012466733672131
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 6.859830020851376,
+      "I": 20.335414913883394
+     },
+     "residual_hz": {
+      "E": -0.39091997914862375,
+      "I": -1.1225850861166045
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 6.842598365226068,
+      "I": 20.229858508910393
+     },
+     "residual_hz": {
+      "E": -0.36702663477393216,
+      "I": -1.146641491089607
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 6.933252247066114,
+      "I": 20.54936554166715
+     },
+     "residual_hz": {
+      "E": -0.3574977529338863,
+      "I": -0.9666344583328481
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    }
+   }
+  },
+  "parent-C-alpha_one": {
+   "config": {
+    "type": "parent",
+    "arm": "C",
+    "roots": true,
+    "feedback": true,
+    "name": "parent-C-alpha_one"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 5.7735219786579695,
+      "I": 19.75603213557484
+     },
+     "residual_hz": {
+      "E": -1.5932280213420302,
+      "I": -1.8614678644251583
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 5.8934956552860145,
+      "I": 20.21415998558541
+     },
+     "residual_hz": {
+      "E": -1.6255043447139856,
+      "I": -1.6753400144145907
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 5.8794707342909724,
+      "I": 20.194924313368055
+     },
+     "residual_hz": {
+      "E": -1.6475292657090277,
+      "I": -1.7170756866319437
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 5.851786370726211,
+      "I": 20.09100959788355
+     },
+     "residual_hz": {
+      "E": -1.6415886292737891,
+      "I": -1.7614904021164506
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 5.857284439156754,
+      "I": 20.108904256664182
+     },
+     "residual_hz": {
+      "E": -1.6407155608432467,
+      "I": -1.7510957433358172
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 5.890070479881067,
+      "I": 20.201848829225135
+     },
+     "residual_hz": {
+      "E": -1.625179520118933,
+      "I": -1.6811511707748643
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 5.86507848726957,
+      "I": 20.20201841664113
+     },
+     "residual_hz": {
+      "E": -1.6902965127304297,
+      "I": -1.775481583358868
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 5.870944119758556,
+      "I": 20.16755112231998
+     },
+     "residual_hz": {
+      "E": -1.6491808802414445,
+      "I": -1.7334488776800185
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 5.56409774383978,
+      "I": 19.068892585042757
+     },
+     "residual_hz": {
+      "E": -1.6196522561602196,
+      "I": -2.247607414957244
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 5.611822567542174,
+      "I": 19.250440165737466
+     },
+     "residual_hz": {
+      "E": -1.6329274324578256,
+      "I": -2.1755598342625326
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 5.537950838238245,
+      "I": 18.995565057737288
+     },
+     "residual_hz": {
+      "E": -1.6324241617617545,
+      "I": -2.3034349422627116
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 5.546412810604324,
+      "I": 18.95836964095247
+     },
+     "residual_hz": {
+      "E": -1.5813371893956756,
+      "I": -2.246630359047529
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 5.602215748709744,
+      "I": 19.164358832108615
+     },
+     "residual_hz": {
+      "E": -1.5922842512902555,
+      "I": -2.1591411678913843
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 5.5653881150538735,
+      "I": 19.158748001637232
+     },
+     "residual_hz": {
+      "E": -1.6853618849461265,
+      "I": -2.2992519983627666
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 5.551779769881008,
+      "I": 19.076125584727983
+     },
+     "residual_hz": {
+      "E": -1.6578452301189923,
+      "I": -2.3003744152720174
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 5.629652533658297,
+      "I": 19.348690730386483
+     },
+     "residual_hz": {
+      "E": -1.6610974663417029,
+      "I": -2.167309269613515
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    }
+   }
+  },
+  "parent-G-alpha_one": {
+   "config": {
+    "type": "parent",
+    "arm": "G",
+    "roots": true,
+    "feedback": true,
+    "name": "parent-G-alpha_one"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 5.3428283268494345,
+      "I": 18.555546799863443
+     },
+     "residual_hz": {
+      "E": -2.023921673150565,
+      "I": -3.061953200136557
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 5.461039875276445,
+      "I": 19.031401077971783
+     },
+     "residual_hz": {
+      "E": -2.0579601247235555,
+      "I": -2.858098922028219
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 5.448697802084922,
+      "I": 19.013140118621077
+     },
+     "residual_hz": {
+      "E": -2.078302197915078,
+      "I": -2.8988598813789217
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 5.421403217027374,
+      "I": 18.90511301635771
+     },
+     "residual_hz": {
+      "E": -2.0719717829726267,
+      "I": -2.9473869836422892
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 5.426699493675339,
+      "I": 18.923567258724745
+     },
+     "residual_hz": {
+      "E": -2.0713005063246612,
+      "I": -2.9364327412752544
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 5.457686150402192,
+      "I": 19.018627131892522
+     },
+     "residual_hz": {
+      "E": -2.057563849597808,
+      "I": -2.864372868107477
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 5.43726554883905,
+      "I": 19.02375027660782
+     },
+     "residual_hz": {
+      "E": -2.11810945116095,
+      "I": -2.9537497233921783
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 5.440493297982895,
+      "I": 18.98491618435265
+     },
+     "residual_hz": {
+      "E": -2.079631702017105,
+      "I": -2.916083815647351
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 5.142456291344496,
+      "I": 17.850438862282598
+     },
+     "residual_hz": {
+      "E": -2.0412937086555036,
+      "I": -3.4660611377174035
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 5.188888648672225,
+      "I": 18.03766374807853
+     },
+     "residual_hz": {
+      "E": -2.055861351327775,
+      "I": -3.3883362519214693
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 5.117953158903594,
+      "I": 17.77602120558988
+     },
+     "residual_hz": {
+      "E": -2.0524218410964057,
+      "I": -3.5229787944101183
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 5.123884498767683,
+      "I": 17.73485215867895
+     },
+     "residual_hz": {
+      "E": -2.003865501232317,
+      "I": -3.4701478413210474
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 5.177800712190991,
+      "I": 17.946703590003356
+     },
+     "residual_hz": {
+      "E": -2.0166992878090086,
+      "I": -3.3767964099966434
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 5.1467155594189595,
+      "I": 17.946832789663286
+     },
+     "residual_hz": {
+      "E": -2.1040344405810405,
+      "I": -3.511167210336712
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 5.1323528874647755,
+      "I": 17.86023324669319
+     },
+     "residual_hz": {
+      "E": -2.0772721125352245,
+      "I": -3.516266753306809
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 5.207411473565126,
+      "I": 18.14052382737789
+     },
+     "residual_hz": {
+      "E": -2.083338526434874,
+      "I": -3.3754761726221076
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": null,
+      "I": null
+     }
+    }
+   }
+  },
+  "joint-C2-averaged-new-none": {
+   "config": {
+    "type": "joint",
+    "candidate": "C2",
+    "averaging": "averaged",
+    "law": "new",
+    "knockout": null,
+    "roots": true,
+    "feedback": false,
+    "name": "joint-C2-averaged-new-none"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 8.371474076171936,
+      "I": 22.94256904761701
+     },
+     "residual_hz": {
+      "E": 1.0047240761719358,
+      "I": 1.32506904761701
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.06146589843041047
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 8.550711623778254,
+      "I": 23.455222885601952
+     },
+     "residual_hz": {
+      "E": 1.0317116237782535,
+      "I": 1.56572288560195
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 8.539004696395187,
+      "I": 23.441101726835612
+     },
+     "residual_hz": {
+      "E": 1.012004696395187,
+      "I": 1.5291017268356129
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 8.498140975407406,
+      "I": 23.325341760641034
+     },
+     "residual_hz": {
+      "E": 1.0047659754074054,
+      "I": 1.4728417606410353
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 8.50551884728682,
+      "I": 23.344681158460208
+     },
+     "residual_hz": {
+      "E": 1.0075188472868204,
+      "I": 1.4846811584602086
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 8.545803751534232,
+      "I": 23.441632001294952
+     },
+     "residual_hz": {
+      "E": 1.0305537515342316,
+      "I": 1.5586320012949528
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 8.534228363173394,
+      "I": 23.462402069552212
+     },
+     "residual_hz": {
+      "E": 0.9788533631733944,
+      "I": 1.4849020695522128
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.13362913691048042
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 8.527667088039747,
+      "I": 23.411630086422594
+     },
+     "residual_hz": {
+      "E": 1.007542088039747,
+      "I": 1.5106300864225943
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 8.088431122838394,
+      "I": 22.19526603338309
+     },
+     "residual_hz": {
+      "E": 0.9046811228383937,
+      "I": 0.8787660333830871
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 8.159712228625265,
+      "I": 22.399357499015057
+     },
+     "residual_hz": {
+      "E": 0.9149622286252654,
+      "I": 0.9733574990150586
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.08289523375586304
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 8.056416344092053,
+      "I": 22.118537210211333
+     },
+     "residual_hz": {
+      "E": 0.8860413440920532,
+      "I": 0.8195372102113332
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.119108476759353
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 8.05034605619465,
+      "I": 22.061354844920164
+     },
+     "residual_hz": {
+      "E": 0.9225960561946502,
+      "I": 0.8563548449201654
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.1200544774341105
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 8.132012560509114,
+      "I": 22.291727566042418
+     },
+     "residual_hz": {
+      "E": 0.9375125605091146,
+      "I": 0.9682275660424189
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 8.113295159586038,
+      "I": 22.315084641664136
+     },
+     "residual_hz": {
+      "E": 0.8625451595860376,
+      "I": 0.8570846416641373
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07550973538401774
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 8.084628068689696,
+      "I": 22.21535643021658
+     },
+     "residual_hz": {
+      "E": 0.8750030686896961,
+      "I": 0.8388564302165804
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 8.194542180322845,
+      "I": 22.51639397298076
+     },
+     "residual_hz": {
+      "E": 0.9037921803228448,
+      "I": 1.0003939729807634
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07550973538401774
+     }
+    }
+   }
+  },
+  "joint-GC-averaged-new-none": {
+   "config": {
+    "type": "joint",
+    "candidate": "GC",
+    "averaging": "averaged",
+    "law": "new",
+    "knockout": null,
+    "roots": true,
+    "feedback": true,
+    "name": "joint-GC-averaged-new-none"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 7.197032877186893,
+      "I": 22.94256904761701
+     },
+     "residual_hz": {
+      "E": -0.1697171228131067,
+      "I": 1.32506904761701
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.06146589843041047
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 7.372583669190971,
+      "I": 23.455222885601952
+     },
+     "residual_hz": {
+      "E": -0.14641633080902938,
+      "I": 1.56572288560195
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 7.3614116102470115,
+      "I": 23.441101726835612
+     },
+     "residual_hz": {
+      "E": -0.16558838975298862,
+      "I": 1.5291017268356129
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 7.321235595276794,
+      "I": 23.325341760641034
+     },
+     "residual_hz": {
+      "E": -0.17213940472320655,
+      "I": 1.4728417606410353
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 7.328456050673566,
+      "I": 23.344681158460208
+     },
+     "residual_hz": {
+      "E": -0.16954394932643435,
+      "I": 1.4846811584602086
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 7.367760354040811,
+      "I": 23.441632001294952
+     },
+     "residual_hz": {
+      "E": -0.14748964595918856,
+      "I": 1.5586320012949528
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 7.357382849919391,
+      "I": 23.462402069552212
+     },
+     "residual_hz": {
+      "E": -0.19799215008060855,
+      "I": 1.4849020695522128
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.13362913691048042
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 7.350303749135569,
+      "I": 23.411630086422594
+     },
+     "residual_hz": {
+      "E": -0.16982125086443123,
+      "I": 1.5106300864225943
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 6.923406783091873,
+      "I": 22.19526603338309
+     },
+     "residual_hz": {
+      "E": -0.2603432169081268,
+      "I": 0.8787660333830871
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 6.992058771912642,
+      "I": 22.399357499015057
+     },
+     "residual_hz": {
+      "E": -0.25269122808735744,
+      "I": 0.9733574990150586
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.08289523375586304
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 6.8926365253829704,
+      "I": 22.118537210211333
+     },
+     "residual_hz": {
+      "E": -0.2777384746170295,
+      "I": 0.8195372102113332
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.119108476759353
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 6.88693865379328,
+      "I": 22.061354844920164
+     },
+     "residual_hz": {
+      "E": -0.24081134620672007,
+      "I": 0.8563548449201654
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.1200544774341105
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 6.965334704057654,
+      "I": 22.291727566042418
+     },
+     "residual_hz": {
+      "E": -0.22916529594234536,
+      "I": 0.9682275660424189
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 6.947401779534814,
+      "I": 22.315084641664136
+     },
+     "residual_hz": {
+      "E": -0.3033482204651863,
+      "I": 0.8570846416641373
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07550973538401774
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 6.919743711930352,
+      "I": 22.21535643021658
+     },
+     "residual_hz": {
+      "E": -0.2898812880696475,
+      "I": 0.8388564302165804
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 7.0257950036076835,
+      "I": 22.51639397298076
+     },
+     "residual_hz": {
+      "E": -0.26495499639231657,
+      "I": 1.0003939729807634
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07550973538401774
+     }
+    }
+   }
+  },
+  "joint-G2-averaged-new-none": {
+   "config": {
+    "type": "joint",
+    "candidate": "G2",
+    "averaging": "averaged",
+    "law": "new",
+    "knockout": null,
+    "roots": true,
+    "feedback": true,
+    "name": "joint-G2-averaged-new-none"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 7.197032877186893,
+      "I": 22.809711098729792
+     },
+     "residual_hz": {
+      "E": -0.1697171228131067,
+      "I": 1.1922110987297927
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.06146589843041047
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 7.372583669190971,
+      "I": 23.374123452705255
+     },
+     "residual_hz": {
+      "E": -0.14641633080902938,
+      "I": 1.4846234527052538
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 7.3614116102470115,
+      "I": 23.35980907730643
+     },
+     "residual_hz": {
+      "E": -0.16558838975298862,
+      "I": 1.447809077306431
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 7.321235595276794,
+      "I": 23.23225087988103
+     },
+     "residual_hz": {
+      "E": -0.17213940472320655,
+      "I": 1.3797508798810298
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 7.328456050673566,
+      "I": 23.253453145132603
+     },
+     "residual_hz": {
+      "E": -0.16954394932643435,
+      "I": 1.3934531451326038
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 7.367760354040811,
+      "I": 23.35916369161103
+     },
+     "residual_hz": {
+      "E": -0.14748964595918856,
+      "I": 1.4761636916110312
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 7.357382849919391,
+      "I": 23.38560253191367
+     },
+     "residual_hz": {
+      "E": -0.19799215008060855,
+      "I": 1.40810253191367
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.13362913691048042
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 7.350303749135569,
+      "I": 23.32749805136946
+     },
+     "residual_hz": {
+      "E": -0.16982125086443123,
+      "I": 1.4264980513694603
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 6.923406783091873,
+      "I": 21.99398363815484
+     },
+     "residual_hz": {
+      "E": -0.2603432169081268,
+      "I": 0.6774836381548397
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 6.992058771912642,
+      "I": 22.21735829392605
+     },
+     "residual_hz": {
+      "E": -0.25269122808735744,
+      "I": 0.7913582939260522
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.08289523375586304
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 6.8926365253829704,
+      "I": 21.910885376879236
+     },
+     "residual_hz": {
+      "E": -0.2777384746170295,
+      "I": 0.6118853768792363
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.119108476759353
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 6.88693865379328,
+      "I": 21.846322733942287
+     },
+     "residual_hz": {
+      "E": -0.24081134620672007,
+      "I": 0.6413227339422889
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.1200544774341105
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 6.965334704057654,
+      "I": 22.097977713418718
+     },
+     "residual_hz": {
+      "E": -0.22916529594234536,
+      "I": 0.7744777134187188
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 6.947401779534814,
+      "I": 22.1277792479361
+     },
+     "residual_hz": {
+      "E": -0.3033482204651863,
+      "I": 0.669779247936102
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07550973538401774
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 6.919743711930352,
+      "I": 22.017635277908905
+     },
+     "residual_hz": {
+      "E": -0.2898812880696475,
+      "I": 0.641135277908905
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 7.0257950036076835,
+      "I": 22.346599229597505
+     },
+     "residual_hz": {
+      "E": -0.26495499639231657,
+      "I": 0.8305992295975066
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07550973538401774
+     }
+    }
+   }
+  },
+  "joint-G2-averaged-old-none": {
+   "config": {
+    "type": "joint",
+    "candidate": "G2",
+    "averaging": "averaged",
+    "law": "old",
+    "knockout": null,
+    "roots": true,
+    "feedback": false,
+    "name": "joint-G2-averaged-old-none"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 8.884357679281514,
+      "I": 23.39631000580181
+     },
+     "residual_hz": {
+      "E": 1.5176076792815145,
+      "I": 1.7788100058018088
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.06885139680225576
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 9.090250403553213,
+      "I": 23.907290149028768
+     },
+     "residual_hz": {
+      "E": 1.571250403553213,
+      "I": 2.017790149028766
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 9.079773077291643,
+      "I": 23.893420415339474
+     },
+     "residual_hz": {
+      "E": 1.5527730772916426,
+      "I": 1.9814204153394748
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 9.032905073902121,
+      "I": 23.778167898995203
+     },
+     "residual_hz": {
+      "E": 1.539530073902121,
+      "I": 1.9256678989952043
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 9.041122458875883,
+      "I": 23.79741138467492
+     },
+     "residual_hz": {
+      "E": 1.5431224588758825,
+      "I": 1.9374113846749204
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 9.084668346154409,
+      "I": 23.893765335020035
+     },
+     "residual_hz": {
+      "E": 1.569418346154409,
+      "I": 2.010765335020036
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 9.079726165554323,
+      "I": 23.91495922769834
+     },
+     "residual_hz": {
+      "E": 1.5243511655543234,
+      "I": 1.9374592276983407
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.06190959647906607
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 9.067175163148875,
+      "I": 23.864110774469896
+     },
+     "residual_hz": {
+      "E": 1.5470501631488744,
+      "I": 1.9631107744698966
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 8.570118012185011,
+      "I": 22.650030957805534
+     },
+     "residual_hz": {
+      "E": 1.3863680121850113,
+      "I": 1.3335309578055323
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 8.65139459002158,
+      "I": 22.85430585288408
+     },
+     "residual_hz": {
+      "E": 1.40664459002158,
+      "I": 1.4283058528840833
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.06883483422782348
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 8.535778979982883,
+      "I": 22.57339950510376
+     },
+     "residual_hz": {
+      "E": 1.365403979982883,
+      "I": 1.2743995051037622
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 8.52328483634938,
+      "I": 22.51553965001017
+     },
+     "residual_hz": {
+      "E": 1.3955348363493796,
+      "I": 1.3105396500101705
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.06144933585597819
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 8.615743641415436,
+      "I": 22.746211882601024
+     },
+     "residual_hz": {
+      "E": 1.4212436414154368,
+      "I": 1.4227118826010248
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 8.605454636706826,
+      "I": 22.77066199637438
+     },
+     "residual_hz": {
+      "E": 1.3547046367068258,
+      "I": 1.3126619963743806
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.06883483422782348
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 8.570203905141193,
+      "I": 22.67058848236773
+     },
+     "residual_hz": {
+      "E": 1.3605789051411934,
+      "I": 1.29408848236773
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.06883483422782348
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 8.693703074568807,
+      "I": 22.971591327280528
+     },
+     "residual_hz": {
+      "E": 1.4029530745688072,
+      "I": 1.4555913272805299
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.06144933585597819
+     }
+    }
+   }
+  },
+  "joint-G2-averaged-new-pairing_off": {
+   "config": {
+    "type": "joint",
+    "candidate": "G2",
+    "averaging": "averaged",
+    "law": "new",
+    "knockout": "pairing_off",
+    "roots": true,
+    "feedback": false,
+    "name": "joint-G2-averaged-new-pairing_off"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 8.968046532009945,
+      "I": 25.269910412979133
+     },
+     "residual_hz": {
+      "E": 1.601296532009945,
+      "I": 3.6524104129791333
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.06146589843041047
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 9.147929741837359,
+      "I": 25.814028393561756
+     },
+     "residual_hz": {
+      "E": 1.628929741837359,
+      "I": 3.9245283935617543
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 9.133665111284296,
+      "I": 25.796862293335977
+     },
+     "residual_hz": {
+      "E": 1.606665111284296,
+      "I": 3.8848622933359778
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 9.092355193333791,
+      "I": 25.673747039803086
+     },
+     "residual_hz": {
+      "E": 1.5989801933337908,
+      "I": 3.8212470398030867
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 9.100009120229402,
+      "I": 25.694489179306874
+     },
+     "residual_hz": {
+      "E": 1.6020091202294013,
+      "I": 3.8344891793068747
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 9.142926774299207,
+      "I": 25.79953829665379
+     },
+     "residual_hz": {
+      "E": 1.627676774299207,
+      "I": 3.9165382966537905
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 9.124430703390122,
+      "I": 25.81560849874126
+     },
+     "residual_hz": {
+      "E": 1.5690557033901218,
+      "I": 3.83810849874126
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.13362913691048042
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 9.121858721544758,
+      "I": 25.765213472420236
+     },
+     "residual_hz": {
+      "E": 1.6017337215447576,
+      "I": 3.8642134724202357
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 0.00016597960424444942,
+      "I": 0.07596999600710562
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 8.677668311461074,
+      "I": 24.47089448983369
+     },
+     "residual_hz": {
+      "E": 1.4939183114610746,
+      "I": 3.154394489833688
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 8.748294718887113,
+      "I": 24.686830500043467
+     },
+     "residual_hz": {
+      "E": 1.5035447188871132,
+      "I": 3.2608305000434683
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.08289523375586304
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 8.643775952005692,
+      "I": 24.387841258084542
+     },
+     "residual_hz": {
+      "E": 1.4734009520056919,
+      "I": 3.0888412580845426
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.119108476759353
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 8.64380165326182,
+      "I": 24.332527967688673
+     },
+     "residual_hz": {
+      "E": 1.5160516532618198,
+      "I": 3.1275279676886747
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.1200544774341105
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 8.724998206342798,
+      "I": 24.57650764651504
+     },
+     "residual_hz": {
+      "E": 1.5304982063427985,
+      "I": 3.253007646515041
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 8.695151610176996,
+      "I": 24.591525063985458
+     },
+     "residual_hz": {
+      "E": 1.444401610176996,
+      "I": 3.1335250639854593
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07550973538401774
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 8.669305464165225,
+      "I": 24.488202341535988
+     },
+     "residual_hz": {
+      "E": 1.459680464165225,
+      "I": 3.111702341535988
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.12649397513119828
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 8.78041487326429,
+      "I": 24.808609357829678
+     },
+     "residual_hz": {
+      "E": 1.4896648732642896,
+      "I": 3.2926093578296793
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07550973538401774
+     }
+    }
+   }
+  },
+  "joint-G2-averaged-new-independent": {
+   "config": {
+    "type": "joint",
+    "candidate": "G2",
+    "averaging": "averaged",
+    "law": "new",
+    "knockout": "independent",
+    "roots": true,
+    "feedback": false,
+    "name": "joint-G2-averaged-new-independent"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 10.355897608667998,
+      "I": 25.703398523970517
+     },
+     "residual_hz": {
+      "E": 2.9891476086679987,
+      "I": 4.085898523970517
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.08266115913899373
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 10.574471168764504,
+      "I": 26.214014709021008
+     },
+     "residual_hz": {
+      "E": 3.0554711687645035,
+      "I": 4.324514709021006
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 10.56237926877723,
+      "I": 26.198052581431153
+     },
+     "residual_hz": {
+      "E": 3.0353792687772296,
+      "I": 4.286052581431154
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 10.512672110470465,
+      "I": 26.082871517900436
+     },
+     "residual_hz": {
+      "E": 3.0192971104704647,
+      "I": 4.230371517900437
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 10.521470672311649,
+      "I": 26.102279374333502
+     },
+     "residual_hz": {
+      "E": 3.0234706723116487,
+      "I": 4.242279374333503
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 10.568536526590261,
+      "I": 26.200466644365683
+     },
+     "residual_hz": {
+      "E": 3.053286526590261,
+      "I": 4.317466644365684
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 10.560494687126079,
+      "I": 26.21569451019287
+     },
+     "residual_hz": {
+      "E": 3.0051196871260792,
+      "I": 4.238194510192869
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.2433994322454621
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 10.548886350162123,
+      "I": 26.168473924557006
+     },
+     "residual_hz": {
+      "E": 3.0287613501621227,
+      "I": 4.267473924557006
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.07596969540836719
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 10.017720126059647,
+      "I": 24.948834386528667
+     },
+     "residual_hz": {
+      "E": 2.833970126059647,
+      "I": 3.6323343865286652
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.062395336530735666
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 10.104675957413562,
+      "I": 25.153822946244706
+     },
+     "residual_hz": {
+      "E": 2.8599259574135623,
+      "I": 3.7278229462447072
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.08289523375586304
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 9.980338303876735,
+      "I": 24.87033227532553
+     },
+     "residual_hz": {
+      "E": 2.809963303876735,
+      "I": 3.571332275325531
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.062395336530735666
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 9.96846969074498,
+      "I": 24.816277934428495
+     },
+     "residual_hz": {
+      "E": 2.8407196907449803,
+      "I": 3.6112779344284966
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.1200544774341105
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 10.067707053461156,
+      "I": 25.04831828405958
+     },
+     "residual_hz": {
+      "E": 2.8732070534611562,
+      "I": 3.7248182840595803
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.06978083490258098
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 10.053498309610097,
+      "I": 25.06479890603428
+     },
+     "residual_hz": {
+      "E": 2.802748309610097,
+      "I": 3.6067989060342818
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.08289523375586304
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 10.01655136454095,
+      "I": 24.966246720708334
+     },
+     "residual_hz": {
+      "E": 2.80692636454095,
+      "I": 3.589746720708334
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.06883483422782348
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 10.149105753112947,
+      "I": 25.269576388498155
+     },
+     "residual_hz": {
+      "E": 2.8583557531129467,
+      "I": 3.753576388498157
+     },
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "unsupported_mass": {
+      "E": 3.432754381826679e-05,
+      "I": 0.061449035257239756
+     }
+    }
+   }
+  },
+  "joint-G2-point-new-none": {
+   "config": {
+    "type": "joint",
+    "candidate": "G2",
+    "averaging": "point",
+    "law": "new",
+    "knockout": null,
+    "roots": true,
+    "feedback": true,
+    "name": "joint-G2-point-new-none"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 3.419675026758181,
+      "I": 17.672836404752953
+     },
+     "residual_hz": {
+      "E": -3.947074973241819,
+      "I": -3.9446635952470466
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 3.4855900366813697,
+      "I": 18.12898692843745
+     },
+     "residual_hz": {
+      "E": -4.033409963318631,
+      "I": -3.7605130715625528
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 3.4735259846633255,
+      "I": 18.10636158291914
+     },
+     "residual_hz": {
+      "E": -4.053474015336675,
+      "I": -3.8056384170808606
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 3.4579913984966026,
+      "I": 18.00251993918504
+     },
+     "residual_hz": {
+      "E": -4.035383601503398,
+      "I": -3.8499800608149606
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 3.461418002042161,
+      "I": 18.020674277732667
+     },
+     "residual_hz": {
+      "E": -4.036581997957839,
+      "I": -3.8393257222673327
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 3.483598214370931,
+      "I": 18.116623394991205
+     },
+     "residual_hz": {
+      "E": -4.0316517856290695,
+      "I": -3.7663766050087943
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 3.457827296812204,
+      "I": 18.107252343142747
+     },
+     "residual_hz": {
+      "E": -4.097547703187796,
+      "I": -3.870247656857252
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 3.4681561723330834,
+      "I": 18.07852573552284
+     },
+     "residual_hz": {
+      "E": -4.051968827666917,
+      "I": -3.822474264477158
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 3.291542416972163,
+      "I": 16.98087284107175
+     },
+     "residual_hz": {
+      "E": -3.8922075830278366,
+      "I": -4.335627158928251
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 3.317274263672944,
+      "I": 17.160207380693482
+     },
+     "residual_hz": {
+      "E": -3.9274757363270556,
+      "I": -4.2657926193065165
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 3.2739554364627903,
+      "I": 16.90572000403549
+     },
+     "residual_hz": {
+      "E": -3.8964195635372096,
+      "I": -4.393279995964509
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 3.28796383793883,
+      "I": 16.87657427618531
+     },
+     "residual_hz": {
+      "E": -3.83978616206117,
+      "I": -4.328425723814689
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 3.318748741659168,
+      "I": 17.08042847319467
+     },
+     "residual_hz": {
+      "E": -3.8757512583408316,
+      "I": -4.2430715268053305
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 3.2808636891786183,
+      "I": 17.060515958975856
+     },
+     "residual_hz": {
+      "E": -3.9698863108213818,
+      "I": -4.397484041024143
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 3.2776259760927298,
+      "I": 16.982198847145558
+     },
+     "residual_hz": {
+      "E": -3.93199902390727,
+      "I": -4.3943011528544424
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 3.322907277111031,
+      "I": 17.254204630242132
+     },
+     "residual_hz": {
+      "E": -3.967842722888969,
+      "I": -4.261795369757866
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    }
+   }
+  },
+  "joint-G2-point-old-none": {
+   "config": {
+    "type": "joint",
+    "candidate": "G2",
+    "averaging": "point",
+    "law": "old",
+    "knockout": null,
+    "roots": true,
+    "feedback": false,
+    "name": "joint-G2-point-old-none"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 5.362549804659126,
+      "I": 19.31046868281487
+     },
+     "residual_hz": {
+      "E": -2.004200195340874,
+      "I": -2.307031317185128
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 5.482973105876903,
+      "I": 19.76267565512171
+     },
+     "residual_hz": {
+      "E": -2.036026894123097,
+      "I": -2.1268243448782904
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 5.470477234129362,
+      "I": 19.742928225320668
+     },
+     "residual_hz": {
+      "E": -2.056522765870638,
+      "I": -2.169071774679331
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 5.442669949000341,
+      "I": 19.640365277004722
+     },
+     "residual_hz": {
+      "E": -2.0507050509996594,
+      "I": -2.212134722995277
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 5.448059010526504,
+      "I": 19.658092192379364
+     },
+     "residual_hz": {
+      "E": -2.0499409894734963,
+      "I": -2.2019078076206355
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 5.479557403538061,
+      "I": 19.750514593850706
+     },
+     "residual_hz": {
+      "E": -2.0356925964619386,
+      "I": -2.132485406149293
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 5.458973917924311,
+      "I": 19.74854367533263
+     },
+     "residual_hz": {
+      "E": -2.0964010820756886,
+      "I": -2.2289563246673687
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 5.462129106460654,
+      "I": 19.71580880241786
+     },
+     "residual_hz": {
+      "E": -2.0579958935393465,
+      "I": -2.1851911975821388
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 5.1588202204001705,
+      "I": 18.628571386110085
+     },
+     "residual_hz": {
+      "E": -2.0249297795998293,
+      "I": -2.687928613889916
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 5.20606740445094,
+      "I": 18.808196692898434
+     },
+     "residual_hz": {
+      "E": -2.0386825955490595,
+      "I": -2.617803307101564
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 5.133942102006129,
+      "I": 18.55540553172906
+     },
+     "residual_hz": {
+      "E": -2.036432897993871,
+      "I": -2.7435944682709383
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 5.139842936353259,
+      "I": 18.520180401777385
+     },
+     "residual_hz": {
+      "E": -1.987907063646741,
+      "I": -2.6848195982226137
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 5.194685045466281,
+      "I": 18.724165125200205
+     },
+     "residual_hz": {
+      "E": -1.9998149545337185,
+      "I": -2.599334874799794
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 5.163321471282144,
+      "I": 18.71559005573933
+     },
+     "residual_hz": {
+      "E": -2.0874285287178562,
+      "I": -2.742409944260668
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 5.148646450904451,
+      "I": 18.634511256168473
+     },
+     "residual_hz": {
+      "E": -2.060978549095549,
+      "I": -2.741988743831527
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 5.224980990629192,
+      "I": 18.90469622598023
+     },
+     "residual_hz": {
+      "E": -2.0657690093708077,
+      "I": -2.611303774019767
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    }
+   }
+  },
+  "joint-G2-point-new-pairing_off": {
+   "config": {
+    "type": "joint",
+    "candidate": "G2",
+    "averaging": "point",
+    "law": "new",
+    "knockout": "pairing_off",
+    "roots": true,
+    "feedback": false,
+    "name": "joint-G2-point-new-pairing_off"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 5.352848227075643,
+      "I": 20.85952485377497
+     },
+     "residual_hz": {
+      "E": -2.013901772924357,
+      "I": -0.7579751462250286
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 5.433178254741667,
+      "I": 21.315576799870765
+     },
+     "residual_hz": {
+      "E": -2.0858217452583334,
+      "I": -0.5739232001292365
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 5.416481235640091,
+      "I": 21.290242531628607
+     },
+     "residual_hz": {
+      "E": -2.1105187643599095,
+      "I": -0.621757468371392
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 5.3974378730649875,
+      "I": 21.1863270413231
+     },
+     "residual_hz": {
+      "E": -2.095937126935013,
+      "I": -0.6661729586768992
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 5.4017963956173185,
+      "I": 21.204719651257722
+     },
+     "residual_hz": {
+      "E": -2.0962036043826817,
+      "I": -0.6552803487422771
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 5.4307067824734325,
+      "I": 21.30316472230154
+     },
+     "residual_hz": {
+      "E": -2.0845432175265675,
+      "I": -0.5798352776984608
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 5.393724184721615,
+      "I": 21.28618177859387
+     },
+     "residual_hz": {
+      "E": -2.161650815278385,
+      "I": -0.691318221406128
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 5.409632974016296,
+      "I": 21.26201541622286
+     },
+     "residual_hz": {
+      "E": -2.110492025983704,
+      "I": -0.6389845837771411
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 5.18964672539294,
+      "I": 20.156787946232107
+     },
+     "residual_hz": {
+      "E": -1.9941032746070597,
+      "I": -1.159712053767894
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 5.221166280080097,
+      "I": 20.33681798738915
+     },
+     "residual_hz": {
+      "E": -2.0235837199199027,
+      "I": -1.0891820126108485
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 5.166521621825817,
+      "I": 20.079123602381287
+     },
+     "residual_hz": {
+      "E": -2.003853378174183,
+      "I": -1.2198763976187124
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 5.187844721580773,
+      "I": 20.055593389887477
+     },
+     "residual_hz": {
+      "E": -1.9399052784192268,
+      "I": -1.1494066101125213
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 5.22592799096717,
+      "I": 20.260840360792766
+     },
+     "residual_hz": {
+      "E": -1.9685720090328296,
+      "I": -1.062659639207233
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 5.171457307264333,
+      "I": 20.229698951905565
+     },
+     "residual_hz": {
+      "E": -2.0792926927356667,
+      "I": -1.2283010480944334
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 5.169343523522746,
+      "I": 20.153623762469586
+     },
+     "residual_hz": {
+      "E": -2.0402814764772543,
+      "I": -1.2228762375304143
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 5.226244350413412,
+      "I": 20.42860527359754
+     },
+     "residual_hz": {
+      "E": -2.0645056495865877,
+      "I": -1.087394726402458
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    }
+   }
+  },
+  "joint-G2-point-new-independent": {
+   "config": {
+    "type": "joint",
+    "candidate": "G2",
+    "averaging": "point",
+    "law": "new",
+    "knockout": "independent",
+    "roots": true,
+    "feedback": false,
+    "name": "joint-G2-point-new-independent"
+   },
+   "status": "complete",
+   "parents": {
+    "parent/b0p-b0-g73-s730300-constant": {
+     "rates_hz": {
+      "E": 7.0537360596221355,
+      "I": 22.049841348934883
+     },
+     "residual_hz": {
+      "E": -0.31301394037786423,
+      "I": 0.43234134893488374
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730301-constant": {
+     "rates_hz": {
+      "E": 7.197410090444877,
+      "I": 22.513907240606528
+     },
+     "residual_hz": {
+      "E": -0.3215899095551231,
+      "I": 0.6244072406065264
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730302-constant": {
+     "rates_hz": {
+      "E": 7.18266981919942,
+      "I": 22.492271382063954
+     },
+     "residual_hz": {
+      "E": -0.3443301808005801,
+      "I": 0.5802713820639553
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730303-constant": {
+     "rates_hz": {
+      "E": 7.149611528377502,
+      "I": 22.387082058087756
+     },
+     "residual_hz": {
+      "E": -0.34376347162249843,
+      "I": 0.5345820580877572
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730304-constant": {
+     "rates_hz": {
+      "E": 7.15601192748274,
+      "I": 22.405381334909066
+     },
+     "residual_hz": {
+      "E": -0.3419880725172604,
+      "I": 0.5453813349090666
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730305-constant": {
+     "rates_hz": {
+      "E": 7.193352753829328,
+      "I": 22.501415475046254
+     },
+     "residual_hz": {
+      "E": -0.32189724617067217,
+      "I": 0.6184154750462554
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730306-constant": {
+     "rates_hz": {
+      "E": 7.1691508654795495,
+      "I": 22.495448448405153
+     },
+     "residual_hz": {
+      "E": -0.38622413452045024,
+      "I": 0.5179484484051535
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g73-s730307-constant": {
+     "rates_hz": {
+      "E": 7.172765440602946,
+      "I": 22.464271484387595
+     },
+     "residual_hz": {
+      "E": -0.347359559397054,
+      "I": 0.5632714843875952
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730300-constant": {
+     "rates_hz": {
+      "E": 6.809776172581601,
+      "I": 21.34314046957417
+     },
+     "residual_hz": {
+      "E": -0.373973827418399,
+      "I": 0.026640469574168435
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730301-constant": {
+     "rates_hz": {
+      "E": 6.866831634179576,
+      "I": 21.528550640994457
+     },
+     "residual_hz": {
+      "E": -0.37791836582042393,
+      "I": 0.10255064099445832
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730302-constant": {
+     "rates_hz": {
+      "E": 6.780049532151444,
+      "I": 21.266631909200598
+     },
+     "residual_hz": {
+      "E": -0.39032546784855615,
+      "I": -0.03236809079940173
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730303-constant": {
+     "rates_hz": {
+      "E": 6.786106290481632,
+      "I": 21.232575826863737
+     },
+     "residual_hz": {
+      "E": -0.341643709518368,
+      "I": 0.02757582686373894
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730304-constant": {
+     "rates_hz": {
+      "E": 6.852437325049188,
+      "I": 21.443596486581338
+     },
+     "residual_hz": {
+      "E": -0.342062674950812,
+      "I": 0.12009648658133898
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730305-constant": {
+     "rates_hz": {
+      "E": 6.816288510582112,
+      "I": 21.42990432973892
+     },
+     "residual_hz": {
+      "E": -0.4344614894178882,
+      "I": -0.028095670261077288
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730306-constant": {
+     "rates_hz": {
+      "E": 6.798214451013229,
+      "I": 21.347356083566673
+     },
+     "residual_hz": {
+      "E": -0.41141054898677076,
+      "I": -0.029143916433326922
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    },
+    "parent/b0p-b0-g74-s730307-constant": {
+     "rates_hz": {
+      "E": 6.889939445715454,
+      "I": 21.626906504120985
+     },
+     "residual_hz": {
+      "E": -0.40081055428454615,
+      "I": 0.11090650412098668
+     },
+     "flags": {
+      "E": [],
+      "I": []
+     },
+     "unsupported_mass": {
+      "E": 0.0,
+      "I": 0.0
+     }
+    }
+   }
+  }
+ },
+ "rules": {
+  "states": {
+   "b0_parents": "the 16 ADR0026 b0 parent late states (all-neuron nu_E, nu_I, W)",
+   "all_b": "the ADR0024 measured late states, b0 / b10 / b30 / b45 / b60 / b100 x graphs 73 / 74 / 75 and their three-graph means (W clipped at 0 where negative, recorded)"
+  },
+  "variants": "point / averaged x old / new law for every joint record with one common response record; point / new = renewal alone at every b",
+  "knockouts": "regularity_off, pairing_off, independent, averaging_off with fixed coefficients, at every state, for each candidate and G2 / C2",
+  "outputs": "E / I open-loop residual F(state) - nu, local / box / moment / map / predictor / distribution support, unsupported mass and contribution, undefined flags; stationary feedback (ADR0025 feedback, W = b tau_w nu_E eliminated, perturbations 0.05 / 0.1 / 0.2 Hz); coupled roots (b0: the three ADR0025 starts; other b: the measured state plus the two declared starts) with stability and the support status at the root; an extrapolated root is never a supported prediction"
+ }
+}

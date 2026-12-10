@@ -1,0 +1,1565 @@
+{
+ "kind": "sciml_mf1.joint-response-lab-points/1",
+ "what": "Values of the lab implementation of J (moment_response_calibration_v1, ADR0030), given the cells and b_E of each transfer setting, at the 12 observed late SNN states (constant probe, mean over [3, 4) s, u_E = 2.5 Hz, u_I = 0) of each of the 14 settings, and at a network-like state placed 1e-9 inside and outside declared bounds. An independent reference for sciml_mf1.joint_response; made by tools/verify_joint_response.py with the lab package imported read-only.",
+ "units": "Hz; stop is the class the declared-domain policy gives the state (null: none)",
+ "graphs": [
+  225,
+  226,
+  227,
+  228,
+  229,
+  230,
+  231,
+  232,
+  233,
+  234,
+  235,
+  236
+ ],
+ "drive_hz": [
+  2.5,
+  0.0
+ ],
+ "transfer_late_states": {
+  "nominal": {
+   "F_E_hz": [
+    4.311599841115701,
+    4.377459568256174,
+    4.305208606482628,
+    4.248795232063615,
+    4.0984811500053,
+    4.373371800961774,
+    4.13619694219707,
+    4.574171726584002,
+    4.191695496477967,
+    4.487917235245714,
+    4.162278247418659,
+    4.42551186887904
+   ],
+   "F_I_hz": [
+    15.502886944641702,
+    15.735547683114255,
+    15.508413988743502,
+    15.261739205135797,
+    14.562886542445582,
+    15.841758453025005,
+    14.835757620718795,
+    16.531254611687082,
+    14.999939766365216,
+    16.326672575678373,
+    14.947125650793174,
+    16.065041247553427
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "bE0": {
+   "F_E_hz": [
+    7.13487017953301,
+    7.252357159473291,
+    7.26295373381011,
+    7.0717494394158695,
+    6.68321986903349,
+    7.274082871862415,
+    6.808250758110296,
+    7.892660875486333,
+    6.915557426143806,
+    7.576336623644908,
+    6.820105260277243,
+    7.461504826923866
+   ],
+   "F_I_hz": [
+    21.434547053236432,
+    21.810534348616034,
+    21.88029503841906,
+    21.20859037476159,
+    19.925686468110325,
+    21.97909651370632,
+    20.44498422374274,
+    23.780669821133525,
+    20.74757075876726,
+    22.93855017847097,
+    20.536871177543315,
+    22.54015853934438
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "bE5": {
+   "F_E_hz": [
+    5.322714175244684,
+    5.410777631094111,
+    5.372677063416953,
+    5.281047451791736,
+    5.013638942348687,
+    5.405130484803157,
+    5.071134013480286,
+    5.689209642128976,
+    5.188239464648688,
+    5.597966302249147,
+    5.078531069601172,
+    5.516548045474814
+   ],
+   "F_I_hz": [
+    17.702449209779278,
+    18.015165404693263,
+    17.912116251533938,
+    17.57700092646345,
+    16.464391946776477,
+    18.118686324203143,
+    16.8258368399733,
+    19.021758415819793,
+    17.19845177033506,
+    18.84616094852017,
+    16.875551648990395,
+    18.52238055953686
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "bE20": {
+   "F_E_hz": [
+    3.176499468431032,
+    3.2007864546024156,
+    3.1508721995733735,
+    3.1303780700286543,
+    3.0187818524098535,
+    3.2108287932784036,
+    3.0503897579172574,
+    3.31854582319925,
+    3.112884626883423,
+    3.267374815986526,
+    3.0636323412519615,
+    3.2312792150231697
+   ],
+   "F_I_hz": [
+    12.988589948316294,
+    13.08897223336959,
+    12.902543620963584,
+    12.822243825130176,
+    12.230526756959385,
+    13.279035298650511,
+    12.440190241910123,
+    13.621332211120666,
+    12.66737197075008,
+    13.514448298152638,
+    12.4953312310059,
+    13.35162734146438
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "bE30": {
+   "F_E_hz": [
+    2.531318797299497,
+    2.5626219268824038,
+    2.5023709333397917,
+    2.4941442216203633,
+    2.4066993209053726,
+    2.5409077201793755,
+    2.421651375550534,
+    2.63027203889148,
+    2.490933296586402,
+    2.6003899799136456,
+    2.461340141021173,
+    2.557756797855002
+   ],
+   "F_I_hz": [
+    11.521605617008165,
+    11.686721628694144,
+    11.417224075684343,
+    11.388472604009143,
+    10.817800201387866,
+    11.700147035585495,
+    10.985862858916798,
+    12.037604555598165,
+    11.26607995645902,
+    11.980943873965852,
+    11.15281575163263,
+    11.78143003588679
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "bE100": {
+   "F_E_hz": [
+    1.0679079144880579,
+    1.069275382921605,
+    1.056058392784934,
+    1.0552819422745274,
+    1.0454720499940908,
+    1.068478501683361,
+    1.0448757840174043,
+    1.0926825257340926,
+    1.0691685794344512,
+    1.087921322179996,
+    1.0518987446684824,
+    1.0676651101680428
+   ],
+   "F_I_hz": [
+    8.172287571570513,
+    8.151323902961579,
+    8.051781124521566,
+    8.033479095167612,
+    7.854931136096579,
+    8.264001547976347,
+    7.915117337543219,
+    8.346830072730457,
+    8.072491162504441,
+    8.374514682867108,
+    7.9864127736894055,
+    8.201241471465822
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "tauE4p0": {
+   "F_E_hz": [
+    3.319527825517798,
+    3.386269835290645,
+    3.325342683071994,
+    3.3058114332771535,
+    3.147561147831667,
+    3.423813354014864,
+    3.199286055009454,
+    3.5321835235941084,
+    3.280244169593089,
+    3.4933023246602395,
+    3.2453279631231555,
+    3.416228209765243
+   ],
+   "F_I_hz": [
+    10.611167217589145,
+    10.812354506690006,
+    10.637128830898378,
+    10.583045445293225,
+    9.97922047604868,
+    11.0116833350403,
+    10.206923603349788,
+    11.319843171864195,
+    10.446955122454463,
+    11.273620599400056,
+    10.366360321528054,
+    10.979602020172347
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "tauE4p5": {
+   "F_E_hz": [
+    3.8164190673251968,
+    3.878324238265612,
+    3.799453638313975,
+    3.7928675937543868,
+    3.628113768758767,
+    3.892941362706414,
+    3.657280984552121,
+    4.040447853186541,
+    3.7324634985165708,
+    4.002290916097226,
+    3.690287870796383,
+    3.9205135669382445
+   ],
+   "F_I_hz": [
+    13.043723924908937,
+    13.252303372989894,
+    12.9945414549365,
+    12.983649808227598,
+    12.281570296188189,
+    13.424638680278413,
+    12.473549754592378,
+    13.864178462551896,
+    12.693234674034542,
+    13.833616867871877,
+    12.587121697862399,
+    13.513082668100031
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "tauE5p5": {
+   "F_E_hz": [
+    4.842797313009212,
+    4.893026600861703,
+    4.844023146395795,
+    4.812543078472166,
+    4.593889400134501,
+    4.943700847760118,
+    4.617347238364693,
+    5.192108113118474,
+    4.725853371602904,
+    5.0442202709461235,
+    4.650058811183935,
+    4.978278586551627
+   ],
+   "F_I_hz": [
+    17.909058726039987,
+    18.085168386141618,
+    17.927746234921223,
+    17.797400568003283,
+    16.810492267544237,
+    18.41861887326953,
+    17.01310292345121,
+    19.25798024280496,
+    17.388121019071157,
+    18.84734786026794,
+    17.201338534005863,
+    18.582915423592958
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "tauE6p0": {
+   "F_E_hz": [
+    5.420600787126064,
+    5.524513893889674,
+    5.463682725336834,
+    5.403533817467333,
+    5.165805732516919,
+    5.549655295451333,
+    5.216159891051207,
+    5.831846077877007,
+    5.301842697287186,
+    5.6782765173236855,
+    5.219780636579151,
+    5.638223056494672
+   ],
+   "F_I_hz": [
+    20.159759319173315,
+    20.541772593319944,
+    20.35383448638479,
+    20.12918985672408,
+    19.032192448139618,
+    20.84245291890907,
+    19.381272863615475,
+    21.722091162850216,
+    19.684762777081406,
+    21.30858240374628,
+    19.448565541422006,
+    21.128511568866166
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "tauI4p0": {
+   "F_E_hz": [
+    5.780346277708199,
+    5.8711624086082805,
+    5.757379017021386,
+    5.755077829271622,
+    5.4491652180797665,
+    5.922800476736123,
+    5.529011186373704,
+    6.197978988878298,
+    5.628505939572242,
+    6.03904930385876,
+    5.5804413775085075,
+    5.929388258564462
+   ],
+   "F_I_hz": [
+    24.38218392636137,
+    24.775988623275904,
+    24.349473590641953,
+    24.356235266129218,
+    22.849754961552748,
+    25.225482135312955,
+    23.386266298823077,
+    26.16445401482561,
+    23.717488198762062,
+    25.687766413426942,
+    23.630126309083664,
+    25.223046312005916
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "tauI4p5": {
+   "F_E_hz": [
+    4.862704619557325,
+    4.929994694683034,
+    4.84406238583971,
+    4.815659782143552,
+    4.607495753712573,
+    4.946976481501682,
+    4.6763364938956995,
+    5.1804608765679445,
+    4.747445562069012,
+    5.095523938187223,
+    4.67886522740523,
+    5.011686767440574
+   ],
+   "F_I_hz": [
+    19.137104692846663,
+    19.37230666474839,
+    19.060130698540448,
+    18.963172321895463,
+    17.911580451569733,
+    19.647742823010464,
+    18.35373325761943,
+    20.43668163162574,
+    18.576990987973154,
+    20.24639846135461,
+    18.38289266079129,
+    19.882543425273646
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "tauI5p5": {
+   "F_E_hz": [
+    3.9366178789566906,
+    4.006745147289693,
+    3.950477422892377,
+    3.903757628434573,
+    3.7325803398996054,
+    4.00703340709501,
+    3.7798560971518,
+    4.17085219667109,
+    3.8329285943963933,
+    4.101608196761175,
+    3.78821560867014,
+    4.034924347066149
+   ],
+   "F_I_hz": [
+    12.920584928525601,
+    13.159587702759337,
+    12.99228384170777,
+    12.821132995394972,
+    12.128020691467517,
+    13.262867283516975,
+    12.374791752352769,
+    13.760104377005465,
+    12.517094757279585,
+    13.625121445953646,
+    12.422480449168098,
+    13.35924660946782
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  },
+  "tauI6p0": {
+   "F_E_hz": [
+    3.6397951494046796,
+    3.699946025409002,
+    3.6451436148600553,
+    3.623398484034059,
+    3.4256761439082006,
+    3.6890812228790435,
+    3.47234337689873,
+    3.8557257954129516,
+    3.539652539745136,
+    3.8009021602177704,
+    3.473804113638422,
+    3.7391504376989246
+   ],
+   "F_I_hz": [
+    10.999986110043665,
+    11.164145217774394,
+    11.01698954296028,
+    10.947231149737064,
+    10.251420311425488,
+    11.209319558066733,
+    10.448033010998014,
+    11.69615384900151,
+    10.645278976871834,
+    11.577813402654895,
+    10.486769784982052,
+    11.37468081929179
+   ],
+   "stop": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "support_flags": [
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ],
+    [
+     "calibration_support_exit",
+     "moment_support_exit"
+    ]
+   ]
+  }
+ },
+ "bounds": [
+  {
+   "setting": "nominal",
+   "state": [
+    10.655999999,
+    16.2,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 77.32716643123167,
+   "F_I_hz": 105.60242408309774,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "nominal",
+   "state": [
+    10.656000001,
+    16.2,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 77.32716645262688,
+   "F_I_hz": 105.60242409783898,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "nominal",
+   "state": [
+    4.7,
+    38.985999999,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 5.009216518295269e-11,
+   "F_I_hz": 0.0002401289644316446,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "nominal",
+   "state": [
+    4.7,
+    38.986000000999994,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 4.9700370458384276e-11,
+   "F_I_hz": 0.00024012896420359526,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "nominal",
+   "state": [
+    4.7,
+    16.2,
+    139.30499999900002
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 1.0404940272406702,
+   "F_I_hz": 15.363989822624355,
+   "stop": null
+  },
+  {
+   "setting": "nominal",
+   "state": [
+    4.7,
+    16.2,
+    139.305000001
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 1.040494027214797,
+   "F_I_hz": 15.363989822624355,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauE6p0",
+   "state": [
+    10.655999999,
+    16.2,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 100.76604253029866,
+   "F_I_hz": 119.22072195108491,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauE6p0",
+   "state": [
+    10.656000001,
+    16.2,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 100.76604254393654,
+   "F_I_hz": 119.22072195792319,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauE6p0",
+   "state": [
+    4.7,
+    38.985999999,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 5.069064557827722e-07,
+   "F_I_hz": 0.004898822790418764,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauE6p0",
+   "state": [
+    4.7,
+    38.986000000999994,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 5.069059590592619e-07,
+   "F_I_hz": 0.004898822786025739,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauE6p0",
+   "state": [
+    4.7,
+    16.2,
+    139.30499999900002
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 7.815473450274607,
+   "F_I_hz": 38.303636512557254,
+   "stop": null
+  },
+  {
+   "setting": "tauE6p0",
+   "state": [
+    4.7,
+    16.2,
+    139.305000001
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 7.815473450166077,
+   "F_I_hz": 38.303636512557254,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauI4p0",
+   "state": [
+    10.655999999,
+    16.2,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 107.06946582206686,
+   "F_I_hz": 128.14480973407956,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauI4p0",
+   "state": [
+    10.656000001,
+    16.2,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 107.06946583701503,
+   "F_I_hz": 128.14480974175416,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauI4p0",
+   "state": [
+    4.7,
+    38.985999999,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 2.884483328411761e-06,
+   "F_I_hz": 0.010732911438697857,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauI4p0",
+   "state": [
+    4.7,
+    38.986000000999994,
+    23.5
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 2.884483564711761e-06,
+   "F_I_hz": 0.010732911429493487,
+   "stop": "declared_domain_exit"
+  },
+  {
+   "setting": "tauI4p0",
+   "state": [
+    4.7,
+    16.2,
+    139.30499999900002
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 7.26562110102309,
+   "F_I_hz": 42.55775366471437,
+   "stop": null
+  },
+  {
+   "setting": "tauI4p0",
+   "state": [
+    4.7,
+    16.2,
+    139.305000001
+   ],
+   "input": [
+    2.5,
+    0.0
+   ],
+   "F_E_hz": 7.265621100902655,
+   "F_I_hz": 42.55775366471437,
+   "stop": "declared_domain_exit"
+  }
+ ],
+ "made": "2026-12-05 12:51:57 +0100"
+}

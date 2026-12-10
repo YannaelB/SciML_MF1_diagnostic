@@ -1,0 +1,798 @@
+{
+ "rule": {
+  "features_base": [
+   "nu_E",
+   "nu_I"
+  ],
+  "extension": "q_rec = nu_E / (nu_E + u_E), the recurrent fraction of E arrivals",
+  "w_rule": "W_pa is a candidate feature only if, in the evoked training points of that b regime, the weighted R^2 of W on (nu_E, nu_I, q_rec) is below 0.9 (VIF < 10)",
+  "outputs": [
+   "rho",
+   "a_e"
+  ],
+  "depth_identification": "a_e mapped only if interior (> 1e-6) for at least half the training weight, else held 0; a_i held 0 (ADR0022 rule)",
+  "family": "y = upper sigmoid(beta . phi(z)), z the training-weighted standardized features, phi constant / linear / quadratic; weighted least squares with a fixed ridge 1e-4 on the non-intercept coefficients (SciPy trf); upper 1 (rho), 0.95 (a_e)",
+  "ridge": 0.0001,
+  "weights": "by trial-seconds: a stationary member 1 (4 s of one trial), an evoked 50 ms window of an n-trial cohort n x 0.05 / 4",
+  "points": "the 64 stationary members (ADR0022 statistics, their rho at the frozen delays and a_e projected at the frozen tau_c) and every 50 ms window of the forecast-time [0, 4) s of the 16 evoked training cohorts; development / final statistics never enter",
+  "selection": "per b regime, one structure per output for both target populations: nested path constant -> linear(nu_E, nu_I) -> + q_rec -> (+ W if separable) -> quadratic of the current features; each candidate adopted only if its graph-held-out (58 <-> 59) weighted squared error, paired over units (stationary members; evoked cohorts as whole trajectories; E and I points of a unit summed), is lower by more than two unit SE; never firing rates",
+  "checks": "held-out voltage-weighted parts (ee, ii, ei), sigma_V and tau_V of the chosen and base structures; rising versus falling phases at similar states (history test); development-graph errors (diagnostic)",
+  "support": "the training box of every used feature per b regime and target population"
+ },
+ "reports": {
+  "b10": {
+   "standardization": {
+    "mean": {
+     "nu_E": 5.119136685924371,
+     "nu_I": 18.40801733193278,
+     "q_rec": 0.6289925330984403,
+     "W_pa": 25.49188758535279
+    },
+    "scale": {
+     "nu_E": 0.6977137130161583,
+     "nu_I": 4.436378327034116,
+     "q_rec": 0.06422108020340718,
+     "W_pa": 3.096977057958732
+    }
+   },
+   "outputs": {
+    "rho": {
+     "chosen": {
+      "order": "quadratic",
+      "features": [
+       "nu_E",
+       "nu_I",
+       "q_rec"
+      ]
+     },
+     "steps": [
+      {
+       "richer": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I"
+        ]
+       },
+       "simpler": {
+        "order": "constant",
+        "features": []
+       },
+       "units": 40,
+       "mean_difference": -0.025605129646253576,
+       "se": 0.004463195968003042,
+       "richer_total": 0.5992570402949617,
+       "simpler_total": 1.623462226145105,
+       "accepted": true
+      },
+      {
+       "richer": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec"
+        ]
+       },
+       "simpler": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I"
+        ]
+       },
+       "units": 40,
+       "mean_difference": -0.0018251316589322053,
+       "se": 0.00047694832141868696,
+       "richer_total": 0.5262517739376736,
+       "simpler_total": 0.5992570402949617,
+       "accepted": true
+      },
+      {
+       "richer": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec",
+         "W_pa"
+        ]
+       },
+       "simpler": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec"
+        ]
+       },
+       "units": 40,
+       "mean_difference": 5.1852331767366114e-05,
+       "se": 0.00026051321083087807,
+       "richer_total": 0.5283258672083683,
+       "simpler_total": 0.5262517739376736,
+       "accepted": false
+      },
+      {
+       "richer": {
+        "order": "quadratic",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec"
+        ]
+       },
+       "simpler": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec"
+        ]
+       },
+       "units": 40,
+       "mean_difference": -0.000962645020615876,
+       "se": 0.0004107908793944495,
+       "richer_total": 0.4877459731130384,
+       "simpler_total": 0.5262517739376736,
+       "accepted": true
+      }
+     ],
+     "rule": "nested path constant -> linear(nu_E, nu_I) -> + q_rec -> (+ W only if separable) -> quadratic of the current features; each candidate is compared with the current choice and adopted only if its graph-held-out weighted squared error, paired over units (stationary members / evoked cohorts, E and I points of a unit summed), is lower by more than two unit SE"
+    },
+    "a_e": {
+     "chosen": {
+      "order": "linear",
+      "features": [
+       "nu_E",
+       "nu_I",
+       "q_rec"
+      ]
+     },
+     "steps": [
+      {
+       "richer": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I"
+        ]
+       },
+       "simpler": {
+        "order": "constant",
+        "features": []
+       },
+       "units": 40,
+       "mean_difference": -0.03182171080669248,
+       "se": 0.004884364259220285,
+       "richer_total": 0.612922524935538,
+       "simpler_total": 1.8857909572032379,
+       "accepted": true
+      },
+      {
+       "richer": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec"
+        ]
+       },
+       "simpler": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I"
+        ]
+       },
+       "units": 40,
+       "mean_difference": -0.0003946282925167338,
+       "se": 0.00018855664930482832,
+       "richer_total": 0.5971373932348686,
+       "simpler_total": 0.612922524935538,
+       "accepted": true
+      },
+      {
+       "richer": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec",
+         "W_pa"
+        ]
+       },
+       "simpler": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec"
+        ]
+       },
+       "units": 40,
+       "mean_difference": 0.0002128224622545841,
+       "se": 0.00014416967856434461,
+       "richer_total": 0.6056502917250519,
+       "simpler_total": 0.5971373932348686,
+       "accepted": false
+      },
+      {
+       "richer": {
+        "order": "quadratic",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec"
+        ]
+       },
+       "simpler": {
+        "order": "linear",
+        "features": [
+         "nu_E",
+         "nu_I",
+         "q_rec"
+        ]
+       },
+       "units": 40,
+       "mean_difference": -0.00035827446224089054,
+       "se": 0.00022055376295132233,
+       "richer_total": 0.582806414745233,
+       "simpler_total": 0.5971373932348686,
+       "accepted": false
+      }
+     ],
+     "rule": "nested path constant -> linear(nu_E, nu_I) -> + q_rec -> (+ W only if separable) -> quadratic of the current features; each candidate is compared with the current choice and adopted only if its graph-held-out weighted squared error, paired over units (stationary members / evoked cohorts, E and I points of a unit summed), is lower by more than two unit SE"
+    }
+   },
+   "final_fit": {
+    "E": {
+     "rho": {
+      "weighted_rms": 0.04918915764326756,
+      "n": 664,
+      "parameters": 10,
+      "status": true,
+      "nfev": 8
+     },
+     "a_e": {
+      "weighted_rms": 0.05461961354980251,
+      "n": 664,
+      "parameters": 4,
+      "status": true,
+      "nfev": 5
+     }
+    },
+    "I": {
+     "rho": {
+      "weighted_rms": 0.04991164237599816,
+      "n": 664,
+      "parameters": 10,
+      "status": true,
+      "nfev": 8
+     },
+     "a_e": {
+      "weighted_rms": 0.055880983523407125,
+      "n": 664,
+      "parameters": 4,
+      "status": true,
+      "nfev": 5
+     }
+    }
+   },
+   "w_feature": {
+    "weighted_r2_W_on_rates_q": 0.6927728192724931,
+    "allowed": true,
+    "rule": "W_pa is a candidate feature only if, in the evoked training points of that b regime, the weighted R^2 of W on (nu_E, nu_I, q_rec) is below 0.9 (VIF < 10)"
+   },
+   "a_e_identification": {
+    "interior_weight_fraction": 0.9947478991596637,
+    "mapped": true,
+    "rule": "a_e mapped only if interior (> 1e-6) for at least half the training weight, else held 0; a_i held 0 (ADR0022 rule)"
+   },
+   "checks": {
+    "history": {
+     "cohorts": [
+      {
+       "unit": "b10/g58/dev_pulse_2",
+       "population": "E",
+       "rising_mean": -0.010696868779715806,
+       "falling_mean": -0.01004077736071814,
+       "difference": -0.0006560914189976657
+      },
+      {
+       "unit": "b10/g58/dev_osc_3hz",
+       "population": "E",
+       "rising_mean": 0.0016237215320742497,
+       "falling_mean": 0.008672739537624928,
+       "difference": -0.007049018005550678
+      },
+      {
+       "unit": "b10/g58/gaussian",
+       "population": "E",
+       "rising_mean": 0.0028014673775847666,
+       "falling_mean": -0.020381162941867346,
+       "difference": 0.023182630319452113
+      },
+      {
+       "unit": "b10/g58/oscillatory",
+       "population": "E",
+       "rising_mean": -0.013145484322327892,
+       "falling_mean": 0.010382333232764163,
+       "difference": -0.023527817555092055
+      },
+      {
+       "unit": "b10/g59/dev_pulse_2",
+       "population": "E",
+       "rising_mean": 0.00487432273734737,
+       "falling_mean": -0.00773764190553589,
+       "difference": 0.01261196464288326
+      },
+      {
+       "unit": "b10/g59/dev_osc_3hz",
+       "population": "E",
+       "rising_mean": -0.0041248295472566966,
+       "falling_mean": 0.011444933623109792,
+       "difference": -0.015569763170366489
+      },
+      {
+       "unit": "b10/g59/gaussian",
+       "population": "E",
+       "rising_mean": 0.0030344200211904707,
+       "falling_mean": -0.01000691599586567,
+       "difference": 0.01304133601705614
+      },
+      {
+       "unit": "b10/g59/oscillatory",
+       "population": "E",
+       "rising_mean": -0.01071328916699785,
+       "falling_mean": 0.0063566124994181485,
+       "difference": -0.017069901666415997
+      },
+      {
+       "unit": "b10/g58/dev_pulse_2",
+       "population": "I",
+       "rising_mean": -0.015710830145950462,
+       "falling_mean": -0.006005735358835597,
+       "difference": -0.009705094787114864
+      },
+      {
+       "unit": "b10/g58/dev_osc_3hz",
+       "population": "I",
+       "rising_mean": 0.00445739543755645,
+       "falling_mean": 0.010173955369680444,
+       "difference": -0.005716559932123995
+      },
+      {
+       "unit": "b10/g58/gaussian",
+       "population": "I",
+       "rising_mean": 0.0011014813704653915,
+       "falling_mean": -0.012260274144777242,
+       "difference": 0.013361755515242633
+      },
+      {
+       "unit": "b10/g58/oscillatory",
+       "population": "I",
+       "rising_mean": -0.011480158346320157,
+       "falling_mean": 0.009047920174242448,
+       "difference": -0.020528078520562605
+      },
+      {
+       "unit": "b10/g59/dev_pulse_2",
+       "population": "I",
+       "rising_mean": -0.0029378941067600686,
+       "falling_mean": -0.012979293156594785,
+       "difference": 0.010041399049834716
+      },
+      {
+       "unit": "b10/g59/dev_osc_3hz",
+       "population": "I",
+       "rising_mean": -0.003098418512360897,
+       "falling_mean": 0.01185305176524615,
+       "difference": -0.014951470277607046
+      },
+      {
+       "unit": "b10/g59/gaussian",
+       "population": "I",
+       "rising_mean": -0.0002958536684571091,
+       "falling_mean": -0.013563620199081802,
+       "difference": 0.013267766530624692
+      },
+      {
+       "unit": "b10/g59/oscillatory",
+       "population": "I",
+       "rising_mean": -0.016530772256517168,
+       "falling_mean": 0.0067042141626338335,
+       "difference": -0.023234986419151
+      }
+     ],
+     "mean_rising_minus_falling_residual": -0.003281370604868053,
+     "se": 0.0038723654249576654,
+     "rule": "map residual (map minus measured rho) of windows whose cohort-mean nu_E rises versus falls (|slope| above a quarter of its SD), per cohort and population; units are cohorts; a resolved difference means different histories at similar states give different statistics that a static map cannot represent"
+    },
+    "development": {
+     "E": {
+      "rms_rho_error": 0.06991980445016334,
+      "mean_rho_error": 0.024687553224401734,
+      "windows": 316,
+      "inside_support_fraction": 1.0
+     },
+     "I": {
+      "rms_rho_error": 0.06976420318905158,
+      "mean_rho_error": 0.016655353455025442,
+      "windows": 316,
+      "inside_support_fraction": 1.0
+     }
+    },
+    "held_out_rho": {
+     "chosen": {
+      "stationary": {
+       "rms": 0.02453463790479441,
+       "n": 64
+      },
+      "evoked": {
+       "rms": 0.05961514705480055,
+       "n": 1264
+      }
+     },
+     "base": {
+      "stationary": {
+       "rms": 0.0395367974740992,
+       "n": 64
+      },
+      "evoked": {
+       "rms": 0.06284492829743132,
+       "n": 1264
+      }
+     }
+    },
+    "voltage_parts": {
+     "E": {
+      "ee_signed": -0.003816806617076408,
+      "ee_abs": 0.02346739089154891,
+      "ii_signed": 0.1723492864863313,
+      "ii_abs": 0.17822598492449926,
+      "ei_signed": 0.0003043630227422576,
+      "ei_abs": 0.03980844602137182,
+      "sum_abs": 0.24150182183741997,
+      "variance_signed": 0.16883684289199713
+     },
+     "I": {
+      "ee_signed": -0.0035206399483379038,
+      "ee_abs": 0.022576697064642007,
+      "ii_signed": 0.16954587284631378,
+      "ii_abs": 0.17660242935038284,
+      "ei_signed": 0.0003445668839458648,
+      "ei_abs": 0.039510927516065504,
+      "sum_abs": 0.23869005393109036,
+      "variance_signed": 0.16636979978192173
+     },
+     "rule": "in-sample frozen map at each stationary training member's population state; signed parts relative to the measured total voltage variance (ee, ii, ei) and the total; the sub-Poisson I part stays unrepresented"
+    }
+   }
+  }
+ },
+ "maps": {
+  "b100/E": {
+   "version": "correlated-input-map-2.0.0",
+   "circuit": "b100",
+   "population": "E",
+   "standardization": {
+    "mean": {
+     "nu_E": 1.7134699973739502,
+     "nu_I": 11.142175682773114,
+     "q_rec": 0.360404449148321,
+     "W_pa": 85.20158014641375
+    },
+    "scale": {
+     "nu_E": 0.45253572308883383,
+     "nu_I": 4.154216054085297,
+     "q_rec": 0.04721246770859322,
+     "W_pa": 16.537537433942266
+    }
+   },
+   "outputs": {
+    "rho": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "linear",
+     "beta": [
+      -1.8068999712681144,
+      -0.24079043352547902,
+      0.1564856121948309,
+      0.31983785205468634
+     ],
+     "upper": 1.0,
+     "link": "upper * sigmoid"
+    },
+    "a_e": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "linear",
+     "beta": [
+      -1.2491022258348736,
+      -0.521692142766514,
+      0.30692037861636395,
+      0.35463543743392234
+     ],
+     "upper": 0.95,
+     "link": "upper * sigmoid"
+    }
+   },
+   "support_box": {
+    "nu_E": [
+     1.0271875,
+     4.705312500000001
+    ],
+    "nu_I": [
+     5.4385,
+     26.151249999999997
+    ],
+    "q_rec": [
+     0.24910361744332296,
+     0.43854395732934076
+    ]
+   },
+   "delay_ticks": 17,
+   "delay_status": "resolved_positive",
+   "tau_c_s": 0.005111715071501775,
+   "rho_definition": "c = rho min(400 nu_E, 100 nu_I) (own recurrent arrivals)",
+   "q_rec_definition": "nu_E / (nu_E + u_E) (recurrent fraction of E arrivals)"
+  },
+  "b100/I": {
+   "version": "correlated-input-map-2.0.0",
+   "circuit": "b100",
+   "population": "I",
+   "standardization": {
+    "mean": {
+     "nu_E": 1.7134699973739502,
+     "nu_I": 11.142175682773114,
+     "q_rec": 0.360404449148321,
+     "W_pa": 85.20158014641375
+    },
+    "scale": {
+     "nu_E": 0.45253572308883383,
+     "nu_I": 4.154216054085297,
+     "q_rec": 0.04721246770859322,
+     "W_pa": 16.537537433942266
+    }
+   },
+   "outputs": {
+    "rho": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "linear",
+     "beta": [
+      -1.8481243395466398,
+      -0.26321677904444823,
+      0.16177009644490276,
+      0.3276794886004363
+     ],
+     "upper": 1.0,
+     "link": "upper * sigmoid"
+    },
+    "a_e": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "linear",
+     "beta": [
+      -1.304071461970641,
+      -0.5435188957414981,
+      0.3468666905251607,
+      0.37132372069930913
+     ],
+     "upper": 0.95,
+     "link": "upper * sigmoid"
+    }
+   },
+   "support_box": {
+    "nu_E": [
+     1.0271875,
+     4.705312500000001
+    ],
+    "nu_I": [
+     5.4385,
+     26.151249999999997
+    ],
+    "q_rec": [
+     0.24910361744332296,
+     0.43854395732934076
+    ]
+   },
+   "delay_ticks": 0,
+   "delay_status": "unidentified",
+   "tau_c_s": 0.005520220160317758,
+   "rho_definition": "c = rho min(400 nu_E, 100 nu_I) (own recurrent arrivals)",
+   "q_rec_definition": "nu_E / (nu_E + u_E) (recurrent fraction of E arrivals)"
+  },
+  "b10/E": {
+   "version": "correlated-input-map-2.0.0",
+   "circuit": "b10",
+   "population": "E",
+   "standardization": {
+    "mean": {
+     "nu_E": 5.119136685924371,
+     "nu_I": 18.40801733193278,
+     "q_rec": 0.6289925330984403,
+     "W_pa": 25.49188758535279
+    },
+    "scale": {
+     "nu_E": 0.6977137130161583,
+     "nu_I": 4.436378327034116,
+     "q_rec": 0.06422108020340718,
+     "W_pa": 3.096977057958732
+    }
+   },
+   "outputs": {
+    "rho": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.3737850670323963,
+      0.02549781500972351,
+      -0.3721296069801474,
+      0.21571839598140666,
+      0.11290648667161948,
+      -0.07019881190448614,
+      0.06466358793220102,
+      -0.011103760714920672,
+      -0.12190167117600004,
+      0.021104914311355194
+     ],
+     "upper": 1.0,
+     "link": "upper * sigmoid"
+    },
+    "a_e": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "linear",
+     "beta": [
+      -1.3700419921165634,
+      -0.3243718484297062,
+      -0.05721084387992354,
+      0.24694943611153683
+     ],
+     "upper": 0.95,
+     "link": "upper * sigmoid"
+    }
+   },
+   "support_box": {
+    "nu_E": [
+     3.8398125000000003,
+     7.875
+    ],
+    "nu_I": [
+     11.735750000000001,
+     32.248749999999994
+    ],
+    "q_rec": [
+     0.4644435121794471,
+     0.7351490338457464
+    ]
+   },
+   "delay_ticks": 7,
+   "delay_status": "resolved_positive",
+   "tau_c_s": 0.0021749702858268978,
+   "rho_definition": "c = rho min(400 nu_E, 100 nu_I) (own recurrent arrivals)",
+   "q_rec_definition": "nu_E / (nu_E + u_E) (recurrent fraction of E arrivals)"
+  },
+  "b10/I": {
+   "version": "correlated-input-map-2.0.0",
+   "circuit": "b10",
+   "population": "I",
+   "standardization": {
+    "mean": {
+     "nu_E": 5.119136685924371,
+     "nu_I": 18.40801733193278,
+     "q_rec": 0.6289925330984403,
+     "W_pa": 25.49188758535279
+    },
+    "scale": {
+     "nu_E": 0.6977137130161583,
+     "nu_I": 4.436378327034116,
+     "q_rec": 0.06422108020340718,
+     "W_pa": 3.096977057958732
+    }
+   },
+   "outputs": {
+    "rho": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.3775635186624458,
+      0.044367779291743424,
+      -0.39222458690299666,
+      0.2094940361533986,
+      0.11860526221250342,
+      -0.07435219034947822,
+      0.05717567676831784,
+      -0.021875680737621177,
+      -0.12129436100336545,
+      0.027120593389036465
+     ],
+     "upper": 1.0,
+     "link": "upper * sigmoid"
+    },
+    "a_e": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "linear",
+     "beta": [
+      -1.3616993653629437,
+      -0.30218139663712484,
+      -0.09713626018968795,
+      0.25504998606463525
+     ],
+     "upper": 0.95,
+     "link": "upper * sigmoid"
+    }
+   },
+   "support_box": {
+    "nu_E": [
+     3.8398125000000003,
+     7.875
+    ],
+    "nu_I": [
+     11.735750000000001,
+     32.248749999999994
+    ],
+    "q_rec": [
+     0.4644435121794471,
+     0.7351490338457464
+    ]
+   },
+   "delay_ticks": 6,
+   "delay_status": "resolved_positive",
+   "tau_c_s": 0.0020774036695692362,
+   "rho_definition": "c = rho min(400 nu_E, 100 nu_I) (own recurrent arrivals)",
+   "q_rec_definition": "nu_E / (nu_E + u_E) (recurrent fraction of E arrivals)"
+  }
+ },
+ "delays": {
+  "E": {
+   "member_mean_centroid_ms": 0.6612420159429929,
+   "member_se_ms": 0.043075093142649575,
+   "members": 32,
+   "delay_ticks": 7,
+   "delay_ms": 0.7,
+   "status": "resolved_positive",
+   "represented_delay_ticks": 7,
+   "label": "frozen ADR0022 delay (resolved positive centroid)"
+  },
+  "I": {
+   "member_mean_centroid_ms": 0.584456446828193,
+   "member_se_ms": 0.05804962622025599,
+   "members": 32,
+   "delay_ticks": 6,
+   "delay_ms": 0.6000000000000001,
+   "status": "resolved_positive",
+   "represented_delay_ticks": 6,
+   "label": "frozen ADR0022 delay (resolved positive centroid)"
+  }
+ }
+}

@@ -1,0 +1,463 @@
+{
+ "kind": "mesoreduce.neural-transfer/1.0.0",
+ "label": "th_nn (ADR0017 MLP)",
+ "status": "experimental cell-only smooth MLP TF candidate of the ADR0017 capacity study; a statistical approximation fitted to isolated held-W cells only (existing NumPy/SciPy); not a learned vector field, closure or global pin; independent review pending",
+ "formula": {
+  "network": "g_theta(x) = c + v^T tanh(A x + a); parameters packed as (A, a, v, c)",
+  "features": "moments",
+  "head": "threshold",
+  "derivatives": "exact fixed-W gradient and Hessian in (f_e, f_i): analytic input derivatives of g_theta composed with the forward-mode moment jets (moments) or the affine standardization (raw)",
+  "undefined": "an all-zero input has no defined moments (NaN); never repaired",
+  "coordinates": "x = (V, S, T) = ((mu_V + 60 mV)/10 mV, (sigma_V - 4 mV)/6 mV, tau_N - 0.5); production membrane moments (Zerlaut et al. 2018, W in mu_V as di Volo et al. 2019)",
+  "normalization": {
+   "mu_V": [
+    -0.06,
+    0.01
+   ],
+   "sigma_V": [
+    0.004,
+    0.006
+   ],
+   "tau_N": [
+    0.5,
+    1.0
+   ]
+  },
+  "rate": "F = alpha erfc((V_eff - mu_V) / (sqrt(2) sigma_V)) / (2 tau_V), V_eff = g_theta mV; alpha frozen outside erfc; ceiling alpha / tau_V"
+ },
+ "physical_fingerprint": {
+  "cells": {
+   "FS": {
+    "cell_type": "FS",
+    "values": {
+     "C": 2e-10,
+     "gL": 1e-08,
+     "EL": -0.065,
+     "Delta": 0.0005,
+     "VT": -0.05,
+     "Vcut": -0.0475,
+     "Vr": -0.065,
+     "tau_w": 1000000.0,
+     "a": 0.0,
+     "b": 0.0,
+     "refractory": 0.005,
+     "v_init": -0.06,
+     "tau_e": 0.005,
+     "E_e": 0.0,
+     "Q_e": 1.5000000000000002e-09,
+     "tau_i": 0.005,
+     "E_i": -0.08,
+     "Q_i": 5e-09
+    },
+    "units": {
+     "C": "F",
+     "gL": "S",
+     "EL": "V",
+     "Delta": "V",
+     "VT": "V",
+     "Vcut": "V",
+     "Vr": "V",
+     "tau_w": "s",
+     "a": "S",
+     "b": "A",
+     "refractory": "s",
+     "v_init": "V",
+     "tau_e": "s",
+     "E_e": "V",
+     "Q_e": "S",
+     "tau_i": "s",
+     "E_i": "V",
+     "Q_i": "S"
+    },
+    "w_init": 0.0
+   },
+   "RS": {
+    "cell_type": "RS",
+    "values": {
+     "C": 2e-10,
+     "gL": 1e-08,
+     "EL": -0.065,
+     "Delta": 0.002,
+     "VT": -0.05,
+     "Vcut": -0.04,
+     "Vr": -0.065,
+     "tau_w": 0.5,
+     "a": 0.0,
+     "b": 1e-11,
+     "refractory": 0.005,
+     "v_init": -0.06,
+     "tau_e": 0.005,
+     "E_e": 0.0,
+     "Q_e": 1.5000000000000002e-09,
+     "tau_i": 0.005,
+     "E_i": -0.08,
+     "Q_i": 5e-09
+    },
+    "units": {
+     "C": "F",
+     "gL": "S",
+     "EL": "V",
+     "Delta": "V",
+     "VT": "V",
+     "Vcut": "V",
+     "Vr": "V",
+     "tau_w": "s",
+     "a": "S",
+     "b": "A",
+     "refractory": "s",
+     "v_init": "V",
+     "tau_e": "s",
+     "E_e": "V",
+     "Q_e": "S",
+     "tau_i": "s",
+     "E_i": "V",
+     "Q_i": "S"
+    },
+    "w_init": 0.0
+   }
+  },
+  "afferents_per_cell": {
+   "excitatory": 400,
+   "inhibitory": 100
+  },
+  "input": "independent Poisson afferents at rate f each; aggregate arrivals K f",
+  "units": {
+   "source_rate": "Hz",
+   "adaptation": "A",
+   "output_rate": "Hz"
+  }
+ },
+ "fits": {
+  "RS": {
+   "features": "moments",
+   "head": "threshold",
+   "hidden": 16,
+   "inputs": [
+    "V",
+    "S",
+    "T"
+   ],
+   "theta": [
+    4.411948547077832e-11,
+    1.1497094151291877e-11,
+    -8.545857570864882e-12,
+    -1.2138940339201498,
+    0.9640891367148288,
+    -2.6776669788236886,
+    -0.44183684981195914,
+    8.08072768501957,
+    6.10620986881774,
+    -0.6072611988635405,
+    -2.643886135853996,
+    -3.3587919424080392,
+    1.545383008635248e-10,
+    4.02711968410718e-11,
+    -2.993383424959649e-11,
+    2.3814996347355857,
+    -1.5372151150405395,
+    6.025150271009695,
+    1.7876354702739428,
+    -1.1236616309804774,
+    6.129404940702692,
+    -0.6448078213378879,
+    0.5135428799081018,
+    2.6348478362041434,
+    0.46042515459515954,
+    -1.7919909858051344,
+    3.69068799995424,
+    0.13641869788673688,
+    -0.7034330618941853,
+    -2.7294678275338877,
+    -1.2063382305237596e-09,
+    -3.143580316822732e-10,
+    2.336641642414999e-10,
+    2.635425091252812,
+    4.014286694185355,
+    2.237777108009906,
+    1.6964148530838508,
+    -1.6978402612872754,
+    1.2239510137343783,
+    -7.203846750651071,
+    1.5661153708362556,
+    1.2683824816568994,
+    -1.239031393273691,
+    1.6502090887470038,
+    -1.5488545557597728,
+    -6.347375352245208e-07,
+    -1.6460142254508955e-07,
+    1.2237118515522987e-07,
+    10.081166164620473,
+    2.6731127411495397,
+    5.64025905019392,
+    0.26390536699014866,
+    9.454396180054436,
+    -10.828355658073757,
+    -2.462301625948881,
+    0.7892570889963119,
+    -1.2692969043675633,
+    -1.0985145017983267,
+    -8.426948124076102,
+    -3.329522816322459,
+    -6.891334182315585,
+    36.06727009986693,
+    3.925401910016411,
+    -5.296606115682344,
+    0.0007035356226592127,
+    -3.7597485028982,
+    -8.710442934006918,
+    -1.614307081484992,
+    0.0007035355884185085,
+    -6.073761639031182,
+    0.9168587674170235,
+    -1.8165503381818897,
+    -2.3820530869963763,
+    2.895599515770607,
+    -0.0007035353823924904,
+    0.11676310395348419,
+    3.963055380477042,
+    -1.4325371591336065,
+    -4.0463294790186355,
+    -0.0007034626085369437,
+    -30.152150864779262
+   ],
+   "output_unit": "mV",
+   "alpha": 1.1993221786580641,
+   "alpha_rule": "frozen from quad_start (CELL development selection)",
+   "ridge": {
+    "lambda": 1e-06,
+    "rule": "lambda x (sum A_ij^2 + sum (v_j / s_out)^2) with s_out = 1 mV (threshold head) or 1 (dimensionless rate head); the biases a and c are never penalized; inputs are standardized by training-row means and SDs (recorded with their physical units)"
+   },
+   "ml": {
+    "seed": 91001,
+    "stream": "tfc-mlp:th_nn:RS:16:1e-06:1",
+    "start": 1
+   },
+   "optimizer": {
+    "method": "trf",
+    "x_scale": "jac",
+    "jacobian": "analytic",
+    "max_nfev": 2000,
+    "nfev": 786,
+    "njev": 662,
+    "status": 2,
+    "message": "`ftol` termination condition is satisfied.",
+    "budget_limited": false
+   },
+   "init": {
+    "c0": -45.817086156507926,
+    "rule": "A ~ N(0, 1/sqrt(d_in)), a ~ U(-1, 1), v ~ N(0, 1/sqrt(H)) x s_out x 0.1 from the ML stream; c from a finite training-response summary: the weighted mean of the invertible V_eff (threshold head, mV) or softplus^-1 of the weighted mean training rate (rate head); no runtime epsilon repair"
+   }
+  },
+  "FS": {
+   "features": "moments",
+   "head": "threshold",
+   "hidden": 16,
+   "inputs": [
+    "V",
+    "S",
+    "T"
+   ],
+   "theta": [
+    5e-324,
+    -6.4e-323,
+    -1e-323,
+    -1.0187141890790574,
+    0.12308439923862209,
+    3.361854596879052,
+    1.5126792548182666,
+    -0.2959825861684683,
+    -0.32447441040091196,
+    -2.984829101128819e-13,
+    -2.0003111302142958e-13,
+    5.0547006615572214e-14,
+    1.2045153467969933,
+    -1.2483576469932824,
+    -0.9090945717673417,
+    0.9532095205580476,
+    2.0973620050833093,
+    -0.01717474983339969,
+    6.149771166794571e-17,
+    -7.010406610862251e-17,
+    -2.7716732186859984e-17,
+    3.8495871898341816e-18,
+    -3.897331420036386e-17,
+    4.201588744584452e-17,
+    1.2465325176405587e-17,
+    5.0913618852482054e-17,
+    5.703822870511094e-17,
+    -2.2708103159394715,
+    -0.3921506357094167,
+    1.202184246319177,
+    -1.550513919012674e-10,
+    -1.0385813806086894e-10,
+    2.6278656884791873e-11,
+    1.486583597114481,
+    0.33049193066714116,
+    1.0119337909961155,
+    -1.0867462967232902,
+    0.685461793755646,
+    0.18329885934999476,
+    1.0088619926572726e-09,
+    6.758654857743069e-10,
+    -1.7101183886357922e-10,
+    -8.457481420738345e-12,
+    -5.666151482916165e-12,
+    1.4337472893734783e-12,
+    -1.448542707931532,
+    0.9558707232990789,
+    -0.7943782914099632,
+    -50.17454041335673,
+    4.124537044175066,
+    -0.203000107797709,
+    -14.22701491492851,
+    -3.8375076332577147,
+    -1.0892772325776503,
+    -18.820664809987775,
+    25.145148937135136,
+    -49.06616931532754,
+    9.264837449436687,
+    -11.100685254237426,
+    -2.3943546202880133,
+    3.1381219555784012,
+    10.164201532170628,
+    -12.554947815573277,
+    3.2039180085239765,
+    -0.13524645804178909,
+    -3.6312362520869006,
+    1.047804881193102,
+    -0.13524645800697005,
+    2.193241705162203,
+    1.9596106992213491,
+    -0.13524645801893861,
+    0.13524645805925672,
+    -0.1352464581237307,
+    -2.3219652459078115,
+    -0.13524645792292286,
+    1.472807417024542,
+    -1.4763242136212849,
+    0.13524645747480107,
+    -0.13524645810595676,
+    -2.0911871131643385,
+    -36.701542654545875
+   ],
+   "output_unit": "mV",
+   "alpha": 1.3329737206278571,
+   "alpha_rule": "frozen from quad_start (CELL development selection)",
+   "ridge": {
+    "lambda": 0.001,
+    "rule": "lambda x (sum A_ij^2 + sum (v_j / s_out)^2) with s_out = 1 mV (threshold head) or 1 (dimensionless rate head); the biases a and c are never penalized; inputs are standardized by training-row means and SDs (recorded with their physical units)"
+   },
+   "ml": {
+    "seed": 91001,
+    "stream": "tfc-mlp:th_nn:FS:16:0.001:0",
+    "start": 0
+   },
+   "optimizer": {
+    "method": "trf",
+    "x_scale": "jac",
+    "jacobian": "analytic",
+    "max_nfev": 2000,
+    "nfev": 2000,
+    "njev": 1937,
+    "status": 0,
+    "message": "The maximum number of function evaluations is exceeded.",
+    "budget_limited": true
+   },
+   "init": {
+    "c0": -47.2016183873653,
+    "rule": "A ~ N(0, 1/sqrt(d_in)), a ~ U(-1, 1), v ~ N(0, 1/sqrt(H)) x s_out x 0.1 from the ML stream; c from a finite training-response summary: the weighted mean of the invertible V_eff (threshold head, mV) or softplus^-1 of the weighted mean training rate (rate head); no runtime epsilon repair"
+   }
+  }
+ },
+ "support": {
+  "RS": {
+   "source_rate_hz": {
+    "external_exc": [
+     0.25,
+     20.141
+    ],
+    "external_inh": [
+     0.25,
+     40.354
+    ]
+   },
+   "adaptation_A": [
+    0.0,
+    1.34404e-10
+   ],
+   "normalized_moments": {
+    "V": [
+     -1.9322828861916066,
+     5.014750591149645
+    ],
+    "S": [
+     -0.5892221665540643,
+     0.10178792569269729
+    ],
+    "T": [
+     -0.19162561001237544,
+     0.6291208791208793
+    ]
+   },
+   "note": "bounding boxes of the fitted training conditions (held W, isolated cells, independent Poisson drive; shared b100/b10 conditional kernel): a necessary guard, never sufficient"
+  },
+  "FS": {
+   "source_rate_hz": {
+    "external_exc": [
+     0.25,
+     20.141
+    ],
+    "external_inh": [
+     0.25,
+     40.354
+    ]
+   },
+   "adaptation_A": [
+    0.0,
+    0.0
+   ],
+   "normalized_moments": {
+    "V": [
+     -1.8118869530165282,
+     5.014750591149645
+    ],
+    "S": [
+     -0.5824203396351807,
+     0.10740267444129846
+    ],
+    "T": [
+     -0.19161436286673478,
+     0.6291208791208793
+    ]
+   },
+   "note": "bounding boxes of the fitted training conditions (held W, isolated cells, independent Poisson drive; shared b100/b10 conditional kernel): a necessary guard, never sufficient"
+  }
+ },
+ "lineage": {
+  "campaign": "tf-capacity-regime-v1",
+  "circuit": "b100 held-W rows (kernel-equivalent for b10)",
+  "rows_sha256": "f51f1c05b035cbd1bf72f7195afc48e0bcd37d90b9cf2458d2f076349de3bd43",
+  "protocol_sha256": "e8a246fd213cbbc57999bdbb2acb4f8caf6380b1c7a3573d87ef434f194949f3",
+  "arm": "th_nn",
+  "selected": {
+   "RS": "H16/ridge1e-06/start1",
+   "FS": "H16/ridge0.001/start0"
+  },
+  "circuit_view": {
+   "conditional_kernel_equivalence": true,
+   "source_circuit": "b100",
+   "source_circuit_sha256": "c49a73927726d12dea6b7610c2b9718fc0e1482d43bedfedc1005e53c5b02ebf",
+   "target_circuits": {
+    "b100": "c49a73927726d12dea6b7610c2b9718fc0e1482d43bedfedc1005e53c5b02ebf",
+    "b10": "92acbd9deed59d64c083f8fb964fbd3f5ecab4caf22ff73ef525f3eeb1fdeccf"
+   },
+   "witness_sha256": "312ead3aa746569f2d510bd0431e35e3d9a795987773f33d11803910719e0857",
+   "witness_identical": true,
+   "rule": "held-W rows are b-invariant (dw/dt and w += b removed; moments without b, tau_w); native-W data are never reused on this basis",
+   "target_circuit": "b10",
+   "shared_function": "84e835607089cc7d0db304e2959ba02f10da37b1fe1907f2eb1655b224afa899"
+  }
+ },
+ "content_sha256": "1fe8e96ad11b68f5c6ef23a99aec77882e28380002881c52e87bbe2bd8c195b7",
+ "artifact_id": "1fe8e96ad11b68f5"
+}

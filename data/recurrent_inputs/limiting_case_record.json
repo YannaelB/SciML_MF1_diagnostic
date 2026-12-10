@@ -1,0 +1,145 @@
+{
+ "probe_evoked": {
+  "definition": {
+   "levels": {
+    "E": [
+     [
+      0.0,
+      2.5
+     ],
+     [
+      0.5,
+      4.0
+     ],
+     [
+      1.0,
+      2.5
+     ]
+    ],
+    "I": [
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "components": [
+    {
+     "amplitude": 0.5,
+     "kind": "asymmetric_gaussian",
+     "pop": "I",
+     "sigma_after": 0.1,
+     "sigma_before": 0.01,
+     "t_peak": 1.5
+    },
+    {
+     "amplitude": 0.4,
+     "frequency_hz": 3.0,
+     "kind": "raised_cosine",
+     "pop": "E",
+     "t_off": null,
+     "t_on": 2.0
+    }
+   ],
+   "family": "probe",
+   "mode": "EI"
+  },
+  "graph": 111,
+  "recorded": {
+   "C_strict": {
+    "run_status": "stopped",
+    "status": "complete",
+    "stop": {
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "inputs": [
+      4.0,
+      0.0
+     ],
+     "kind": "stage_failure",
+     "last_accepted_s": 0.5,
+     "name": "ResponseSupportExit",
+     "reason": "response flags {'E': [], 'I': ['calibration_support_exit']} at t = 0.5005",
+     "state": [
+      6.147542963611682,
+      18.710406674028306,
+      23.87960183164519
+     ],
+     "time_s": 0.5005
+    },
+    "stop_class": "calibration_support_exit",
+    "valid_bins": 100
+   },
+   "G_strict": {
+    "run_status": "stopped",
+    "status": "complete",
+    "stop": {
+     "flags": {
+      "E": [],
+      "I": [
+       "calibration_support_exit"
+      ]
+     },
+     "inputs": [
+      4.0,
+      0.0
+     ],
+     "kind": "stage_failure",
+     "last_accepted_s": 0.5,
+     "name": "ResponseSupportExit",
+     "reason": "response flags {'E': [], 'I': ['calibration_support_exit']} at t = 0.5005",
+     "state": [
+      6.028878013790318,
+      18.536486161562163,
+      23.757158333053365
+     ],
+     "time_s": 0.5005
+    },
+    "stop_class": "calibration_support_exit",
+    "valid_bins": 100
+   }
+  }
+ },
+ "probe_constant": {
+  "definition": {
+   "levels": {
+    "E": [
+     [
+      0.0,
+      2.5
+     ]
+    ],
+    "I": [
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "components": [],
+   "family": "probe",
+   "mode": "none"
+  },
+  "graph": 111,
+  "recorded": {
+   "C_strict": {
+    "run_status": "completed",
+    "status": "complete",
+    "stop": null,
+    "stop_class": null,
+    "valid_bins": 800
+   },
+   "G_strict": {
+    "run_status": "completed",
+    "status": "complete",
+    "stop": null,
+    "stop_class": null,
+    "valid_bins": 800
+   }
+  }
+ }
+}

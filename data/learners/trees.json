@@ -1,0 +1,705 @@
+{
+ "kind": "sciml_mf1.learners.trees/1",
+ "groups": ["dev:future:g107_gaussian:g107", "dev:future:g107_irregular:g107", "dev:future:g107_oscillation:g107", "dev:future:g107_pair_abrupt:g107", "dev:future:g107_pair_smooth:g107", "dev:future:g107_step:g107", "dev:future:g108_gaussian:g108", "dev:future:g108_irregular:g108", "dev:future:g108_oscillation:g108", "dev:future:g108_pair_abrupt:g108", "dev:future:g108_pair_smooth:g108", "dev:future:g108_step:g108", "dev:future:g109_gaussian:g109", "dev:future:g109_irregular:g109", "dev:future:g109_oscillation:g109", "dev:future:g109_pair_abrupt:g109", "dev:future:g109_pair_smooth:g109", "dev:future:g109_step:g109", "dev:future:g135_gaussian:g135", "dev:future:g135_irregular:g135", "dev:future:g135_oscillation:g135", "dev:future:g135_pair_abrupt:g135", "dev:future:g135_pair_smooth:g135", "dev:future:g135_step:g135", "dev:future:g136_gaussian:g136", "dev:future:g136_irregular:g136", "dev:future:g136_oscillation:g136", "dev:future:g136_pair_abrupt:g136", "dev:future:g136_pair_smooth:g136", "dev:future:g136_step:g136", "dev:future:g137_gaussian:g137", "dev:future:g137_irregular:g137", "dev:future:g137_oscillation:g137", "dev:future:g137_pair_abrupt:g137", "dev:future:g137_pair_smooth:g137", "dev:future:g137_step:g137", "dev:future:probe_constant:g107", "dev:future:probe_constant:g108", "dev:future:probe_constant:g109", "dev:future:probe_constant:g135", "dev:future:probe_constant:g136", "dev:future:probe_constant:g137", "dev:future:probe_evoked:g107", "dev:future:probe_evoked:g108", "dev:future:probe_evoked:g109", "dev:future:probe_evoked:g135", "dev:future:probe_evoked:g136", "dev:future:probe_evoked:g137"],
+ "graph": [107, 107, 107, 107, 107, 107, 108, 108, 108, 108, 108, 108, 109, 109, 109, 109, 109, 109, 135, 135, 135, 135, 135, 135, 136, 136, 136, 136, 136, 136, 137, 137, 137, 137, 137, 137, 107, 108, 109, 135, 136, 137, 107, 108, 109, 135, 136, 137],
+ "history": ["g107_gaussian", "g107_irregular", "g107_oscillation", "g107_pair_abrupt", "g107_pair_smooth", "g107_step", "g108_gaussian", "g108_irregular", "g108_oscillation", "g108_pair_abrupt", "g108_pair_smooth", "g108_step", "g109_gaussian", "g109_irregular", "g109_oscillation", "g109_pair_abrupt", "g109_pair_smooth", "g109_step", "g135_gaussian", "g135_irregular", "g135_oscillation", "g135_pair_abrupt", "g135_pair_smooth", "g135_step", "g136_gaussian", "g136_irregular", "g136_oscillation", "g136_pair_abrupt", "g136_pair_smooth", "g136_step", "g137_gaussian", "g137_irregular", "g137_oscillation", "g137_pair_abrupt", "g137_pair_smooth", "g137_step", "probe_constant", "probe_constant", "probe_constant", "probe_constant", "probe_constant", "probe_constant", "probe_evoked", "probe_evoked", "probe_evoked", "probe_evoked", "probe_evoked", "probe_evoked"],
+ "design": {
+  "budget": "one fit per depth and channel (no restart, no tuning beyond the two depths and four counts)",
+  "declared": "2026-11-21 12:21, before any tree or discrete-time map is fitted or scored; development only, outside the continuous-field ranking, the Jacobian checks and the D06 cohort",
+  "depths": [2, 3],
+  "method": "gradient boosting of shallow regression trees with squared error (Friedman 2001, doi:10.1214/aos/1013203451): every tree is fitted to the residuals of the trees before it and added with a fixed shrinkage",
+  "min_leaf": "a split keeps at least 0.1 % of the training weight in each child",
+  "path_rule": "one boosting path of 400 trees per depth and output channel serves the shorter counts",
+  "shrinkage": 0.1,
+  "shrinkage_note": "a fixed value at the upper end of the range Friedman 2001 recommends (0.1 or less) so that a few hundred trees suffice within the small fixed budget",
+  "snn": {
+   "examples": "at every bin boundary of every training future: the preceding observed E / I / W bin means (the past-only start at the first boundary) and the known drive of the upcoming 5 ms (per endpoint the mean of its ten holds and the last minus the first hold); target: the change of the three bin means; no graph, history or time index",
+   "mlp": {
+    "every": 50,
+    "hidden": 16,
+    "max_iter": 2000,
+    "ml_seed": 141001
+   },
+   "mlp_note": "one tanh layer of 16 units on the seven standardized features, three outputs; SciPy L-BFGS-B on the exact gradient, at most 2,000 iterations, the iterate of lowest one-step development loss among those evaluated every 50 iterations",
+   "purpose": "is the change of the 5 ms bin means predictable from the preceding bin means and the known drive, and does a one-step gain survive recursion",
+   "scores": "one bin ahead from observed inputs against persistence (repeat the previous observation); recursive for 4 s from the common start with predictions and the scheduled drive only, against MF1-erfc and the continuous-time neural fits with the common loss and graph-level paired intervals; early, abrupt, smooth and settled windows; invalid (non-finite or negative-rate) futures counted",
+   "selection": "the tree setting of lowest one-step development loss over the common window; all eight settings are reported",
+   "split": "whole futures: the 288 training futures fit both maps; the 48 development futures score them and select the tree count and the MLP iterate (as the development futures select the stage end of a continuous fit)",
+   "train_panel": "train-g24-all12-t16",
+   "weights": "every training future and every bin equal; the campaign's three channel scales"
+  },
+  "split_candidates": "at most 63 thresholds per feature: the 1/64 ... 63/64 quantiles of that feature over the training rows of the fit (training only)",
+  "teacher": {
+   "evaluation": "every edge state of the balanced windows of the 48 teacher development trajectories (1 ms edges in onset and smooth windows); RMSE per channel at abrupt onsets (window category onset) and on settled states (category settled)",
+   "features": "MF1-MLP-TF: the E head on (nu_E + u_E, nu_I + u_I, W) and the I head on (nu_E + u_E, nu_I + u_I), the original arguments of the two transfer functions; X1-MLP: the three derivatives on (nu_E, nu_I, W, u_E, u_I)",
+   "fits": {
+    "mlp_h16": "mf1erfc_b10-mlp-h16-n150-directfine-c200k-s141001",
+    "response_h16": "mf1erfc_b10-response-h16-n150-directfine-c200k-s141001"
+   },
+   "purpose": "does a tree ensemble find signal on the rows of a direct-supervision MLP that this MLP recipe missed (a learnable-signal check; it does not say which of optimizer, regularizer or architecture is responsible)",
+   "rows": "the sampled training points of the retained fit rebuilt from its spec (teacher panel tier 150, the same draw stream and cap, 1 ms states at onsets) with the exact teacher labels; the retained MLP checkpoint is reused, never refitted"
+  },
+  "tree_counts": [50, 100, 200, 400]
+ },
+ "features": ["nu_E previous bin", "nu_I previous bin", "W previous bin", "u_E upcoming bin mean", "u_I upcoming bin mean", "u_E upcoming bin last - first hold", "u_I upcoming bin last - first hold"],
+ "selection": "the tree setting of lowest one-step development loss over the common window; every setting is reported",
+ "selected_trees": "trees_d3_n400",
+ "sampling_note": "one-step losses include the sampling noise of the observed previous and next bin means; the autonomous losses are the campaign's",
+ "training_rows": 230400,
+ "training_futures": 288,
+ "alignment_on_a_drive_jump": {
+  "boundary_bin": 116,
+  "drive_mean_bin_before_hz": [2.5, 0.0],
+  "drive_mean_upcoming_bin_hz": [2.5, 0.5440000000000002],
+  "future": "dev:future:g107_pair_abrupt:g107",
+  "held_drive_after_boundary_hz": [2.5, 0.544],
+  "held_drive_before_boundary_hz": [2.5, 0.0],
+  "observed_bin_mean_index": 115,
+  "previous_bin_mean": [4.646875, 16.2625, 23.81723542577353],
+  "target_change": [0.10312500000000036, -0.71875, -0.0032315648180478718],
+  "time_s": 0.58
+ },
+ "cpu_s": {
+  "step_mlp": 42.765625,
+  "trees_d2": 77.703125,
+  "trees_d3": 97.953125
+ },
+ "step_mlp_fit": {
+  "cpu_s": 42.765625,
+  "iterations": 281,
+  "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "n_params": 179,
+  "selected_iteration": 281,
+  "validation": 0.0018960278142123998
+ },
+ "one_step": {
+  "persistence": {
+   "mean": {
+    "abrupt": 0.010234499605145903,
+    "common": 0.003808898929751245,
+    "early": 0.003756255027892162,
+    "relaxation": 0.0036235709859600645,
+    "settled": 0.003532851311160712,
+    "smooth": 0.003927182883662182
+   },
+   "per_future_common": [0.0033177713024506394, 0.004170196831306776, 0.0037884387009168513, 0.003564300785655682, 0.0038173500922984776, 0.003583759572018945, 0.0033221475580566756, 0.00339924941751126, 0.004709698684468168, 0.00480523058266897, 0.004127428746828625, 0.0034123022928689113, 0.004242938894069355, 0.003323196215992191, 0.003658213269360377, 0.0038908934119589655, 0.003337943484365066, 0.0038713548797640754, 0.0031396523469186285, 0.0035194162062868357, 0.004106225542308098, 0.0034625629701728385, 0.0035111169392223, 0.0037850506658665705, 0.004026246763255611, 0.003469590088194182, 0.0036750456448222256, 0.003975561249427294, 0.003917831753814181, 0.003027645472214991, 0.0036714044541332775, 0.004459696226103128, 0.0033402322021604232, 0.004392069073382473, 0.0036772673645434715, 0.004870687081168608, 0.0038445840851321603, 0.00414898397893898, 0.003720717608434728, 0.003350903141891153, 0.003284630172830616, 0.003365784285062376, 0.004106505424171904, 0.004486309857992342, 0.004006292302473033, 0.004078669849571153, 0.0040687827744585806, 0.003995268380547603]
+  },
+  "step_mlp": {
+   "mean": {
+    "abrupt": 0.0030834122642975957,
+    "common": 0.0018953634388197062,
+    "early": 0.0019086509466735794,
+    "relaxation": 0.0018877371832194487,
+    "settled": 0.0017476468363236855,
+    "smooth": 0.0020054761651376917
+   },
+   "per_future_common": [0.0017843837022798567, 0.002299367964838255, 0.0022109747653330314, 0.0018011725514669942, 0.0019053606449474208, 0.0017760113034484151, 0.0016246150870554124, 0.0017851263507902854, 0.0020209681126236684, 0.002149772294055291, 0.002185188327037021, 0.0016397208143705726, 0.0020557869051469977, 0.0016585778340274596, 0.0017267183563649605, 0.0018309475410347431, 0.0016040533847665817, 0.0018123482083061582, 0.0015712764683785518, 0.0019565805045000605, 0.0020950855282769972, 0.0017382225830861206, 0.0018216746182489177, 0.0018204266590877596, 0.0022190805916475808, 0.001758523037697818, 0.002018244313876318, 0.0020338510147512433, 0.0021094261802359947, 0.001479690016152618, 0.0017368966451949477, 0.00224418704085248, 0.0017019382580727234, 0.0019518670337185626, 0.0017868485680190508, 0.002243909220123803, 0.0018475452452130685, 0.0020054611454241944, 0.001734297763202294, 0.0016722549970342626, 0.0016173455651231198, 0.0016557499080155423, 0.0021448360413938534, 0.002151586280278661, 0.0019614736971949377, 0.001988356022755342, 0.0021017947094798175, 0.0019379212584161357]
+  },
+  "trees_d2_n100": {
+   "mean": {
+    "abrupt": 0.006831396991226104,
+    "common": 0.002941470062368325,
+    "early": 0.002796041373076715,
+    "relaxation": 0.0028326325913442993,
+    "settled": 0.00271729903389386,
+    "smooth": 0.0031399428891584545
+   },
+   "per_future_common": [0.0022941065567875212, 0.0034105309466127593, 0.003185518438856761, 0.00253114482562962, 0.0027021894097987616, 0.0028237688215492925, 0.0030695992162980998, 0.0023802995103205764, 0.0035807519219580404, 0.003880198750402117, 0.0035708472091879368, 0.002476709973536495, 0.003435193923131605, 0.003054713783849161, 0.0025518985697797376, 0.0032698324974673415, 0.0029339818587718466, 0.002835726072726284, 0.002205042525839734, 0.0028775009660942995, 0.003401295459150534, 0.0025006865983604586, 0.002592344570853999, 0.003060623662844834, 0.0034245451672545884, 0.0025324535597816213, 0.0029379078227060322, 0.003104079445019585, 0.003178864369498018, 0.0024043067481679266, 0.003156774720627967, 0.003568086606448688, 0.002422883252243854, 0.0033748460720294717, 0.0029492604936026093, 0.00405287544292012, 0.0027337103705698394, 0.0029330909992804537, 0.002468873647173239, 0.0022826449787886273, 0.002258694403062948, 0.0022701638717291875, 0.003027019634803343, 0.0033288808744375733, 0.002943332842756202, 0.003051809862744784, 0.0031087231132831896, 0.003052228624941927]
+  },
+  "trees_d2_n200": {
+   "mean": {
+    "abrupt": 0.005745508467918768,
+    "common": 0.0027220814472976693,
+    "early": 0.0025554077868194967,
+    "relaxation": 0.0026377176724933006,
+    "settled": 0.0025183080045832504,
+    "smooth": 0.002922793699072585
+   },
+   "per_future_common": [0.002129272879295194, 0.0031674474375331246, 0.0030655923288681088, 0.0023479026795513117, 0.002484175740634761, 0.002585069480894888, 0.002868725934425877, 0.002163434083218825, 0.0033244550663133576, 0.003568570732021768, 0.0033928890722269484, 0.0023193970876794283, 0.003191962598427655, 0.0028390907961467577, 0.002280732834365233, 0.003062580570516984, 0.0027691762900863715, 0.0025555036083898114, 0.001985102462384788, 0.0027403804512651972, 0.0032077828300837684, 0.0022699854060134754, 0.002392409797771157, 0.002817141925631021, 0.0032792160940355794, 0.002309101415430022, 0.002752230999093554, 0.0029146920665580616, 0.0029912433328772837, 0.002177667263923932, 0.0029657564631139968, 0.0033672821196133575, 0.002173215029292145, 0.0030843506886469477, 0.002788727071576889, 0.0038297646471860958, 0.002496886001447705, 0.0026743826632503894, 0.002235437200127543, 0.0020717681960002927, 0.002033359286680719, 0.0020579049042603517, 0.0027588140707202075, 0.003027436476074736, 0.0026644441454998936, 0.00278581460800639, 0.0029028580265187485, 0.002788774606607482]
+  },
+  "trees_d2_n400": {
+   "mean": {
+    "abrupt": 0.0047626516271870156,
+    "common": 0.0025084770653743212,
+    "early": 0.0023261736266515084,
+    "relaxation": 0.0024377268951556465,
+    "settled": 0.002319452402828539,
+    "smooth": 0.002714188955613674
+   },
+   "per_future_common": [0.0019389906392829272, 0.003038184018103515, 0.0029316169080520096, 0.0021384501172559264, 0.002251092202970267, 0.0023289170747391053, 0.002744248857305605, 0.0019530950045399248, 0.003080384993848135, 0.0032869743737834454, 0.0032075810203246336, 0.002199067379562028, 0.00294963387136546, 0.002633266113784593, 0.002025317622161134, 0.0028164614362705654, 0.002569071182758375, 0.0022969995520677974, 0.0017875778648542495, 0.0025759029605592638, 0.003044586287139272, 0.0020459092018654196, 0.0021752124781847385, 0.0026660268871564335, 0.0031760707227822876, 0.0020678887032308858, 0.0025463614206108947, 0.0027376955518567834, 0.0028327356425847266, 0.001928078555753603, 0.0026943238897388405, 0.003201466199085825, 0.001931427634576931, 0.0028100395936381307, 0.0026133618228507743, 0.003493283937917989, 0.0022233627780525013, 0.002381951119372288, 0.002009517940553025, 0.001850472802924522, 0.0018251086636262223, 0.001861307704342404, 0.0025414455886703805, 0.002765982882620418, 0.0024364151670299736, 0.0025553550371084336, 0.002692276101898887, 0.00254640162920587]
+  },
+  "trees_d2_n50": {
+   "mean": {
+    "abrupt": 0.008044259718486692,
+    "common": 0.0031543283761379334,
+    "early": 0.0030053343832761037,
+    "relaxation": 0.0030061461282520456,
+    "settled": 0.0029000397329991914,
+    "smooth": 0.003353524016765345
+   },
+   "per_future_common": [0.0024132162696077386, 0.0037125206965074394, 0.003352451684778073, 0.002691650137312595, 0.002888361325052587, 0.0030962157780292095, 0.003164962400888657, 0.0025610607039244643, 0.0038815210552239844, 0.00422661216562424, 0.003757013712909319, 0.002729622767177528, 0.0037274252660092298, 0.0031687456261785753, 0.002782125694196731, 0.003465303921342168, 0.0030821969563418084, 0.0030425439608250037, 0.0023524122020305662, 0.003046747479769189, 0.0036411542719840474, 0.002703203555773813, 0.0027662117430081066, 0.003341127368022975, 0.003595261590153025, 0.0026508710795935912, 0.0030794983808711263, 0.0033609003227169304, 0.0033757309689952603, 0.0027057498753845525, 0.0033120528358275766, 0.0038392866575888644, 0.00265602047976605, 0.003711596755500638, 0.0031288046462113286, 0.004271037285681066, 0.0029432683186025772, 0.0031565969674302685, 0.002683400038071205, 0.002466001081407745, 0.0023948110841262634, 0.002419946116708254, 0.0033142590720103772, 0.0036339628463984207, 0.00320659906754388, 0.003307000721501943, 0.003317122611783306, 0.0032835765082284843]
+  },
+  "trees_d3_n100": {
+   "mean": {
+    "abrupt": 0.005751483551326484,
+    "common": 0.0027219151099705436,
+    "early": 0.0025087119926683887,
+    "relaxation": 0.0026211558343358036,
+    "settled": 0.0025282164878391742,
+    "smooth": 0.002932414142936986
+   },
+   "per_future_common": [0.0020926729130899243, 0.0033754388269619886, 0.0030422544266227695, 0.0023063301811944523, 0.0024383751500825905, 0.002726202120296521, 0.0028278316426189228, 0.0020977600000397635, 0.00339493723242418, 0.0035699102537233096, 0.00340231014099527, 0.0022244247837835494, 0.0032994149544830777, 0.002807985952907105, 0.0022033319062201313, 0.003027199721021763, 0.0027348776220778447, 0.002625071823442079, 0.0019814005757748283, 0.0028164652382204054, 0.003231722359206041, 0.002196337326540033, 0.0023189452790212577, 0.002959321702491136, 0.0033447278334111496, 0.0022218812970867256, 0.0027884376118253755, 0.0030948775973401073, 0.003176444784072719, 0.0019789408814550077, 0.0029595255371740576, 0.0034897822086580976, 0.002077601507425011, 0.00307013963268274, 0.0027844029280959916, 0.0037050522206001344, 0.002402517435707791, 0.002580000330855135, 0.002186595407786005, 0.0020078833602524657, 0.0019673689196658185, 0.00198835550965857, 0.0028003388121756855, 0.0030406283575770904, 0.0027063004497177895, 0.0028539484541911728, 0.00291627815513095, 0.002809373912801555]
+  },
+  "trees_d3_n200": {
+   "mean": {
+    "abrupt": 0.004705431573774807,
+    "common": 0.0025015122428214734,
+    "early": 0.002288209226148251,
+    "relaxation": 0.002421661908411565,
+    "settled": 0.0023219296133107315,
+    "smooth": 0.002712197575691104
+   },
+   "per_future_common": [0.0019287246882122432, 0.003139783249739912, 0.0029288270276031313, 0.002092427639893698, 0.0022087980113104874, 0.0024448446527682776, 0.0027748823000787095, 0.0019151402307661985, 0.003073811298565427, 0.0032612756486590975, 0.003206749657614952, 0.002075871083044191, 0.0030455065205925906, 0.0025777182608612836, 0.0019697585808692063, 0.00279283101166063, 0.002543749516010896, 0.0023994623794806576, 0.0018064482346722057, 0.0026369651777261127, 0.003052805492411361, 0.0019906780005742963, 0.0021123273234910883, 0.0026822752835321453, 0.003230691237049317, 0.0020266317544659113, 0.002553958683259833, 0.0028922775922094702, 0.0029740255444871667, 0.0017304533783988195, 0.0026540538892057862, 0.00326199846825374, 0.001877140064012288, 0.00278359442979699, 0.0026217204307033256, 0.0034589881634743834, 0.0021421708734115003, 0.002303713833774272, 0.001981897619789947, 0.0018105965297746376, 0.00177222206829653, 0.0018220991488496357, 0.002558287243183751, 0.0027423609622156935, 0.0024527782172742946, 0.0025998459049136067, 0.002639023598089301, 0.002520396750401733]
+  },
+  "trees_d3_n400": {
+   "mean": {
+    "abrupt": 0.004063235911973591,
+    "common": 0.00232143704158726,
+    "early": 0.0021352440514610838,
+    "relaxation": 0.002260188095029264,
+    "settled": 0.0021442401043990844,
+    "smooth": 0.0025150753053389085
+   },
+   "per_future_common": [0.0017976924629652645, 0.002904425212528694, 0.0028280794659430353, 0.0019359628252171004, 0.0020400145241371214, 0.0021374935214902523, 0.002719406986176497, 0.0018115268938479413, 0.002828286080581948, 0.0030011701382929128, 0.003004738084549006, 0.0019565215687719125, 0.0027260747542315216, 0.0024025547096597198, 0.0018168667853264524, 0.0026239888327576565, 0.002385022235481506, 0.002181571421737849, 0.0016863189011310897, 0.002513171666509478, 0.002827266083808445, 0.0018682510406229885, 0.0019766849105596826, 0.0024311515431545464, 0.0030805462660002682, 0.001872566001523403, 0.002345699775940758, 0.0026599755235700217, 0.0027484389264884833, 0.0016105859058977796, 0.0023932197912972094, 0.0030128160850149788, 0.0017638911126690894, 0.0026091692784646955, 0.0024917913778217593, 0.0031777828209607847, 0.0019719953770949944, 0.0021167350807263408, 0.001854425378016876, 0.001709838237128098, 0.0016496001091604396, 0.0017086142986341161, 0.002379188331751117, 0.002494059584718124, 0.0022586065623965367, 0.0023899069457831673, 0.0024302052871655825, 0.0022950792884812304]
+  },
+  "trees_d3_n50": {
+   "mean": {
+    "abrupt": 0.0068495587439075245,
+    "common": 0.002942270453414933,
+    "early": 0.002758184945842844,
+    "relaxation": 0.0028162252514516268,
+    "settled": 0.0027272151847213127,
+    "smooth": 0.0031381182368354923
+   },
+   "per_future_common": [0.00225141590866462, 0.0035299262129196364, 0.0031903243600420773, 0.0025189983455120315, 0.00267954175413184, 0.002988614092921377, 0.0029821984667528327, 0.0023352148537423797, 0.0036343705015155128, 0.0038661480404379293, 0.003563756272072606, 0.0024263317940324837, 0.0035817110186242046, 0.002953177484760867, 0.002474782887829283, 0.003241884003273114, 0.0029033719258332313, 0.002898719975352963, 0.002169744830508883, 0.002970789130305812, 0.0034522219381316007, 0.002462485872574593, 0.0025612320904249484, 0.0031028026502267943, 0.0035032012642206263, 0.0024179551153552478, 0.002976417036692428, 0.0032539439152186487, 0.00332417281648089, 0.002281601364594219, 0.003171955265175589, 0.0037039081766936004, 0.0023233697482899023, 0.003375648095710433, 0.0029468459368223493, 0.0040112992455347656, 0.00269558772668851, 0.0028830245782715284, 0.002434422776542377, 0.0022458022049334607, 0.0021508717379155754, 0.0021708111557523844, 0.0030610054749521387, 0.0033382226396338325, 0.002967069208004192, 0.0030953311753583058, 0.003117431799661696, 0.0030393188948224905]
+  }
+ },
+ "recursive": {
+  "main-mlptf-h16-r6-s141001": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.0043060062723683425,
+     "common": 0.0033676592417203714,
+     "early": 0.003128619166674088,
+     "relaxation": 0.0032652657643550617,
+     "settled": 0.003225058931524526,
+     "smooth": 0.003637535973022998
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_mf1erfc": {
+    "a": "main-mlptf-h16-r6-s141001",
+    "b": "mf1erfc",
+    "mean": -0.00021052766421853246,
+    "interval_two_sided_90": [-0.00038460505535584024, -3.64502730812247e-05],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 5,
+    "planned_cohort_complete": true
+   }
+  },
+  "main-x1mlp-h16-r6-s141001": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.0037279911628282174,
+     "common": 0.003023981459755134,
+     "early": 0.003323983400593842,
+     "relaxation": 0.0030887494719061006,
+     "settled": 0.0028585567633745376,
+     "smooth": 0.003129376795098644
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_mf1erfc": {
+    "a": "main-x1mlp-h16-r6-s141001",
+    "b": "mf1erfc",
+    "mean": -0.0005542054461837691,
+    "interval_two_sided_90": [-0.0013182980011676722, 0.0002098871088001339],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 4,
+    "planned_cohort_complete": true
+   }
+  },
+  "mf1erfc": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.00891795510558967,
+     "common": 0.003578186905938903,
+     "early": 0.0037455403399652316,
+     "relaxation": 0.0034432315845749606,
+     "settled": 0.003339332583569952,
+     "smooth": 0.003731504534885405
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   }
+  },
+  "step_mlp": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.007698478911712938,
+     "common": 0.005680153063817667,
+     "early": 0.0033223550846167363,
+     "relaxation": 0.005366787305062119,
+     "settled": 0.005248107202944903,
+     "smooth": 0.005522714299451853
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_main-mlptf-h16-r6-s141001": {
+    "a": "step_mlp",
+    "b": "main-mlptf-h16-r6-s141001",
+    "mean": 0.0023124938220972957,
+    "interval_two_sided_90": [0.0015164296870758907, 0.0031085579571187008],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   },
+   "minus_main-x1mlp-h16-r6-s141001": {
+    "a": "step_mlp",
+    "b": "main-x1mlp-h16-r6-s141001",
+    "mean": 0.0026561716040625328,
+    "interval_two_sided_90": [0.0019934142861029354, 0.00331892892202213],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   },
+   "minus_mf1erfc": {
+    "a": "step_mlp",
+    "b": "mf1erfc",
+    "mean": 0.0021019661578787633,
+    "interval_two_sided_90": [0.0012801475020158856, 0.002923784813741641],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   }
+  },
+  "trees_d2_n100": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.02671225554278873,
+     "common": 0.008063375087303048,
+     "early": 0.008640417288968092,
+     "relaxation": 0.007739341118658832,
+     "settled": 0.0071358503165212354,
+     "smooth": 0.009053529439080757
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_mf1erfc": {
+    "a": "trees_d2_n100",
+    "b": "mf1erfc",
+    "mean": 0.0044851881813641435,
+    "interval_two_sided_90": [0.0009574390706577948, 0.008012937292070492],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   }
+  },
+  "trees_d2_n200": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.01686518995443212,
+     "common": 0.005137114919398333,
+     "early": 0.005349360252219236,
+     "relaxation": 0.0049121080401843984,
+     "settled": 0.004006406168060025,
+     "smooth": 0.006349903775118174
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_mf1erfc": {
+    "a": "trees_d2_n200",
+    "b": "mf1erfc",
+    "mean": 0.00155892801345943,
+    "interval_two_sided_90": [0.0005460909748286138, 0.0025717650520902463],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   }
+  },
+  "trees_d2_n400": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.01060711209641925,
+     "common": 0.006862301147609491,
+     "early": 0.004178716826579046,
+     "relaxation": 0.004879706130051456,
+     "settled": 0.011670737341784612,
+     "smooth": 0.005180228693860468
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_mf1erfc": {
+    "a": "trees_d2_n400",
+    "b": "mf1erfc",
+    "mean": 0.003284114241670586,
+    "interval_two_sided_90": [-0.0020774315550986275, 0.0086456600384398],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   }
+  },
+  "trees_d2_n50": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.050958417806013304,
+     "common": 0.016499028588096907,
+     "early": 0.012618418381384512,
+     "relaxation": 0.016256260561192167,
+     "settled": 0.01415946586677203,
+     "smooth": 0.01787791160507768
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_mf1erfc": {
+    "a": "trees_d2_n50",
+    "b": "mf1erfc",
+    "mean": 0.012920841682158004,
+    "interval_two_sided_90": [0.004929621660278109, 0.0209120617040379],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   }
+  },
+  "trees_d3_n100": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.016555103944699934,
+     "common": 0.00492900812483412,
+     "early": 0.00478737236566716,
+     "relaxation": 0.00462378907552299,
+     "settled": 0.00393859820509701,
+     "smooth": 0.006222273485440484
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_mf1erfc": {
+    "a": "trees_d3_n100",
+    "b": "mf1erfc",
+    "mean": 0.0013508212188952159,
+    "interval_two_sided_90": [0.0006915531546686983, 0.002010089283121733],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   }
+  },
+  "trees_d3_n200": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.01081631076275556,
+     "common": 0.004551634084271841,
+     "early": 0.003990198999413695,
+     "relaxation": 0.004443429149541665,
+     "settled": 0.004100728854710169,
+     "smooth": 0.005274641562859069
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_mf1erfc": {
+    "a": "trees_d3_n200",
+    "b": "mf1erfc",
+    "mean": 0.0009734471783329349,
+    "interval_two_sided_90": [0.0005272473441801928, 0.001419647012485677],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   }
+  },
+  "trees_d3_n400": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.007509537226027863,
+     "common": 0.004287984698177613,
+     "early": 0.0037243656186964195,
+     "relaxation": 0.004193233223991425,
+     "settled": 0.004026623927497874,
+     "smooth": 0.004735814203727423
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_main-mlptf-h16-r6-s141001": {
+    "a": "trees_d3_n400",
+    "b": "main-mlptf-h16-r6-s141001",
+    "mean": 0.0009203254564572435,
+    "interval_two_sided_90": [0.0007379076511411227, 0.0011027432617733643],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   },
+   "minus_main-x1mlp-h16-r6-s141001": {
+    "a": "trees_d3_n400",
+    "b": "main-x1mlp-h16-r6-s141001",
+    "mean": 0.0012640032384224802,
+    "interval_two_sided_90": [0.0007402417406171754, 0.001787764736227785],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   },
+   "minus_mf1erfc": {
+    "a": "trees_d3_n400",
+    "b": "mf1erfc",
+    "mean": 0.0007097977922387111,
+    "interval_two_sided_90": [0.00041966292791083276, 0.0009999326565665895],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   },
+   "minus_step_mlp": {
+    "a": "trees_d3_n400",
+    "b": "step_mlp",
+    "mean": -0.0013921683656400524,
+    "interval_two_sided_90": [-0.002107898975103934, -0.0006764377561761706],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 6,
+    "planned_cohort_complete": true
+   }
+  },
+  "trees_d3_n50": {
+   "regimes": {
+    "groups": 48,
+    "groups_with_regime": {
+     "abrupt": 16,
+     "common": 48,
+     "early": 48,
+     "relaxation": 48,
+     "settled": 42,
+     "smooth": 30
+    },
+    "loss": {
+     "abrupt": 0.025818521475352997,
+     "common": 0.006528820851359573,
+     "early": 0.006845293963995661,
+     "relaxation": 0.006038413976126988,
+     "settled": 0.004916097432598597,
+     "smooth": 0.00821535910706247
+    },
+    "sampling": {
+     "abrupt": 0.002538835659080001,
+     "common": 0.002509550376558667,
+     "early": 0.0025350916358398666,
+     "relaxation": 0.002497261836274035,
+     "settled": 0.0025136002101513342,
+     "smooth": 0.00249505655612383
+    },
+    "scored": 48,
+    "valid": 48
+   },
+   "minus_mf1erfc": {
+    "a": "trees_d3_n50",
+    "b": "mf1erfc",
+    "mean": 0.002950633945420668,
+    "interval_two_sided_90": [0.0011715419056277914, 0.004729725985213545],
+    "n_graphs": 6,
+    "graphs_candidate_lower": 0,
+    "planned_cohort_complete": true
+   }
+  }
+ }
+}

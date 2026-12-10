@@ -1,0 +1,122 @@
+{
+ "adaptation_identity_E": {
+  "allowance_spikes": 1e-06,
+  "max_abs_residual_A": 7.754818242684634e-26,
+  "max_abs_residual_spikes": 6.203854594147708e-11,
+  "passed": true,
+  "rms_residual_spikes": 3.610411362100747e-12,
+  "spike_equivalent_A": 1.25e-15,
+  "steps": 99999
+ },
+ "backend": {
+  "codegen_target": "numpy",
+  "name": "brian2",
+  "version": "2.9.0"
+ },
+ "checks": {
+  "count_bins_integer": true,
+  "recount_rates_max_abs_difference_hz": 0.0
+ },
+ "circuit_sha256": "92acbd9deed59d64c083f8fb964fbd3f5ecab4caf22ff73ef525f3eeb1fdeccf",
+ "compute_s": 152.0626710409997,
+ "drive_sha256": "5744dc338ebaf900c41773c7f0a04cbe3633a7b8d64e0fc0b9f4087abf4e3bc2",
+ "external_counts_sha256": {
+  "external_exc->E": "c4148a68c611156c56c7813cef0fbb2dfee593920b43ddb160a9816dd1a8b5b1",
+  "external_exc->I": "d8cbdf0e7dba3cd05f17d3d36721a125c24ac474a28f626e09d85cb8b715a904",
+  "external_inh->E": "d0f823275747a42a6d6ac08bd845d962ace94c508b0db2bfe5cb1a4f0c5a75fe",
+  "external_inh->I": "cb185c21258b9b1cab8c0040c4203443a5a26879aa3823afaa02b92bbbdf9230"
+ },
+ "graph": 111,
+ "graph_digest_sha256": "431d211f2d53f38d32a76b69138d0a3ed171deabaddf732af4954771d7ad8ec8",
+ "history": "probe_constant",
+ "initial_state_value_digest": "39fbe7e6bc444a79e51856993fed8a7a0834b375241100f4f1e7b0066e6a73df",
+ "initializer_seed": 751111,
+ "integration": {
+  "codegen_target": "numpy",
+  "effective_scheme": "forward Euler (first order)",
+  "method": "heun",
+  "status": "provisional (decision 0004 A1)"
+ },
+ "integration_dt_s": 0.0001,
+ "kind": "b10ws-snn-member-v1",
+ "manifest_sha256": "f3cd60ff4c1eed4f83b6032ae5c5dcaf58744fc21c9b2a0ece728bac8919676b",
+ "name": "b10d06v2-g111-s6101101-probe_constant",
+ "npz_sha256": "3cc6e156d36abe81a4f0ca420f4c25d13b18b643c2b6148be9f14020c766043e",
+ "observation": {
+  "firing_neurons": {
+   "E": 631,
+   "I": 535
+  },
+  "graph_digest_sha256": "431d211f2d53f38d32a76b69138d0a3ed171deabaddf732af4954771d7ad8ec8",
+  "input_mode": "independent arrivals (independent_expected_indegree); no shared pools",
+  "integration_dt_s": 0.0001,
+  "member_id": "graph=111/stochastic=6101101",
+  "pool_event_digests": {},
+  "population_sizes": {
+   "E": 8000,
+   "I": 2000
+  },
+  "prediction_origin_s": 6.0,
+  "rate_window_s": [
+   5.98,
+   6.0
+  ],
+  "rate_window_ticks": [
+   59800,
+   60000
+  ],
+  "rates_hz": {
+   "E": 4.0,
+   "I": 14.65
+  },
+  "seeds": {
+   "graph": 111,
+   "ml": null,
+   "stochastic": 6101101
+  },
+  "spikes": {
+   "E": 640,
+   "I": 586
+  },
+  "units": {
+   "rates": "Hz",
+   "w": "pA"
+  },
+  "w_pa": 23.595485449863652,
+  "w_sample": {
+   "phase": "start_of_step",
+   "population": "E",
+   "population_size": 8000,
+   "tick": 60000,
+   "time_s": 6.0
+  }
+ },
+ "prefix_sha256": "a5a660dc5d11a5a78e75b9096b18e4aef9c2328e7f0d7ace8dae39acb4b989d0",
+ "role": "final",
+ "seed": 6101101,
+ "spikes": {
+  "E": 368979,
+  "I": 319184
+ },
+ "status": "complete",
+ "timing_s": {
+  "imports_and_manifest": 0.2507924869423732,
+  "network_build": 0.011921618017368019,
+  "post": 0.0550091250333935,
+  "simulate": 151.74492650199682
+ },
+ "trial": 1,
+ "units": {
+  "W": "pA (5 ms bin mean of the all-E mean)",
+  "nu_E": "Hz",
+  "nu_I": "Hz",
+  "w_edges_pA": "start-of-step all-E W at each 5 ms edge"
+ },
+ "wall_with_io_s": 152.06570640101563,
+ "worker": {
+  "host": "node04",
+  "peak_rss_mb": 541.66796875,
+  "pid": 262005,
+  "python": "3.11.15"
+ }
+}

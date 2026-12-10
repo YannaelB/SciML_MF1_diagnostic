@@ -1,0 +1,89 @@
+{
+ "cohort": "transfer_refit_training",
+ "title": "Training cohort of the local refits",
+ "purpose": "Four separate graphs simulated at b_E = 0 pA and at tau_e = 6 ms, on which the 20 threshold coefficients of theta_1 are refitted locally; the refits are then scored on the transfer assessment of the same condition.",
+ "used_by": [
+  "notebooks/05_physiological_transfer.ipynb (section 7)",
+  "recipes/transfer_local_refit.py"
+ ],
+ "data_in_this_repository": [
+  "data/figure_cases/transfer_refit_panels.npz: trial means and starts of the 16 training futures of each condition"
+ ],
+ "circuit": "b10 (sciml_mf1.circuit.b10()): 8,000 RS and 2,000 FS AdEx neurons, Bernoulli connectivity p = 0.05, RS spike-triggered adaptation b_E",
+ "conditions": {
+  "bE0": {"b_E_pA": 0.0, "tau_e_ms": 5.0, "tau_i_ms": 5.0},
+  "tauE6p0": {"b_E_pA": 10.0, "tau_e_ms": 6.0, "tau_i_ms": 5.0}
+ },
+ "run": "Each run simulates 10 s of the network: a 6 s preparation with every external excitatory Poisson source at u_E = 2.5 Hz and u_I = 0 Hz, then the 4 s history (the external input u(t) of the future, written in forecast time: 0 = the end of the preparation). Integration step 0.1 ms. Observation on 5 ms bins: nu_E and nu_I (spike count / (population size x 5 ms), Hz) and W (bin mean of the mean RS adaptation, pA). A 'future' is one (graph, history) pair; its trials differ only in the trial seed. The trials of one graph share their seeds across histories, so their 6 s preparations are identical.",
+ "starts": [
+  "1 s past-only start: E and I rates averaged over the last second of the preparation [5, 6) s and over the trials, and the trial-mean W at the 6 s edge"
+ ],
+ "graphs": [237, 238, 239, 240],
+ "trials_per_future": 12,
+ "seed_rules": {
+  "graph_seed": "the graph number: it draws the connectivity (Bernoulli p = 0.05)",
+  "initializer_seed": "draws the starting membrane voltages of the graph",
+  "trial_seed": "draws the external Poisson counts of one run",
+  "initializer_seed_rule": "751000 + graph",
+  "trial_seed_rule": "6400000 + 100 (graph - 100) + k, k = 1..12"
+ },
+ "counts": {
+  "conditions": 2,
+  "graphs": 4,
+  "histories": 13,
+  "futures": 16,
+  "runs": 384,
+  "simulated_seconds": 3840
+ },
+ "regeneration": {
+  "command": "python recipes/network_simulate_cohort.py transfer_refit_training --condition bE0 --graph 237 --history probe_constant --trial 1",
+  "cost": "384 runs, about 8-11 CPU-hours; about 75-100 s and 0.4 GB per run on one laptop core (two timed regenerations: 73 s at the nominal condition, 100 s at tau_e = 6 ms)"
+ },
+ "seeds": {
+  "initializer_seed": {
+   "237": 751237,
+   "238": 751238,
+   "239": 751239,
+   "240": 751240
+  },
+  "trial_seeds": {
+   "237": [6413701, 6413702, 6413703, 6413704, 6413705, 6413706, 6413707, 6413708, 6413709, 6413710, 6413711, 6413712],
+   "238": [6413801, 6413802, 6413803, 6413804, 6413805, 6413806, 6413807, 6413808, 6413809, 6413810, 6413811, 6413812],
+   "239": [6413901, 6413902, 6413903, 6413904, 6413905, 6413906, 6413907, 6413908, 6413909, 6413910, 6413911, 6413912],
+   "240": [6414001, 6414002, 6414003, 6414004, 6414005, 6414006, 6414007, 6414008, 6414009, 6414010, 6414011, 6414012]
+  }
+ },
+ "futures": [
+  [237, "g237_gaussian"],
+  [237, "g237_irregular"],
+  [237, "g237_oscillation"],
+  [238, "g238_gaussian"],
+  [238, "g238_irregular"],
+  [238, "g238_oscillation"],
+  [239, "g239_gaussian"],
+  [239, "g239_irregular"],
+  [239, "g239_oscillation"],
+  [240, "g240_gaussian"],
+  [240, "g240_irregular"],
+  [240, "g240_oscillation"],
+  [237, "probe_constant"],
+  [238, "probe_constant"],
+  [239, "probe_constant"],
+  [240, "probe_constant"]
+ ],
+ "histories": {
+  "g237_gaussian": {"family": "gaussian", "levels": {"E": [[0.0, 3.897]], "I": [[0.0, 0.0]]}, "components": [{"amplitude": 3.603, "kind": "asymmetric_gaussian", "pop": "E", "sigma_after": 0.0566, "sigma_before": 0.0106, "t_peak": 0.83}, {"amplitude": 2.49, "kind": "asymmetric_gaussian", "pop": "E", "sigma_after": 0.0979, "sigma_before": 0.007, "t_peak": 2.16}]},
+  "g237_irregular": {"family": "irregular", "levels": {"E": [[0.0, 1.649]], "I": [[0.0, 0.13]]}, "components": [{"amplitude": 0.786, "frequency_hz": 2.53164557, "kind": "raised_cosine", "pop": "E", "t_off": 0.975, "t_on": 0.58}, {"amplitude": 1.463, "frequency_hz": 2.127659574, "kind": "raised_cosine", "pop": "E", "t_off": 0.98, "t_on": 0.51}, {"amplitude": 1.414, "frequency_hz": 3.921568627, "kind": "raised_cosine", "pop": "E", "t_off": 1.53, "t_on": 1.275}, {"amplitude": 0.34, "frequency_hz": 1.941747573, "kind": "raised_cosine", "pop": "E", "t_off": 0.995, "t_on": 0.48}, {"amplitude": 1.463, "frequency_hz": 13.333333333, "kind": "raised_cosine", "pop": "E", "t_off": 2.285, "t_on": 2.21}, {"amplitude": 0.132, "frequency_hz": 1.834862385, "kind": "raised_cosine", "pop": "I", "t_off": 0.885, "t_on": 0.34}, {"amplitude": 0.105, "frequency_hz": 3.125, "kind": "raised_cosine", "pop": "I", "t_off": 2.55, "t_on": 2.23}, {"amplitude": 0.218, "frequency_hz": 2.631578947, "kind": "raised_cosine", "pop": "I", "t_off": 1.345, "t_on": 0.965}, {"amplitude": 0.177, "frequency_hz": 5.405405405, "kind": "raised_cosine", "pop": "I", "t_off": 1.005, "t_on": 0.82}, {"amplitude": 0.218, "frequency_hz": 6.25, "kind": "raised_cosine", "pop": "I", "t_off": 2.92, "t_on": 2.76}]},
+  "g237_oscillation": {"family": "oscillation", "levels": {"E": [[0.0, 2.5]], "I": [[0.0, 0.094]]}, "components": [{"amplitude": 0.292, "frequency_hz": 5.19, "kind": "raised_cosine", "pop": "I", "t_off": null, "t_on": 1.0}]},
+  "g238_gaussian": {"family": "gaussian", "levels": {"E": [[0.0, 2.5]], "I": [[0.0, 0.33]]}, "components": [{"amplitude": 0.447, "kind": "asymmetric_gaussian", "pop": "I", "sigma_after": 0.1657, "sigma_before": 0.0162, "t_peak": 0.82}]},
+  "g238_irregular": {"family": "irregular", "levels": {"E": [[0.0, 1.603]], "I": [[0.0, 0.0]]}, "components": [{"amplitude": 1.131, "frequency_hz": 5.555555556, "kind": "raised_cosine", "pop": "E", "t_off": 3.04, "t_on": 2.86}, {"amplitude": 0.86, "frequency_hz": 1.709401709, "kind": "raised_cosine", "pop": "E", "t_off": 2.36, "t_on": 1.775}, {"amplitude": 1.474, "frequency_hz": 2.564102564, "kind": "raised_cosine", "pop": "E", "t_off": 2.53, "t_on": 2.14}, {"amplitude": 1.394, "frequency_hz": 2.0, "kind": "raised_cosine", "pop": "E", "t_off": 2.37, "t_on": 1.87}]},
+  "g238_oscillation": {"family": "oscillation", "levels": {"E": [[0.0, 3.489]], "I": [[0.0, 0.0]]}, "components": [{"amplitude": 0.784, "frequency_hz": 2.73, "kind": "raised_cosine", "pop": "E", "t_off": null, "t_on": 1.0}]},
+  "g239_gaussian": {"family": "gaussian", "levels": {"E": [[0.0, 3.158]], "I": [[0.0, 0.355]]}, "components": [{"amplitude": 2.874, "kind": "asymmetric_gaussian", "pop": "E", "sigma_after": 0.2538, "sigma_before": 0.0144, "t_peak": 1.17}, {"amplitude": 0.467, "kind": "asymmetric_gaussian", "pop": "I", "sigma_after": 0.1376, "sigma_before": 0.0249, "t_peak": 1.755}, {"amplitude": 3.922, "kind": "asymmetric_gaussian", "pop": "E", "sigma_after": 0.1327, "sigma_before": 0.0166, "t_peak": 2.95}, {"amplitude": 0.278, "kind": "asymmetric_gaussian", "pop": "I", "sigma_after": 0.2359, "sigma_before": 0.0083, "t_peak": 2.955}]},
+  "g239_irregular": {"family": "irregular", "levels": {"E": [[0.0, 2.5]], "I": [[0.0, 0.175]]}, "components": [{"amplitude": 0.206, "frequency_hz": 3.773584906, "kind": "raised_cosine", "pop": "I", "t_off": 3.27, "t_on": 3.005}, {"amplitude": 0.148, "frequency_hz": 2.298850575, "kind": "raised_cosine", "pop": "I", "t_off": 2.81, "t_on": 2.375}, {"amplitude": 0.206, "frequency_hz": 5.128205128, "kind": "raised_cosine", "pop": "I", "t_off": 3.82, "t_on": 3.625}, {"amplitude": 0.182, "frequency_hz": 2.469135802, "kind": "raised_cosine", "pop": "I", "t_off": 1.8, "t_on": 1.395}]},
+  "g239_oscillation": {"family": "oscillation", "levels": {"E": [[0.0, 3.636]], "I": [[0.0, 0.0]]}, "components": [{"amplitude": 0.751, "frequency_hz": 1.72, "kind": "raised_cosine", "pop": "E", "t_off": null, "t_on": 1.0}]},
+  "g240_gaussian": {"family": "gaussian", "levels": {"E": [[0.0, 2.573]], "I": [[0.0, 0.0]]}, "components": [{"amplitude": 2.196, "kind": "asymmetric_gaussian", "pop": "E", "sigma_after": 0.0964, "sigma_before": 0.0282, "t_peak": 1.06}]},
+  "g240_irregular": {"family": "irregular", "levels": {"E": [[0.0, 1.502]], "I": [[0.0, 0.213]]}, "components": [{"amplitude": 0.664, "frequency_hz": 5.714285714, "kind": "raised_cosine", "pop": "E", "t_off": 2.195, "t_on": 2.02}, {"amplitude": 0.555, "frequency_hz": 3.225806452, "kind": "raised_cosine", "pop": "E", "t_off": 0.475, "t_on": 0.165}, {"amplitude": 1.072, "frequency_hz": 12.5, "kind": "raised_cosine", "pop": "E", "t_off": 3.875, "t_on": 3.795}, {"amplitude": 0.919, "frequency_hz": 2.666666667, "kind": "raised_cosine", "pop": "E", "t_off": 3.31, "t_on": 2.935}, {"amplitude": 0.188, "frequency_hz": 6.25, "kind": "raised_cosine", "pop": "I", "t_off": 1.155, "t_on": 0.995}, {"amplitude": 0.18, "frequency_hz": 1.769911504, "kind": "raised_cosine", "pop": "I", "t_off": 1.44, "t_on": 0.875}, {"amplitude": 0.197, "frequency_hz": 2.06185567, "kind": "raised_cosine", "pop": "I", "t_off": 1.095, "t_on": 0.61}, {"amplitude": 0.196, "frequency_hz": 4.761904762, "kind": "raised_cosine", "pop": "I", "t_off": 3.69, "t_on": 3.48}, {"amplitude": 0.197, "frequency_hz": 11.111111111, "kind": "raised_cosine", "pop": "I", "t_off": 1.26, "t_on": 1.17}]},
+  "g240_oscillation": {"family": "oscillation", "levels": {"E": [[0.0, 2.5]], "I": [[0.0, 0.096]]}, "components": [{"amplitude": 0.318, "frequency_hz": 3.13, "kind": "raised_cosine", "pop": "I", "t_off": null, "t_on": 1.0}]},
+  "probe_constant": {"family": "probe", "levels": {"E": [[0.0, 2.5]], "I": [[0.0, 0.0]]}, "components": []}
+ }
+}

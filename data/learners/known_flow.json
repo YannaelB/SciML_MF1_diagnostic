@@ -1,0 +1,1156 @@
+{
+ "kind": "sciml_mf1.learners.known_flow/1",
+ "historical_gate": {
+  "rehearsal": {
+   "study": "b10_rehearsal_v1 (M1 close-out and b10 rehearsal, 2026-11-19)",
+   "rule": "a learner class enters the SNN development comparison only if it recovers; MF1-erfc always enters; a class that fails is reported with its recovery errors and the next data or training limitation, and every eligible arm is finished",
+   "verdicts": {
+    "response-h16": {
+     "seeds": 3,
+     "passed_seeds": 0,
+     "failed": ["recovery-response-s121001-h16", "recovery-response-s121002-h16", "recovery-response-s121003-h16"],
+     "kind": "response",
+     "passed": false
+    },
+    "mlp-h16": {
+     "seeds": 3,
+     "passed_seeds": 0,
+     "failed": ["recovery-mlp-s121001-h16", "recovery-mlp-s121002-h16", "recovery-mlp-s121003-h16"],
+     "kind": "mlp",
+     "passed": false
+    }
+   },
+   "fits": {
+    "recovery-response-s121001-h16": {
+     "family": "response",
+     "ml_seed": 121001,
+     "hidden": 16,
+     "trajectories": 36,
+     "trajectories_passed": 32,
+     "roots_pass": true,
+     "static_pass": false,
+     "passed": false,
+     "worst_short_over_tolerance": 4.796363920949991,
+     "worst_free_over_tolerance": 0.6835101011436998
+    },
+    "recovery-response-s121002-h16": {
+     "family": "response",
+     "ml_seed": 121002,
+     "hidden": 16,
+     "trajectories": 36,
+     "trajectories_passed": 30,
+     "roots_pass": true,
+     "static_pass": false,
+     "passed": false,
+     "worst_short_over_tolerance": 4.281322759779185,
+     "worst_free_over_tolerance": 0.703378512393874
+    },
+    "recovery-response-s121003-h16": {
+     "family": "response",
+     "ml_seed": 121003,
+     "hidden": 16,
+     "trajectories": 36,
+     "trajectories_passed": 32,
+     "roots_pass": false,
+     "static_pass": false,
+     "passed": false,
+     "worst_short_over_tolerance": 4.883859940204917,
+     "worst_free_over_tolerance": 0.738608336341968
+    },
+    "recovery-mlp-s121001-h16": {
+     "family": "mlp",
+     "ml_seed": 121001,
+     "hidden": 16,
+     "trajectories": 36,
+     "trajectories_passed": 19,
+     "roots_pass": false,
+     "static_pass": true,
+     "passed": false,
+     "worst_short_over_tolerance": 7.847441070172108,
+     "worst_free_over_tolerance": 1.47351397682389
+    },
+    "recovery-mlp-s121002-h16": {
+     "family": "mlp",
+     "ml_seed": 121002,
+     "hidden": 16,
+     "trajectories": 36,
+     "trajectories_passed": 23,
+     "roots_pass": false,
+     "static_pass": true,
+     "passed": false,
+     "worst_short_over_tolerance": 5.2387462387764,
+     "worst_free_over_tolerance": 1.3599024634980124
+    },
+    "recovery-mlp-s121003-h16": {
+     "family": "mlp",
+     "ml_seed": 121003,
+     "hidden": 16,
+     "trajectories": 36,
+     "trajectories_passed": 24,
+     "roots_pass": false,
+     "static_pass": true,
+     "passed": false,
+     "worst_short_over_tolerance": 6.179834847081359,
+     "worst_free_over_tolerance": 1.1882254924810147
+    }
+   }
+  },
+  "workstation": {
+   "study": "b10_workstation_i06a_v1 (2026-11-20)",
+   "arms": {
+    "MF1-MLP-TF, trajectory-trained (rec1resp)": {
+     "class_rule": "a class recovers when at least 2 of its 3 seeds pass",
+     "classes": {
+      "response:h16": {
+       "passed_seeds": 0,
+       "recovers": false,
+       "seeds": 3
+      }
+     },
+     "seeds": {
+      "rec1resp-response-s131001-h16": {
+       "family": "response",
+       "seed": 131001,
+       "primary_trajectories_passed_of": [27, 28],
+       "primary_passed": false,
+       "primary_worst_short_over_tolerance": 16.063465457033704,
+       "primary_worst_free_over_tolerance": 1.1400655284408217
+      },
+      "rec1resp-response-s131002-h16": {
+       "family": "response",
+       "seed": 131002,
+       "primary_trajectories_passed_of": [27, 28],
+       "primary_passed": false,
+       "primary_worst_short_over_tolerance": 12.409139948209218,
+       "primary_worst_free_over_tolerance": 0.8845418401696389
+      },
+      "rec1resp-response-s131003-h16": {
+       "family": "response",
+       "seed": 131003,
+       "primary_trajectories_passed_of": [27, 28],
+       "primary_passed": false,
+       "primary_worst_short_over_tolerance": 16.045050194280048,
+       "primary_worst_free_over_tolerance": 1.1423093188658047
+      }
+     }
+    },
+    "X1-MLP with skip term and output scales (rec1mlpskip)": {
+     "class_rule": "a class recovers when at least 2 of its 3 seeds pass",
+     "classes": {
+      "mlp:h16": {
+       "passed_seeds": 1,
+       "recovers": false,
+       "seeds": 3
+      }
+     },
+     "seeds": {
+      "rec1mlpskip-mlp-s131001-h16": {
+       "family": "mlp",
+       "seed": 131001,
+       "primary_trajectories_passed_of": [26, 28],
+       "primary_passed": false,
+       "primary_worst_short_over_tolerance": 13.14861885965055,
+       "primary_worst_free_over_tolerance": 0.9319406631581826
+      },
+      "rec1mlpskip-mlp-s131002-h16": {
+       "family": "mlp",
+       "seed": 131002,
+       "primary_trajectories_passed_of": [26, 28],
+       "primary_passed": false,
+       "primary_worst_short_over_tolerance": 7.404580120806934,
+       "primary_worst_free_over_tolerance": 0.5490297087233669
+      },
+      "rec1mlpskip-mlp-s131003-h16": {
+       "family": "mlp",
+       "seed": 131003,
+       "primary_trajectories_passed_of": [28, 28],
+       "primary_passed": true,
+       "primary_worst_short_over_tolerance": 2.822279258585863,
+       "primary_worst_free_over_tolerance": 0.24418973986042178
+      }
+     }
+    }
+   }
+  },
+  "arrakis": {
+   "study": "b10_arrakis_i06a_v1 (2026-11-21)",
+   "gate": "unchanged: per trajectory 0.02 / 0.10 Hz and 1 pA RMSE at 20 / 50 / 100 ms (trajectory start, every onset anchor, 16 even starts) and over 4 s, finite and admissible; own roots solved and locally stable wherever the teacher root is stable at the 8 rehearsal constant drives; response family: static G against teacher F at every 10th edge within the E / I tolerances, with the time-since-change breakdown; a family and architecture recovers with at least 2 of 3 seeds; exact starts are the verdict, past-proxy starts are reported beside them",
+   "rule": "per family and architecture, the completed screening fit of lowest development score; where that recipe needs teacher values (direct supervision) and a recipe that uses observed states only reached a development score below 1, that recipe is frozen as a second arm of the same learner; every arm is refitted with ML seeds 141002 and 141003 and evaluated with the unchanged gate on the confirmation panel; an arm recovers with at least 2 of 3 seeds; no arm is added or changed after the panel is drawn",
+   "declared": "2026-11-21 04:51, before the confirmation panel was drawn; the screening fits completed at this time (ML seed 141001, development panel only) are the basis",
+   "eligibility": "No learner is eligible: no frozen recipe passed the gate, and no learner is fitted to SNN data (Y.B decision of 2026-11-20).",
+   "arms": {
+    "mlp_h16": {
+     "label": "X1-MLP, one layer of 16",
+     "recipe_label": "rollouts over balanced 5 ms windows, tier 40 (development score 3.26)",
+     "recovers": false,
+     "seeds_evaluated": 3,
+     "seeds_passed": 0,
+     "uses_teacher_values": false,
+     "fits": {
+      "mf1erfc_b10-mlp-h16-n40-balanced-s141001": {
+       "seed": 141001,
+       "development_score": 3.2552690531465323,
+       "development_inside": 45,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 59,
+       "confirm_worst_short_over_tolerance": 22.713952244415278,
+       "confirm_worst_free_over_tolerance": 1.6090086340871224,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": true,
+       "stress_trajectories_passed_of": [24, 36]
+      },
+      "mf1erfc_b10-mlp-h16-n40-balanced-s141002": {
+       "seed": 141002,
+       "development_score": 1.9442951104534794,
+       "development_inside": 46,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 59,
+       "confirm_worst_short_over_tolerance": 16.767556185530484,
+       "confirm_worst_free_over_tolerance": 1.1864325063101284,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": true,
+       "stress_trajectories_passed_of": [25, 36]
+      },
+      "mf1erfc_b10-mlp-h16-n40-balanced-s141003": {
+       "seed": 141003,
+       "development_score": 2.719257945483348,
+       "development_inside": 46,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 57,
+       "confirm_worst_short_over_tolerance": 21.858272077123306,
+       "confirm_worst_free_over_tolerance": 1.5540136384396641,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": true,
+       "stress_trajectories_passed_of": [18, 36]
+      }
+     }
+    },
+    "mlp_h32x32": {
+     "label": "X1-MLP, two layers of 32",
+     "recipe_label": "direct supervision on teacher derivatives, 5 ms states, 300 evaluations, tier 40 (development score 14.1)",
+     "recovers": false,
+     "seeds_evaluated": 3,
+     "seeds_passed": 0,
+     "uses_teacher_values": true,
+     "fits": {
+      "mf1erfc_b10-mlp-h32x32-n40-direct-s141001": {
+       "seed": 141001,
+       "development_score": 14.08959365049923,
+       "development_inside": 41,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 55,
+       "confirm_worst_short_over_tolerance": 55.234473667641105,
+       "confirm_worst_free_over_tolerance": 4.50671154720343,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": true,
+       "stress_trajectories_passed_of": [21, 36]
+      },
+      "mf1erfc_b10-mlp-h32x32-n40-direct-s141002": {
+       "seed": 141002,
+       "development_score": 12.526056829388256,
+       "development_inside": 39,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 53,
+       "confirm_worst_short_over_tolerance": 44.502661145294525,
+       "confirm_worst_free_over_tolerance": 3.147826190378969,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": true,
+       "stress_trajectories_passed_of": [20, 36]
+      },
+      "mf1erfc_b10-mlp-h32x32-n40-direct-s141003": {
+       "seed": 141003,
+       "development_score": 15.52339223462542,
+       "development_inside": 41,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 57,
+       "confirm_worst_short_over_tolerance": 46.78999181036314,
+       "confirm_worst_free_over_tolerance": 3.878082844624641,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": true,
+       "stress_trajectories_passed_of": [25, 36]
+      }
+     }
+    },
+    "response_h16_direct": {
+     "label": "MF1-MLP-TF, one layer of 16",
+     "recipe_label": "direct supervision on teacher transfer values, 1 ms states at onsets, tier 150 (development score 0.52)",
+     "recovers": false,
+     "seeds_evaluated": 3,
+     "seeds_passed": 0,
+     "uses_teacher_values": true,
+     "fits": {
+      "mf1erfc_b10-response-h16-n150-directfine-c200k-s141001": {
+       "seed": 141001,
+       "development_score": 0.5217043119176891,
+       "development_inside": 48,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 62,
+       "confirm_worst_short_over_tolerance": 8.69823965315923,
+       "confirm_worst_free_over_tolerance": 0.634814380444302,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": false,
+       "stress_trajectories_passed_of": [34, 36]
+      },
+      "mf1erfc_b10-response-h16-n150-directfine-c200k-s141002": {
+       "seed": 141002,
+       "development_score": 0.9465587885424507,
+       "development_inside": 48,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 63,
+       "confirm_worst_short_over_tolerance": 14.605678747912787,
+       "confirm_worst_free_over_tolerance": 1.0331538826792857,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": false,
+       "stress_trajectories_passed_of": [36, 36]
+      },
+      "mf1erfc_b10-response-h16-n150-directfine-c200k-s141003": {
+       "seed": 141003,
+       "development_score": 1.592021680135813,
+       "development_inside": 47,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 64,
+       "confirm_worst_short_over_tolerance": 12.05981347639389,
+       "confirm_worst_free_over_tolerance": 0.854871750883711,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": true,
+       "stress_trajectories_passed_of": [33, 36]
+      }
+     }
+    },
+    "response_h16_observed": {
+     "label": "MF1-MLP-TF, one layer of 16",
+     "recipe_label": "5 ms pieces from observed states, 1 ms observation at onsets, ridge 1e-6, tier 40 (development score 0.60)",
+     "recovers": false,
+     "seeds_evaluated": 3,
+     "seeds_passed": 0,
+     "uses_teacher_values": false,
+     "fits": {
+      "mf1erfc_b10-response-h16-n40-fine-shoot5-b1000-r6-s141001": {
+       "seed": 141001,
+       "development_score": 0.6018836072406895,
+       "development_inside": 48,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 60,
+       "confirm_worst_short_over_tolerance": 14.624377760143133,
+       "confirm_worst_free_over_tolerance": 1.0343791506835494,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": false,
+       "stress_trajectories_passed_of": [35, 36]
+      },
+      "mf1erfc_b10-response-h16-n40-fine-shoot5-b1000-r6-s141002": {
+       "seed": 141002,
+       "development_score": 0.6305278825106541,
+       "development_inside": 48,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 60,
+       "confirm_worst_short_over_tolerance": 14.426405123676409,
+       "confirm_worst_free_over_tolerance": 1.0203805120007454,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": false,
+       "stress_trajectories_passed_of": [34, 36]
+      },
+      "mf1erfc_b10-response-h16-n40-fine-shoot5-b1000-r6-s141003": {
+       "seed": 141003,
+       "development_score": 0.638589416288351,
+       "development_inside": 48,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 60,
+       "confirm_worst_short_over_tolerance": 18.324047320784643,
+       "confirm_worst_free_over_tolerance": 1.2960247411295243,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": false,
+       "stress_trajectories_passed_of": [35, 36]
+      }
+     }
+    },
+    "response_h32x32": {
+     "label": "MF1-MLP-TF, two layers of 32",
+     "recipe_label": "direct supervision on teacher transfer values, 5 ms states, 1,000 evaluations, tier 40 (development score 4.38)",
+     "recovers": false,
+     "seeds_evaluated": 3,
+     "seeds_passed": 0,
+     "uses_teacher_values": true,
+     "fits": {
+      "mf1erfc_b10-response-h32x32-n40-direct-c200k-s141001": {
+       "seed": 141001,
+       "development_score": 4.381225246929421,
+       "development_inside": 44,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 58,
+       "confirm_worst_short_over_tolerance": 29.58871453600033,
+       "confirm_worst_free_over_tolerance": 2.5725687946763296,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": false,
+       "stress_trajectories_passed_of": [30, 36]
+      },
+      "mf1erfc_b10-response-h32x32-n40-direct-c200k-s141002": {
+       "seed": 141002,
+       "development_score": 8.56163877949717,
+       "development_inside": 44,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 58,
+       "confirm_worst_short_over_tolerance": 49.657226169381055,
+       "confirm_worst_free_over_tolerance": 4.545572673689134,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": false,
+       "stress_trajectories_passed_of": [32, 36]
+      },
+      "mf1erfc_b10-response-h32x32-n40-direct-c200k-s141003": {
+       "seed": 141003,
+       "development_score": 10.41164914160253,
+       "development_inside": 43,
+       "confirm_passed": false,
+       "confirm_trajectories": 66,
+       "confirm_trajectories_passed": 58,
+       "confirm_worst_short_over_tolerance": 57.98627955927835,
+       "confirm_worst_free_over_tolerance": 5.355024983504052,
+       "confirm_roots_pass": true,
+       "confirm_static_pass": false,
+       "stress_trajectories_passed_of": [29, 36]
+      }
+     }
+    }
+   }
+  }
+ },
+ "task_matched": {
+  "forecast_matched_pilot": {
+   "study": "b10_snn_learning_v1 (2026-11-21), teacher/forecast_matched.json",
+   "teacher": "mf1erfc_b10",
+   "teacher_note": "the train-only MF1-erfc at b10 of the rehearsal bundle, the flow of the recovery study: the historical verdicts refer to this teacher",
+   "criterion": "per fresh teacher trajectory: a finite rollout without a negative rate and the RMSE of the 5 ms bin means over the forecast window inside 0.02 Hz (E), 0.10 Hz (I) and 1 pA (W), the engineering tolerances of the recovery gate used as a reference; a seed recovers when every fresh trajectory passes; a recipe recovers with at least 2 of its 3 ML seeds",
+   "forecast_window_s": [0.2, 4.0],
+   "sizes": "the control is run at the pilot size (6 graphs x 8 histories: 144 fresh histories remain) and, for a recipe retained on the full dataset, at 12 training graphs (96 fresh histories remain); at 24 graphs no fresh history of the design is left",
+   "panels": {
+    "exclusions": "a history on which the teacher leaves its strict support or reaches a negative rate is excluded and recorded",
+    "fresh": "the own histories of the training graphs outside the control's training subset (the same families, drawn by the SNN design); neither the fit nor its stage selection sees them",
+    "stage_selection": "the mirror of the development panel (as the development futures select the stage end of an SNN fit)",
+    "training": "the mirror of the SNN training panel of the recipe: the same histories with the same composition and weights (two groups with the same history share the teacher future)"
+   },
+   "declared": "2026-11-21 11:58, before any control fit and before any forecast of a fresh teacher history",
+   "fits": {
+    "teacher-mlptf-h16-r6-s141001": {
+     "family": "response",
+     "ml_seed": 141001,
+     "selected_stage": "h4s",
+     "fresh_trajectories": 134,
+     "fresh_passed": 133,
+     "fresh_exact_start_passed": 133,
+     "worst_over_tolerance": 3.2751871926645317,
+     "median_over_tolerance": 0.02315026003461882,
+     "worst_early_over_tolerance": 15.49650473388735,
+     "worst_abrupt_over_tolerance": 19.778569571933037,
+     "mean_common_loss": 3.527838476801614e-06,
+     "development_mirror_passed": 36,
+     "development_mirror_trajectories": 36,
+     "roots_solved_stable": 6,
+     "roots_inside_tolerance": 6,
+     "teacher_roots": 6,
+     "recovers": false
+    },
+    "teacher-mlptf-h16-r6-s141002": {
+     "family": "response",
+     "ml_seed": 141002,
+     "selected_stage": "h4s+1",
+     "fresh_trajectories": 134,
+     "fresh_passed": 132,
+     "fresh_exact_start_passed": 132,
+     "worst_over_tolerance": 1.4859261232957817,
+     "median_over_tolerance": 0.03155290955242415,
+     "worst_early_over_tolerance": 15.537776266098982,
+     "worst_abrupt_over_tolerance": 8.607086650449212,
+     "mean_common_loss": 1.3036400171467602e-06,
+     "development_mirror_passed": 36,
+     "development_mirror_trajectories": 36,
+     "roots_solved_stable": 6,
+     "roots_inside_tolerance": 6,
+     "teacher_roots": 6,
+     "recovers": false
+    },
+    "teacher-mlptf-h16-r6-s141003": {
+     "family": "response",
+     "ml_seed": 141003,
+     "selected_stage": "h4s",
+     "fresh_trajectories": 134,
+     "fresh_passed": 132,
+     "fresh_exact_start_passed": 132,
+     "worst_over_tolerance": 3.238620336704221,
+     "median_over_tolerance": 0.02293092568173999,
+     "worst_early_over_tolerance": 15.704955871576766,
+     "worst_abrupt_over_tolerance": 19.440854849511723,
+     "mean_common_loss": 4.03880782268581e-06,
+     "development_mirror_passed": 36,
+     "development_mirror_trajectories": 36,
+     "roots_solved_stable": 6,
+     "roots_inside_tolerance": 6,
+     "teacher_roots": 6,
+     "recovers": false
+    },
+    "teacher-x1mlp-h16-r6-s141001": {
+     "family": "mlp",
+     "ml_seed": 141001,
+     "selected_stage": "h4s+1",
+     "fresh_trajectories": 134,
+     "fresh_passed": 133,
+     "fresh_exact_start_passed": 133,
+     "worst_over_tolerance": 2.158693062881977,
+     "median_over_tolerance": 0.04444431037747089,
+     "worst_early_over_tolerance": 13.678539181761295,
+     "worst_abrupt_over_tolerance": 13.117160382623052,
+     "mean_common_loss": 2.887120902412545e-06,
+     "development_mirror_passed": 35,
+     "development_mirror_trajectories": 36,
+     "roots_solved_stable": 6,
+     "roots_inside_tolerance": 6,
+     "teacher_roots": 6,
+     "recovers": false
+    },
+    "teacher-x1mlp-h16-r6-s141002": {
+     "family": "mlp",
+     "ml_seed": 141002,
+     "selected_stage": "h4s+2",
+     "fresh_trajectories": 134,
+     "fresh_passed": 131,
+     "fresh_exact_start_passed": 131,
+     "worst_over_tolerance": 2.0884442678070907,
+     "median_over_tolerance": 0.0359499188269056,
+     "worst_early_over_tolerance": 15.60782154493204,
+     "worst_abrupt_over_tolerance": 12.805792826466394,
+     "mean_common_loss": 2.727626427668805e-06,
+     "development_mirror_passed": 36,
+     "development_mirror_trajectories": 36,
+     "roots_solved_stable": 6,
+     "roots_inside_tolerance": 6,
+     "teacher_roots": 6,
+     "recovers": false
+    },
+    "teacher-x1mlp-h16-r6-s141003": {
+     "family": "mlp",
+     "ml_seed": 141003,
+     "selected_stage": "h4s+1",
+     "fresh_trajectories": 134,
+     "fresh_passed": 68,
+     "fresh_exact_start_passed": 68,
+     "worst_over_tolerance": 29.203479681009302,
+     "median_over_tolerance": 0.969852307378046,
+     "worst_early_over_tolerance": 76.58879532233149,
+     "worst_abrupt_over_tolerance": 74.68998720148245,
+     "mean_common_loss": 0.00040713657866434,
+     "development_mirror_passed": 19,
+     "development_mirror_trajectories": 36,
+     "roots_solved_stable": 5,
+     "roots_inside_tolerance": 4,
+     "teacher_roots": 6,
+     "recovers": false
+    }
+   },
+   "historical_gate_on_the_control_fits": {
+    "rule": "the unchanged recovery gate of the Arrakis study (b10arr_recover.gate) on a panel of new supported start-history combinations drawn for this check; exact starts; the stored historical verdicts are not changed",
+    "panel": {
+     "ml_seed": 141500,
+     "name": "g04_fresh",
+     "size": 66
+    },
+    "fits": {
+     "teacher-mlptf-h16-r6-s141001": {
+      "name": "teacher-mlptf-h16-r6-s141001",
+      "passed": false,
+      "trajectories": 66,
+      "trajectories_passed": 53
+     },
+     "teacher-mlptf-h16-r6-s141002": {
+      "name": "teacher-mlptf-h16-r6-s141002",
+      "passed": false,
+      "trajectories": 66,
+      "trajectories_passed": 57
+     },
+     "teacher-mlptf-h16-r6-s141003": {
+      "name": "teacher-mlptf-h16-r6-s141003",
+      "passed": false,
+      "trajectories": 66,
+      "trajectories_passed": 51
+     },
+     "teacher-x1mlp-h16-r6-s141001": {
+      "name": "teacher-x1mlp-h16-r6-s141001",
+      "passed": false,
+      "trajectories": 66,
+      "trajectories_passed": 50
+     },
+     "teacher-x1mlp-h16-r6-s141002": {
+      "name": "teacher-x1mlp-h16-r6-s141002",
+      "passed": false,
+      "trajectories": 66,
+      "trajectories_passed": 52
+     },
+     "teacher-x1mlp-h16-r6-s141003": {
+      "name": "teacher-x1mlp-h16-r6-s141003",
+      "passed": false,
+      "trajectories": 66,
+      "trajectories_passed": 8
+     }
+    }
+   }
+  },
+  "theta1_teacher_full_data": {
+   "study": "b10_state_information_v1 (2026-11-22), summary/tables.json 'teacher'",
+   "criterion_tolerance": [0.02, 0.1, 1.0],
+   "fits": {
+    "teacher-mlptf-h16-1s-s141001": {
+     "family": "response",
+     "ml_seed": 141001,
+     "selected_stage": "h4s",
+     "own_starts": {
+      "trajectories": 48,
+      "passed": 47,
+      "valid": 48,
+      "seed_recovers": false,
+      "worst_rmse": [0.02050110240729251, 0.07620286476768096, 0.005262012612767995],
+      "worst_rmse_over_tolerance": [1.0250551203646254, 0.7620286476768096, 0.005262012612767995],
+      "largest_onset_error": [0.5628982684839405, 2.0960770101735022, 0.026769824787731267]
+     },
+     "warm_starts": {
+      "trajectories": 48,
+      "passed": 47,
+      "valid": 48,
+      "seed_recovers": false,
+      "worst_rmse": [0.02052407603299599, 0.076316904912455, 0.005180782706020561],
+      "worst_rmse_over_tolerance": [1.0262038016497994, 0.76316904912455, 0.005180782706020561],
+      "largest_onset_error": [0.5634713877427808, 2.0991484973116847, 0.026409492009324964]
+     }
+    },
+    "teacher-mlptf-h16-1s-s141002": {
+     "family": "response",
+     "ml_seed": 141002,
+     "selected_stage": "h4s",
+     "own_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.019247174159611052, 0.07352508536699733, 0.004733374278206233],
+      "worst_rmse_over_tolerance": [0.9623587079805526, 0.7352508536699732, 0.004733374278206233],
+      "largest_onset_error": [0.5275004404216315, 2.021038139161668, 0.0264219809022066]
+     },
+     "warm_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.019302083555258538, 0.07369072182330219, 0.004737744034681501],
+      "worst_rmse_over_tolerance": [0.9651041777629269, 0.7369072182330219, 0.004737744034681501],
+      "largest_onset_error": [0.5289865710885575, 2.0255840250831874, 0.026358898149005938]
+     }
+    },
+    "teacher-mlptf-h16-1s-s141003": {
+     "family": "response",
+     "ml_seed": 141003,
+     "selected_stage": "h4s+2",
+     "own_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.019603474477034886, 0.07279314487231418, 0.005064985867561573],
+      "worst_rmse_over_tolerance": [0.9801737238517443, 0.7279314487231417, 0.005064985867561573],
+      "largest_onset_error": [0.5389718333887306, 2.0038331276817694, 0.02622176135150056]
+     },
+     "warm_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.019634605588285264, 0.07291562617003798, 0.005020128578753176],
+      "worst_rmse_over_tolerance": [0.9817302794142632, 0.7291562617003797, 0.005020128578753176],
+      "largest_onset_error": [0.5397968022976496, 2.0071587773546646, 0.02601424413436959]
+     }
+    },
+    "teacher-nested-h16-1s-s141001": {
+     "family": "nested",
+     "ml_seed": 141001,
+     "selected_stage": "h4s+1",
+     "own_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.012326271674297437, 0.06443286557975061, 0.004803584237517557],
+      "worst_rmse_over_tolerance": [0.6163135837148719, 0.6443286557975061, 0.004803584237517557],
+      "largest_onset_error": [0.2765872538731635, 1.2613427737267173, 0.03168736273840267]
+     },
+     "warm_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.012488249356142058, 0.06423271054133249, 0.004894941618376269],
+      "worst_rmse_over_tolerance": [0.6244124678071029, 0.6423271054133248, 0.004894941618376269],
+      "largest_onset_error": [0.2842086641244883, 1.2739069828739993, 0.031706476772956904]
+     }
+    },
+    "teacher-nested-h16-1s-s141002": {
+     "family": "nested",
+     "ml_seed": 141002,
+     "selected_stage": "h4s+1",
+     "own_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.014181952494722585, 0.055711418113305704, 0.002062738467478727],
+      "worst_rmse_over_tolerance": [0.7090976247361293, 0.557114181133057, 0.002062738467478727],
+      "largest_onset_error": [0.3276364868742494, 1.1837618850646088, 0.030633020681428036]
+     },
+     "warm_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.014244990704202501, 0.05583061162919637, 0.0020780707909214646],
+      "worst_rmse_over_tolerance": [0.712249535210125, 0.5583061162919637, 0.0020780707909214646],
+      "largest_onset_error": [0.33057422246068313, 1.1913157687053086, 0.030507556156834426]
+     }
+    },
+    "teacher-nested-h16-1s-s141003": {
+     "family": "nested",
+     "ml_seed": 141003,
+     "selected_stage": "h4s+2",
+     "own_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.010377265510600678, 0.05203498530253943, 0.0028867726087009305],
+      "worst_rmse_over_tolerance": [0.5188632755300339, 0.5203498530253943, 0.0028867726087009305],
+      "largest_onset_error": [0.2574097813029379, 1.3121300677746, 0.02289857148667096]
+     },
+     "warm_starts": {
+      "trajectories": 48,
+      "passed": 48,
+      "valid": 48,
+      "seed_recovers": true,
+      "worst_rmse": [0.010399223113471872, 0.05214069661814926, 0.002795943566271446],
+      "worst_rmse_over_tolerance": [0.5199611556735936, 0.5214069661814926, 0.002795943566271446],
+      "largest_onset_error": [0.25881033840587797, 1.3162735118220503, 0.02317616400289424]
+     }
+    }
+   },
+   "response_recovers": {
+    "seeds_evaluated": 3,
+    "seeds_recovering": 2,
+    "recipe_recovers": true
+   },
+   "nested_recovers": {
+    "seeds_evaluated": 3,
+    "seeds_recovering": 3,
+    "recipe_recovers": true
+   }
+  },
+  "bank_recipe_teachers": {
+   "study": "b10_covariance_information_v1 (2026-11-22), teacher/scores.json",
+   "tolerance": [0.02, 0.1, 1.0],
+   "rule": "``teacher_controls``: per fit, the selected checkpoint (development only) forecasts\nthe confirmation trajectories (72 audit combinations, 48 warm starts) from the teacher's own\nstarts and drives; a trajectory passes when its RMSE over [0.2, 4.0) s is at most 0.02 Hz E,\n0.10 Hz I and 1 pA W; a seed recovers when every confirmation trajectory passes; a teacher is\nrecovered when 2 of 3 seeds recover. Beside it: onset errors (first 100 ms after abrupt\nchanges), 20 s constant-drive rollouts from the six development starts, and for the slow\nteacher the paired-start slow-mode contrast.",
+   "teachers": {
+    "erfc": {
+     "fits": {
+      "teacherfc-x1mlp-h16-1s-s142101": {
+       "status": "complete",
+       "selected": "h4s+2",
+       "dev_teacher_loss": 4.877185399496398e-07,
+       "recovered": true,
+       "audit": {
+        "inside": 72,
+        "trajectories": 72,
+        "worst_rmse": [0.0038927704355420745, 0.01861828480257218, 0.0053430825724538455],
+        "median_rmse": [0.00043799058151638016, 0.002063153768689381, 0.00029794778115566127]
+       },
+       "warm": {
+        "inside": 48,
+        "trajectories": 48,
+        "worst_rmse": [0.01461337801273051, 0.054222637087683295, 0.004249542949216583],
+        "median_rmse": [0.00028219649728630807, 0.0009277851040052909, 0.0002246779566115292]
+       },
+       "constant_20s_max_abs_change": [6.277994275549759e-07, 1.3357270916003472e-06, 7.932010095856867e-06]
+      },
+      "teacherfc-x1mlp-h16-1s-s142102": {
+       "status": "complete",
+       "selected": "h4s+1",
+       "dev_teacher_loss": 5.043815361115867e-07,
+       "recovered": true,
+       "audit": {
+        "inside": 72,
+        "trajectories": 72,
+        "worst_rmse": [0.003991391494072983, 0.020180182573206706, 0.003854421956955443],
+        "median_rmse": [0.00042793684488035217, 0.0022435263072199084, 0.0002213485919187015]
+       },
+       "warm": {
+        "inside": 48,
+        "trajectories": 48,
+        "worst_rmse": [0.013658860465847108, 0.05926422864706744, 0.004441832583000801],
+        "median_rmse": [0.0003015470525024322, 0.000754634055792849, 0.00023114061741143818]
+       },
+       "constant_20s_max_abs_change": [6.297022112633499e-07, 1.3463815484726638e-06, 7.970340615059968e-06]
+      },
+      "teacherfc-x1mlp-h16-1s-s142103": {
+       "status": "complete",
+       "selected": "h4s+2",
+       "dev_teacher_loss": 5.27403976746617e-07,
+       "recovered": true,
+       "audit": {
+        "inside": 72,
+        "trajectories": 72,
+        "worst_rmse": [0.0038950814171407663, 0.02038192767572346, 0.00364160880853134],
+        "median_rmse": [0.0004287978116051033, 0.001663870544680085, 0.0002484990463460045]
+       },
+       "warm": {
+        "inside": 48,
+        "trajectories": 48,
+        "worst_rmse": [0.014700462941107356, 0.058539941437368744, 0.0041711632941049525],
+        "median_rmse": [0.0003119049434459121, 0.0008298170316896891, 0.00026846077394152793]
+       },
+       "constant_20s_max_abs_change": [6.286362843610505e-07, 1.3408280032933817e-06, 7.94861066921726e-06]
+      }
+     },
+     "seeds_recovered": 3,
+     "seeds_finished": 3
+    },
+    "slow": {
+     "fits": {
+      "teachslow-x1mlp-h16-1s-s142101": {
+       "status": "complete",
+       "selected": "h4s+2",
+       "dev_teacher_loss": 7.243289261510403e-06,
+       "recovered": false,
+       "audit": {
+        "inside": 62,
+        "trajectories": 72,
+        "worst_rmse": [0.0698881468305912, 0.1283223399751476, 0.2927409606485145],
+        "median_rmse": [0.0064396979788375035, 0.013591395727850425, 0.02311192685644281]
+       },
+       "warm": {
+        "inside": 42,
+        "trajectories": 48,
+        "worst_rmse": [0.06115012299811609, 0.10940408830228479, 0.2792413776658962],
+        "median_rmse": [0.006548280279675096, 0.011597709715750856, 0.02620875481720457]
+       },
+       "slow_mode": {
+        "pairs": [
+         {
+          "graph": 161,
+          "teacher_eigenvalue": -0.05476076834380824,
+          "teacher_projection": 0.31595756914332906,
+          "learner_projection": 0.35372572941813196
+         },
+         {
+          "graph": 162,
+          "teacher_eigenvalue": -0.054760770088408815,
+          "teacher_projection": 1.2959189356451408,
+          "learner_projection": 1.2173544131184815
+         },
+         {
+          "graph": 163,
+          "teacher_eigenvalue": -0.054760767801450456,
+          "teacher_projection": 1.3007729740656186,
+          "learner_projection": 1.179752647030972
+         },
+         {
+          "graph": 164,
+          "teacher_eigenvalue": 0.03428641930988671,
+          "teacher_projection": 1.1737043095019883,
+          "learner_projection": 1.2050606462462778
+         },
+         {
+          "graph": 165,
+          "teacher_eigenvalue": 0.0342864181385288,
+          "teacher_projection": 1.0813927402564407,
+          "learner_projection": 1.07603694407851
+         },
+         {
+          "graph": 166,
+          "teacher_eigenvalue": -0.054760767856059135,
+          "teacher_projection": 1.2930685537712403,
+          "learner_projection": 1.2332312777659287
+         }
+        ],
+        "within_1_33": 6,
+        "of": 6,
+        "recovered": true
+       },
+       "constant_20s_max_abs_change": [0.1368543119674026, 0.23776324868870802, 0.6701115236699415]
+      },
+      "teachslow-x1mlp-h16-1s-s142102": {
+       "status": "complete",
+       "selected": "h4s",
+       "dev_teacher_loss": 0.0008391208972881804,
+       "recovered": false,
+       "audit": {
+        "inside": 0,
+        "trajectories": 72,
+        "worst_rmse": [0.26743545406160063, 0.5267777361914726, 1.320531447033304],
+        "median_rmse": [0.16358714455303858, 0.2916775872234861, 0.6316469333102108]
+       },
+       "warm": {
+        "inside": 1,
+        "trajectories": 48,
+        "worst_rmse": [0.24208449635449, 0.43909098970503696, 1.169770392859373],
+        "median_rmse": [0.08999127395453141, 0.17052909260302634, 0.3716473060467033]
+       },
+       "slow_mode": {
+        "pairs": [
+         {
+          "graph": 161,
+          "teacher_eigenvalue": -0.05476076834380824,
+          "teacher_projection": 0.31595756914332906,
+          "learner_projection": 3.5889798923502677e-09
+         },
+         {
+          "graph": 162,
+          "teacher_eigenvalue": -0.054760770088408815,
+          "teacher_projection": 1.2959189356451408,
+          "learner_projection": 0.1137433166491017
+         },
+         {
+          "graph": 163,
+          "teacher_eigenvalue": -0.054760767801450456,
+          "teacher_projection": 1.3007729740656186,
+          "learner_projection": 0.06248714537130398
+         },
+         {
+          "graph": 164,
+          "teacher_eigenvalue": 0.03428641930988671,
+          "teacher_projection": 1.1737043095019883,
+          "learner_projection": 1.2771375510883458
+         },
+         {
+          "graph": 165,
+          "teacher_eigenvalue": 0.0342864181385288,
+          "teacher_projection": 1.0813927402564407,
+          "learner_projection": 1.20308677226602
+         },
+         {
+          "graph": 166,
+          "teacher_eigenvalue": -0.054760767856059135,
+          "teacher_projection": 1.2930685537712403,
+          "learner_projection": 0.11727988634493286
+         }
+        ],
+        "within_1_33": 2,
+        "of": 6,
+        "recovered": false
+       },
+       "constant_20s_max_abs_change": [0.00782722861137053, 0.02075041292615154, 0.06083018210722457]
+      },
+      "teachslow-x1mlp-h16-1s-s142103": {
+       "status": "complete",
+       "selected": "h4s+2",
+       "dev_teacher_loss": 2.182173210715351e-05,
+       "recovered": false,
+       "audit": {
+        "inside": 54,
+        "trajectories": 72,
+        "worst_rmse": [0.07078542922278433, 0.12865581473928803, 0.26224910675306423],
+        "median_rmse": [0.010235521423012796, 0.022478152557047916, 0.035841969060244755]
+       },
+       "warm": {
+        "inside": 36,
+        "trajectories": 48,
+        "worst_rmse": [0.04772028565315576, 0.08956751839420678, 0.21106263995122107],
+        "median_rmse": [0.010131705836167518, 0.019165028398386262, 0.04178466981511396]
+       },
+       "slow_mode": {
+        "pairs": [
+         {
+          "graph": 161,
+          "teacher_eigenvalue": -0.05476076834380824,
+          "teacher_projection": 0.31595756914332906,
+          "learner_projection": 0.40728472822120343
+         },
+         {
+          "graph": 162,
+          "teacher_eigenvalue": -0.054760770088408815,
+          "teacher_projection": 1.2959189356451408,
+          "learner_projection": 1.121228174658233
+         },
+         {
+          "graph": 163,
+          "teacher_eigenvalue": -0.054760767801450456,
+          "teacher_projection": 1.3007729740656186,
+          "learner_projection": 1.068371588363793
+         },
+         {
+          "graph": 164,
+          "teacher_eigenvalue": 0.03428641930988671,
+          "teacher_projection": 1.1737043095019883,
+          "learner_projection": 1.2208094631744355
+         },
+         {
+          "graph": 165,
+          "teacher_eigenvalue": 0.0342864181385288,
+          "teacher_projection": 1.0813927402564407,
+          "learner_projection": 1.0979646084610142
+         },
+         {
+          "graph": 166,
+          "teacher_eigenvalue": -0.054760767856059135,
+          "teacher_projection": 1.2930685537712403,
+          "learner_projection": 1.1455261799004903
+         }
+        ],
+        "within_1_33": 6,
+        "of": 6,
+        "recovered": true
+       },
+       "constant_20s_max_abs_change": [0.10794709626109622, 0.1879500744144469, 0.5236947590001293]
+      }
+     },
+     "seeds_recovered": 0,
+     "seeds_finished": 3
+    },
+    "slow_mlptf": {
+     "fits": {
+      "teachslow-mlptf-h16-1s-s142101": {
+       "status": "complete",
+       "selected": "h4s",
+       "dev_teacher_loss": 0.0008731453126004802,
+       "recovered": false,
+       "audit": {
+        "inside": 2,
+        "trajectories": 72,
+        "worst_rmse": [0.3056156633181283, 0.5000480957676502, 1.419586637144331],
+        "median_rmse": [0.18349622537302296, 0.31955622152858804, 0.8172441696250174]
+       },
+       "warm": {
+        "inside": 3,
+        "trajectories": 48,
+        "worst_rmse": [0.24594430625002564, 0.4245539104317268, 1.13890359177123],
+        "median_rmse": [0.07810920457646817, 0.14650042727730922, 0.30602335208865383]
+       },
+       "slow_mode": {
+        "pairs": [
+         {
+          "graph": 161,
+          "teacher_eigenvalue": -0.05476076834380824,
+          "teacher_projection": 0.31595756914332906,
+          "learner_projection": -9.214751784707745e-10
+         },
+         {
+          "graph": 162,
+          "teacher_eigenvalue": -0.054760770088408815,
+          "teacher_projection": 1.2959189356451408,
+          "learner_projection": 0.00013380751418942986
+         },
+         {
+          "graph": 163,
+          "teacher_eigenvalue": -0.054760767801450456,
+          "teacher_projection": 1.3007729740656186,
+          "learner_projection": 0.0001347633654566555
+         },
+         {
+          "graph": 164,
+          "teacher_eigenvalue": 0.03428641930988671,
+          "teacher_projection": 1.1737043095019883,
+          "learner_projection": 1.1082880429666306
+         },
+         {
+          "graph": 165,
+          "teacher_eigenvalue": 0.0342864181385288,
+          "teacher_projection": 1.0813927402564407,
+          "learner_projection": 1.1077367438480543
+         },
+         {
+          "graph": 166,
+          "teacher_eigenvalue": -0.054760767856059135,
+          "teacher_projection": 1.2930685537712403,
+          "learner_projection": 0.00013377453695558646
+         }
+        ],
+        "within_1_33": 2,
+        "of": 6,
+        "recovered": false
+       },
+       "constant_20s_max_abs_change": [4.167542150490533e-06, 8.946639614038077e-06, 0.00015429772674835363]
+      }
+     },
+     "seeds_recovered": 0,
+     "seeds_finished": 1
+    },
+    "tf_mlptf": {
+     "fits": {
+      "teachtf-mlptf-h16-1s-s142101": {
+       "status": "complete",
+       "selected": "h4s+1",
+       "dev_teacher_loss": 1.7221367981412445e-05,
+       "recovered": false,
+       "audit": {
+        "inside": 62,
+        "trajectories": 72,
+        "worst_rmse": [0.04721008087495627, 0.09276227680499921, 0.07551406348787881],
+        "median_rmse": [0.011300556791183353, 0.026235740498003788, 0.015754594923655822]
+       },
+       "warm": {
+        "inside": 42,
+        "trajectories": 48,
+        "worst_rmse": [0.045165217010493384, 0.08849818088171016, 0.15228976182112322],
+        "median_rmse": [0.011047159643318986, 0.025371505345597924, 0.01852457324806927]
+       },
+       "constant_20s_max_abs_change": [0.00024220745966108126, 0.0005307600652102451, 0.0023562373115808555]
+      },
+      "teachtf-mlptf-h16-1s-s142102": {
+       "status": "complete",
+       "selected": "h4s+2",
+       "dev_teacher_loss": 2.4334383312272857e-05,
+       "recovered": false,
+       "audit": {
+        "inside": 59,
+        "trajectories": 72,
+        "worst_rmse": [0.03737296873829599, 0.0766365925329479, 0.09735903223127772],
+        "median_rmse": [0.013518069293098078, 0.027825986270145604, 0.015867386062717672]
+       },
+       "warm": {
+        "inside": 30,
+        "trajectories": 48,
+        "worst_rmse": [0.03396141978553725, 0.06757799065859335, 0.10190605994132522],
+        "median_rmse": [0.015500744556700065, 0.03190590447056148, 0.020498783800951288]
+       },
+       "constant_20s_max_abs_change": [0.00031034291721798724, 0.0006797781916887402, 0.002931633841594561]
+      },
+      "teachtf-mlptf-h16-1s-s142103": {
+       "status": "complete",
+       "selected": "h4s+1",
+       "dev_teacher_loss": 1.2950203167409726e-05,
+       "recovered": false,
+       "audit": {
+        "inside": 66,
+        "trajectories": 72,
+        "worst_rmse": [0.04621835694228376, 0.10453571469409878, 0.09726215770147403],
+        "median_rmse": [0.010245250582821046, 0.02303936927285792, 0.015006509330336478]
+       },
+       "warm": {
+        "inside": 43,
+        "trajectories": 48,
+        "worst_rmse": [0.04445988236546633, 0.07560230011970244, 0.08175958560556557],
+        "median_rmse": [0.009869860354077697, 0.024615679176306398, 0.014714144002920669]
+       },
+       "constant_20s_max_abs_change": [9.739584067780527e-05, 0.00021612689034711252, 0.0011707835269625377]
+      }
+     },
+     "seeds_recovered": 0,
+     "seeds_finished": 3
+    }
+   }
+  }
+ }
+}

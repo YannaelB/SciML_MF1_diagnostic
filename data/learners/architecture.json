@@ -1,0 +1,3646 @@
+{
+ "kind": "sciml_mf1.learners.architecture/1",
+ "groups": ["dev:future:g107_gaussian:g107", "dev:future:g107_irregular:g107", "dev:future:g107_oscillation:g107", "dev:future:g107_pair_abrupt:g107", "dev:future:g107_pair_smooth:g107", "dev:future:g107_step:g107", "dev:future:g108_gaussian:g108", "dev:future:g108_irregular:g108", "dev:future:g108_oscillation:g108", "dev:future:g108_pair_abrupt:g108", "dev:future:g108_pair_smooth:g108", "dev:future:g108_step:g108", "dev:future:g109_gaussian:g109", "dev:future:g109_irregular:g109", "dev:future:g109_oscillation:g109", "dev:future:g109_pair_abrupt:g109", "dev:future:g109_pair_smooth:g109", "dev:future:g109_step:g109", "dev:future:g135_gaussian:g135", "dev:future:g135_irregular:g135", "dev:future:g135_oscillation:g135", "dev:future:g135_pair_abrupt:g135", "dev:future:g135_pair_smooth:g135", "dev:future:g135_step:g135", "dev:future:g136_gaussian:g136", "dev:future:g136_irregular:g136", "dev:future:g136_oscillation:g136", "dev:future:g136_pair_abrupt:g136", "dev:future:g136_pair_smooth:g136", "dev:future:g136_step:g136", "dev:future:g137_gaussian:g137", "dev:future:g137_irregular:g137", "dev:future:g137_oscillation:g137", "dev:future:g137_pair_abrupt:g137", "dev:future:g137_pair_smooth:g137", "dev:future:g137_step:g137", "dev:future:probe_constant:g107", "dev:future:probe_constant:g108", "dev:future:probe_constant:g109", "dev:future:probe_constant:g135", "dev:future:probe_constant:g136", "dev:future:probe_constant:g137", "dev:future:probe_evoked:g107", "dev:future:probe_evoked:g108", "dev:future:probe_evoked:g109", "dev:future:probe_evoked:g135", "dev:future:probe_evoked:g136", "dev:future:probe_evoked:g137"],
+ "graph": [107, 107, 107, 107, 107, 107, 108, 108, 108, 108, 108, 108, 109, 109, 109, 109, 109, 109, 135, 135, 135, 135, 135, 135, 136, 136, 136, 136, 136, 136, 137, 137, 137, 137, 137, 137, 107, 108, 109, 135, 136, 137, 107, 108, 109, 135, 136, 137],
+ "fits": {
+  "pilot-mlptf-h16-r0-s141001": {
+   "name": "pilot-mlptf-h16-r0-s141001",
+   "status": "complete",
+   "selected_stage": "h4s+1",
+   "train_common": 0.006191499195465117,
+   "dev_common": 0.004272232490099112,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 0.0,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 2226.353106714785,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.04422744092972852,
+     "train_common": 0.05467872259593931,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.008924915511095007,
+     "train_common": 0.011557979917905336,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 43,
+     "nfev": 60,
+     "wall_s": 44.00853578746319
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0067321973062439725,
+     "train_common": 0.00969983682512487,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 41,
+     "nfev": 60,
+     "wall_s": 61.84033176675439
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.005606102700686846,
+     "train_common": 0.0075603201326913,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 69,
+     "nfev": 80,
+     "wall_s": 167.41486278176308
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004601316355799125,
+     "train_common": 0.006601204665056537,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 73,
+     "nfev": 100,
+     "wall_s": 353.23929919302464
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004272233421938017,
+     "train_common": 0.006191500555906279,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 180,
+     "nfev": 200,
+     "wall_s": 1474.58871005103
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004272232490099112,
+     "train_common": 0.006191499195465117,
+     "solver_status": 2,
+     "solver_message": "the relative cost decrease is below ftol",
+     "converged": true,
+     "iterations": 10,
+     "nfev": 11,
+     "wall_s": 87.53683077543974
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004272232490099112,
+     "train_common": 0.006191499195465117,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 87.53683077543974
+    }
+   ],
+   "dev_per_future": [0.002522548813379809, 0.004348285637014823, 0.006577102169861986, 0.0027746833109874762, 0.002922784150387194, 0.002956224710034368, 0.003396095940944295, 0.0027396613790852575, 0.004335919236831815, 0.0034428247261839, 0.003707891595390204, 0.005184563522504828, 0.0034580031426558427, 0.0034206000946638538, 0.003676138531542997, 0.0038602977108793675, 0.00390810037205162, 0.0035298847132581414, 0.0026528023937858153, 0.004015367550614527, 0.0028249762855529032, 0.006157757170578254, 0.007049888891736017, 0.003694012546196764, 0.005425467234212374, 0.0024867971436000843, 0.0061821396006178034, 0.007389193728909294, 0.0068108999031325935, 0.002250945792631498, 0.005966840123859315, 0.005714187249505601, 0.004679111141366886, 0.007058003093785092, 0.006349452008028612, 0.006908599324680242, 0.002745620377597479, 0.0028552182601777523, 0.003091684102505316, 0.002551167652278277, 0.006252520030877828, 0.004731054085597354, 0.003092514535584132, 0.0036831255968423015, 0.003031389725022346, 0.0030330473654728166, 0.00570304514470776, 0.003918721707642885],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-mlptf-h16-r4-s141001": {
+   "name": "pilot-mlptf-h16-r4-s141001",
+   "status": "complete",
+   "selected_stage": "h4s+1",
+   "train_common": 0.006224489038991751,
+   "dev_common": 0.004210558039866632,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 0.0001,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 3127.3554570265114,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.04422744092972852,
+     "train_common": 0.05467872259593931,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.008222381009097677,
+     "train_common": 0.011475728011785752,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 43,
+     "nfev": 60,
+     "wall_s": 44.514333833009005
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.006279896624506377,
+     "train_common": 0.009626433901441621,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 42,
+     "nfev": 60,
+     "wall_s": 61.873183730989695
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0046997396958879415,
+     "train_common": 0.007258556865064714,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 60,
+     "nfev": 80,
+     "wall_s": 153.3880482800305
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0045391020286920936,
+     "train_common": 0.006714047858452923,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 73,
+     "nfev": 100,
+     "wall_s": 351.3080400750041
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0042594665489640235,
+     "train_common": 0.006237171385194649,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 162,
+     "nfev": 200,
+     "wall_s": 1370.4344152472913
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004210558039866632,
+     "train_common": 0.006224489038991751,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 136,
+     "nfev": 150,
+     "wall_s": 1108.3257904239
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004210558039866632,
+     "train_common": 0.006224489038991751,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 1108.3257904239
+    }
+   ],
+   "dev_per_future": [0.0025194419453317568, 0.0043319856199526535, 0.00932169855220581, 0.005121181553530097, 0.004935004139046129, 0.0028778842630117095, 0.003295838829423752, 0.0027496246636495507, 0.003964656535361848, 0.003419469916722353, 0.003547021673034003, 0.0039050703636508612, 0.0033441362567980986, 0.0034279066326081496, 0.003955462692132827, 0.003848754792495212, 0.0036585642017188274, 0.0028794646456615568, 0.0028362904550187046, 0.004863925039764839, 0.0032158944978333695, 0.007278881174916139, 0.008258396021314259, 0.0031656161909749524, 0.005100888683469644, 0.0027422603456866744, 0.004681085500951479, 0.007042015045300757, 0.006926794184088921, 0.0026133321998544528, 0.004409492424655046, 0.00519494588589849, 0.0028354649235297507, 0.005001596873505838, 0.004533855016472852, 0.006646663989875856, 0.0027868679716198433, 0.0029631848420714124, 0.0028534141083056395, 0.0023977609757090367, 0.00574689832273615, 0.004313979564591133, 0.003118768608307703, 0.0037447034211330267, 0.0030822520964660883, 0.002973671308297522, 0.005787596033176934, 0.003887122931736785],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-mlptf-h16-r6-s141001": {
+   "name": "pilot-mlptf-h16-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.006152828982617787,
+   "dev_common": 0.004050244415565005,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-06,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 2730.605027087033,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.04422744092972852,
+     "train_common": 0.05467872259593931,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.008948046904191756,
+     "train_common": 0.011582897556131002,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 43,
+     "nfev": 60,
+     "wall_s": 43.77710623294115
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.006775578635408855,
+     "train_common": 0.009678472654745406,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 46,
+     "nfev": 60,
+     "wall_s": 64.79178881645203
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0050966696587577175,
+     "train_common": 0.00713399629287696,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 62,
+     "nfev": 80,
+     "wall_s": 155.63596450909972
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004625730091606914,
+     "train_common": 0.006910859260893403,
+     "solver_status": 2,
+     "solver_message": "the relative cost decrease is below ftol",
+     "converged": true,
+     "iterations": 60,
+     "nfev": 86,
+     "wall_s": 294.0101324133575
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004050244415565005,
+     "train_common": 0.006152828982617787,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 136,
+     "nfev": 200,
+     "wall_s": 1230.9682617411017
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004084663001824598,
+     "train_common": 0.0061348127999693025,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 101,
+     "nfev": 150,
+     "wall_s": 903.6578496769071
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004084663001824598,
+     "train_common": 0.0061348127999693025,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 903.6578496769071
+    }
+   ],
+   "dev_per_future": [0.0025086974220646925, 0.004466531729773346, 0.00526774989964813, 0.002843278519804066, 0.0029198874253052723, 0.002801307868418898, 0.0029759022919270493, 0.002735157006771906, 0.004489399712486848, 0.004056509793077842, 0.004111122655231594, 0.0050203502669752455, 0.0033094879306922623, 0.0033276555177035936, 0.003949919037421335, 0.004172091071957458, 0.0040536030161184506, 0.002717833070042228, 0.0028724406057963146, 0.004192855225704152, 0.0029840020423160937, 0.005856916652219244, 0.006817823273820607, 0.004022250471489929, 0.005026703300302986, 0.002483276699112221, 0.004982465898678755, 0.006671678395057577, 0.005335362580414197, 0.00230545194708957, 0.0029127677377293556, 0.005138210703506639, 0.004706316535528235, 0.006206451893732192, 0.005901196797386564, 0.00716036388371873, 0.002831300234117476, 0.003031374486614238, 0.002765720783510844, 0.0023681512053755948, 0.005616325941912231, 0.004153292844557519, 0.0030324353805276567, 0.0035367406021947125, 0.0030408578209550337, 0.0029538979705101506, 0.005819872700567555, 0.0039587430972536945],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-mlptf-h16-r8-s141001": {
+   "name": "pilot-mlptf-h16-r8-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.0061912458042988625,
+   "dev_common": 0.004235168333207842,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-08,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 3281.1176737248898,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.04422744092972852,
+     "train_common": 0.05467872259593931,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.00892516997106549,
+     "train_common": 0.011558360122272009,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 43,
+     "nfev": 60,
+     "wall_s": 43.50317100062966
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.006733809466155215,
+     "train_common": 0.00970179630461103,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 41,
+     "nfev": 60,
+     "wall_s": 60.65719201043248
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0058567601489957,
+     "train_common": 0.007774906957640535,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 70,
+     "nfev": 80,
+     "wall_s": 169.59232078120112
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004642996219979981,
+     "train_common": 0.006501475875302809,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 77,
+     "nfev": 100,
+     "wall_s": 367.64029137790203
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004235168333207842,
+     "train_common": 0.0061912458042988625,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 187,
+     "nfev": 200,
+     "wall_s": 1533.7348646856844
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004362517750952599,
+     "train_common": 0.006158062608074631,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 129,
+     "nfev": 150,
+     "wall_s": 1068.8642934262753
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004362517750952599,
+     "train_common": 0.006158062608074631,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 1068.8642934262753
+    }
+   ],
+   "dev_per_future": [0.002616085319485585, 0.00426956531637032, 0.006634106150616902, 0.0028318268647962363, 0.0030072050661836013, 0.0029231307666446205, 0.003391685143402962, 0.0029674734894304155, 0.004403217246128202, 0.0034923522654747795, 0.0037313973922145317, 0.0050800597127703285, 0.003472290318197167, 0.0036138791081783655, 0.0036168195303360176, 0.003882389674083792, 0.003966996885843536, 0.004518383656603819, 0.002545974618647111, 0.00400980561790792, 0.0028232298426664735, 0.006199350255371588, 0.00709755690385808, 0.003588146504482929, 0.005501337237401269, 0.0024713942460313798, 0.006514704423736389, 0.006832561814984867, 0.006554547712345827, 0.002257181831028103, 0.0071419163621107545, 0.0058501554341256635, 0.004635883391345585, 0.006834696684262205, 0.006003876100400946, 0.007102888597130149, 0.002822207648083287, 0.0028752940143200885, 0.0025543127210958957, 0.002718368556035206, 0.004508688036276388, 0.0033618684928803633, 0.0030784676985599543, 0.003622490435164586, 0.0029566779871157424, 0.003043617666789684, 0.005503386630495607, 0.003858628622561108],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-mlptf-h16-r6-event-s141001": {
+   "name": "pilot-mlptf-h16-r6-event-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.006142724788801848,
+   "dev_common": 0.004123905744099834,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-06,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 3500.3590423749993,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.04422744092972852,
+     "train_common": 0.05467872259593931,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.008102570851122275,
+     "train_common": 0.010846766216045531,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 48,
+     "nfev": 60,
+     "wall_s": 52.67376993002836
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.008455248865818842,
+     "train_common": 0.01174642056225341,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 44,
+     "nfev": 60,
+     "wall_s": 68.58943616697798
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004816721780094016,
+     "train_common": 0.007553893216929462,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 65,
+     "nfev": 80,
+     "wall_s": 173.29695552500198
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004431744791403917,
+     "train_common": 0.0064925194906141764,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 73,
+     "nfev": 100,
+     "wall_s": 386.6238725000294
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004123905744099834,
+     "train_common": 0.006142724788801848,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 157,
+     "nfev": 200,
+     "wall_s": 1535.3110504230135
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004140497377712189,
+     "train_common": 0.006127551523467498,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 128,
+     "nfev": 150,
+     "wall_s": 1243.1193276739796
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004140497377712189,
+     "train_common": 0.006127551523467498,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 1243.1193276739796
+    }
+   ],
+   "dev_per_future": [0.002605236745239939, 0.00438916960154658, 0.005074504570298749, 0.0029054885782250806, 0.0030246398129736758, 0.003041334087512755, 0.0037718502589663932, 0.002769690258060371, 0.00431146595344317, 0.003456190283486672, 0.003572235257039166, 0.004411713456432126, 0.0035070658259846554, 0.003342411137322792, 0.003610823116398715, 0.003946030827558954, 0.003911429560495092, 0.002832018696666676, 0.0027129452827784105, 0.003877743763239826, 0.0033328655552058747, 0.006188234707152082, 0.00676192115346023, 0.0040283700418760355, 0.0055658657711161056, 0.0026158137810407787, 0.004970793868886393, 0.007153800287400226, 0.007129816169090489, 0.002436536382494282, 0.0033671093591211864, 0.005387092837664294, 0.00755096375541347, 0.0061767245304049844, 0.005666799451436398, 0.00672093162549206, 0.00278060039620574, 0.002857629610935647, 0.0026062692256321233, 0.002346140453642994, 0.0051363513604634715, 0.003762203345097517, 0.003405095714792447, 0.004146667488383945, 0.0030110561079911024, 0.0030799335932273197, 0.005142263950932475, 0.003545638118562513],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-x1mlp-h16-r0-s141001": {
+   "name": "pilot-x1mlp-h16-r0-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.006170181344395999,
+   "dev_common": 0.004122584311785718,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 0.0,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 979.5255151093006,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.2711412334414264,
+     "train_common": 0.2994127981362889,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.053629024601611876,
+     "train_common": 0.07562805893042483,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 42,
+     "nfev": 60,
+     "wall_s": 52.95200189575553
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.011946370825063904,
+     "train_common": 0.020899460387113638,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 47,
+     "nfev": 60,
+     "wall_s": 84.45330592617393
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0050364053149712365,
+     "train_common": 0.007584740485711415,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 67,
+     "nfev": 80,
+     "wall_s": 215.8267257362604
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0042632087518599295,
+     "train_common": 0.0063031732629029065,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 75,
+     "nfev": 100,
+     "wall_s": 465.77034028992057
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004122584311785718,
+     "train_common": 0.006170181344395999,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 7,
+     "nfev": 23,
+     "wall_s": 123.49257329851389
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004122584311785718,
+     "train_common": 0.006170181344395999,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 123.49257329851389
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004122584311785718,
+     "train_common": 0.006170181344395999,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 123.49257329851389
+    }
+   ],
+   "dev_per_future": [0.0025478565464758557, 0.004645364521673709, 0.003508144091652532, 0.0026869121857348473, 0.002688097454275422, 0.0028209026692395645, 0.004556771061383191, 0.002597588906336857, 0.003476088898582961, 0.005044731567692327, 0.004623785596416004, 0.003204157575144335, 0.003458922674453543, 0.005738439920821068, 0.003600532209879232, 0.005091174484128432, 0.0038148466585909016, 0.004641267827724184, 0.00256373278663105, 0.0031122428117996955, 0.0030802689560825336, 0.005554509314562176, 0.00621490120996437, 0.0027733154452237213, 0.0044110699413222754, 0.0022994494639792104, 0.004689273498737597, 0.0039791656177211344, 0.004264800223293591, 0.0022478094283530864, 0.0030102061599275812, 0.0043825551782058925, 0.005124609300283559, 0.00876408005606236, 0.00858555808910545, 0.009365673163810118, 0.0027596428200827687, 0.0028782599021517884, 0.0032049991697160186, 0.0025592690944698433, 0.0023972908327584896, 0.0052446514817946635, 0.0027318693799389827, 0.003118858990596546, 0.003612681923169905, 0.003109313019269037, 0.007300158276921274, 0.0057982465795694835],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-x1mlp-h16-r4-s141001": {
+   "name": "pilot-x1mlp-h16-r4-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.005631324329196705,
+   "dev_common": 0.004040855209093669,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 0.0001,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 1648.901715617627,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.2711412334414264,
+     "train_common": 0.2994127981362889,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.05365726431661435,
+     "train_common": 0.07596679871285966,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 42,
+     "nfev": 60,
+     "wall_s": 53.769054267555475
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.011273794675799387,
+     "train_common": 0.019179056102196605,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 42,
+     "nfev": 60,
+     "wall_s": 79.38822638988495
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.005330967165159927,
+     "train_common": 0.007673895820057974,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 63,
+     "nfev": 80,
+     "wall_s": 205.97210535407066
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004253464904829206,
+     "train_common": 0.006412856448765801,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 80,
+     "nfev": 100,
+     "wall_s": 492.1060120202601
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004040855209093669,
+     "train_common": 0.005631324329196705,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 63,
+     "nfev": 106,
+     "wall_s": 780.8880761414766
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004040855209093669,
+     "train_common": 0.005631324329196705,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 780.8880761414766
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004040855209093669,
+     "train_common": 0.005631324329196705,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 780.8880761414766
+    }
+   ],
+   "dev_per_future": [0.002545838498377961, 0.0038192205277768447, 0.0028608878255368896, 0.008017176365063794, 0.008158962904598785, 0.002740974844699151, 0.0036607871045927875, 0.0026228940847292377, 0.002853413132505025, 0.004365717112850555, 0.004312324893979248, 0.003125876732918528, 0.0036062687822956976, 0.0038580469509270645, 0.003133321423243469, 0.004629353212250499, 0.0038950164189077937, 0.004276681541131679, 0.00244418741067399, 0.0031116160694620665, 0.0028837062420499202, 0.0030968821087292756, 0.0030893834501669183, 0.0025333207079288726, 0.004373131484252675, 0.002283417206233459, 0.004669875122202148, 0.0053607122706735, 0.005606974973835535, 0.002303257613077893, 0.005853058614953595, 0.004118947977628692, 0.005514290578996527, 0.007146505949581677, 0.008715912957734724, 0.007001159211550582, 0.002745960078147406, 0.002873622509131775, 0.0031122229792179845, 0.0025105581324823415, 0.002366031183403891, 0.00506227992661067, 0.0025887203763825116, 0.0030424521152891937, 0.0030665486352710776, 0.00279302770859538, 0.006364146087483288, 0.004846377998363426],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-x1mlp-h16-r6-s141001": {
+   "name": "pilot-x1mlp-h16-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.005627839461854363,
+   "dev_common": 0.0037667931859469653,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-06,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 2339.619029290974,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.2711412334414264,
+     "train_common": 0.2994127981362889,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.053629439938827565,
+     "train_common": 0.0756363496100077,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 42,
+     "nfev": 60,
+     "wall_s": 53.396904926747084
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.011920387769491664,
+     "train_common": 0.0208901783087862,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 46,
+     "nfev": 60,
+     "wall_s": 83.61212465912104
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0050293932827190435,
+     "train_common": 0.007609482664590735,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 63,
+     "nfev": 80,
+     "wall_s": 208.2765858359635
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004274650345338295,
+     "train_common": 0.006298013855526258,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 82,
+     "nfev": 100,
+     "wall_s": 494.9442015849054
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0037667931859469653,
+     "train_common": 0.005627839461854363,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 127,
+     "nfev": 175,
+     "wall_s": 1462.5108014903963
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.0037667931859469653,
+     "train_common": 0.005627839461854363,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 1462.5108014903963
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.0037667931859469653,
+     "train_common": 0.005627839461854363,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 1462.5108014903963
+    }
+   ],
+   "dev_per_future": [0.00254941584639605, 0.0040114463916552665, 0.0034538583948124724, 0.0026334491571281256, 0.0026587607857193316, 0.002859371979686439, 0.0041240523937289145, 0.0026197779178707427, 0.0034167816308393875, 0.005248170915486914, 0.004762873918891592, 0.003178686054238243, 0.0035375125328831014, 0.003932490715292539, 0.003228712300429784, 0.0041058917727573386, 0.0030922743469369803, 0.004959285569491115, 0.00249039033574327, 0.0027820322815333763, 0.0029697484068216115, 0.006574041313385157, 0.0031304436595620978, 0.0027334876014249786, 0.00429506733523088, 0.002301988895768151, 0.0028486142631764387, 0.0044702133464412175, 0.004864237390811888, 0.0022405772533708856, 0.0032513386058928523, 0.004542804974918614, 0.005368124133989228, 0.006542493875974572, 0.006865603986210739, 0.006908932988118028, 0.002754766225998956, 0.002888459666303892, 0.003055451219832262, 0.0024822101664717542, 0.002450130421479361, 0.004930455428922315, 0.002588842689760027, 0.003038604770545246, 0.0030929571933351004, 0.0027897291089518596, 0.006334550620733165, 0.004846962140501979],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-x1mlp-h16-r8-s141001": {
+   "name": "pilot-x1mlp-h16-r8-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.005904824786167866,
+   "dev_common": 0.003978699774762683,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-08,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 816.4175391197205,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.2711412334414264,
+     "train_common": 0.2994127981362889,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.053629028776768804,
+     "train_common": 0.07562814286584234,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 42,
+     "nfev": 60,
+     "wall_s": 53.24565303698182
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.011946400162664662,
+     "train_common": 0.020899488312043694,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 47,
+     "nfev": 60,
+     "wall_s": 84.75657169148326
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.00504438856648093,
+     "train_common": 0.007562193277399955,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 70,
+     "nfev": 80,
+     "wall_s": 223.89504799246788
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004107241920686386,
+     "train_common": 0.006550983566178576,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 30,
+     "nfev": 50,
+     "wall_s": 206.44491035491228
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.003978699774762683,
+     "train_common": 0.005904824786167866,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 14,
+     "nfev": 32,
+     "wall_s": 210.66408562660217
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.003978699774762683,
+     "train_common": 0.005904824786167866,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 210.66408562660217
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.003978699774762683,
+     "train_common": 0.005904824786167866,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 210.66408562660217
+    }
+   ],
+   "dev_per_future": [0.0025726621949924175, 0.004628003220096303, 0.0032865945489647837, 0.0026836409159213424, 0.0027007513511731395, 0.005611640990258053, 0.004099601120961505, 0.0026062092191116173, 0.003480836711987623, 0.004586258841751916, 0.0042391436706197645, 0.0035319011020077105, 0.0034126355414192504, 0.004347985389033171, 0.003454738378847507, 0.005118296094365785, 0.0037717662133354684, 0.004833729264945711, 0.002526880473285588, 0.003006455657983831, 0.0030173217270748278, 0.006338155372637604, 0.007069218415280333, 0.0026502235018122204, 0.0041340877296097605, 0.0023060695319671574, 0.0048742460141897185, 0.004582290655167455, 0.004764571309726518, 0.0022438364654438735, 0.0031395366734887696, 0.004038447816070228, 0.005723155336417672, 0.005740769997183789, 0.005435503093147866, 0.007913134671897604, 0.002752340192706965, 0.002879950642913322, 0.0031365177323505423, 0.0025207335558741838, 0.0024349991079342576, 0.005109719384164458, 0.0026999372997067368, 0.0031359047761255086, 0.0032802402010888598, 0.0029267122653871777, 0.0065109179702371196, 0.005119316847942184],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-x1mlp-h16-r6-event-s141001": {
+   "name": "pilot-x1mlp-h16-r6-event-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.005884365883254674,
+   "dev_common": 0.0039109746073303355,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-06,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 1202.4186479729833,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.2711412334414264,
+     "train_common": 0.2994127981362889,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.04245156710922369,
+     "train_common": 0.07136825267853691,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 41,
+     "nfev": 60,
+     "wall_s": 60.5263849219773
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.01168313247436067,
+     "train_common": 0.018335195852717624,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 42,
+     "nfev": 60,
+     "wall_s": 93.95394183899043
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.005193264891687042,
+     "train_common": 0.00797672237484204,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 58,
+     "nfev": 80,
+     "wall_s": 222.77638176904293
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.00403615891313039,
+     "train_common": 0.006127070146016887,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 69,
+     "nfev": 100,
+     "wall_s": 516.703550176986
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0039109746073303355,
+     "train_common": 0.005884365883254674,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 15,
+     "nfev": 35,
+     "wall_s": 267.3257361109718
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.0039109746073303355,
+     "train_common": 0.005884365883254674,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 267.3257361109718
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.0039109746073303355,
+     "train_common": 0.005884365883254674,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 267.3257361109718
+    }
+   ],
+   "dev_per_future": [0.002620431369534041, 0.003528526252043571, 0.002850249268341043, 0.0026776429328048347, 0.0027206176101808965, 0.0027778585865594644, 0.003226124712637221, 0.0027343954603953184, 0.0028866085963375077, 0.004582308856733515, 0.004464042101271336, 0.002678178676747551, 0.003531196385677386, 0.00505825747726724, 0.0030376097269076505, 0.0045556783428974176, 0.003512642890670855, 0.00338551133121748, 0.0024655078254069785, 0.0030049655138806074, 0.002775836874704569, 0.0028449995883773754, 0.002976318320904108, 0.00261185358745921, 0.00501029016047726, 0.0024067594278101277, 0.003009646063220861, 0.005291348737874798, 0.005607586455774393, 0.006799618032173258, 0.007141138304446951, 0.00396363882967136, 0.005471295441289723, 0.006739893630132815, 0.006083282303542345, 0.01083008323849081, 0.0027484978767904496, 0.0028558111323604717, 0.003222600646480196, 0.0025724382640015873, 0.0024182388636246276, 0.005288941155648413, 0.0025917925006167276, 0.00302373751041584, 0.0031316501180270492, 0.0028194847173282, 0.0062889316018295395, 0.004902713850870353],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-mlptf-h32x32-r6-s141001": {
+   "name": "pilot-mlptf-h32x32-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.006035717138520104,
+   "dev_common": 0.004279870488142371,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-06,
+   "hidden": [32, 32],
+   "solver_plan": ["lm"],
+   "wall_s": 5320.833134745015,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.043056219582288724,
+     "train_common": 0.05291602824230207,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.02230797726851949,
+     "train_common": 0.024808358277706343,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 47,
+     "nfev": 60,
+     "wall_s": 305.8593862049747
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.006829733174350675,
+     "train_common": 0.010274875318662335,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 48,
+     "nfev": 60,
+     "wall_s": 404.3884545500041
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.005857111857645682,
+     "train_common": 0.008171121307105159,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 58,
+     "nfev": 80,
+     "wall_s": 834.2394002630026
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.005200990105814921,
+     "train_common": 0.008040397292400643,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 26,
+     "nfev": 42,
+     "wall_s": 707.3614379669889
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004279870488142371,
+     "train_common": 0.006035717138520104,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 58,
+     "nfev": 83,
+     "wall_s": 3017.161019767984
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004279870488142371,
+     "train_common": 0.006035717138520104,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 3017.161019767984
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004279870488142371,
+     "train_common": 0.006035717138520104,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 3017.161019767984
+    }
+   ],
+   "dev_per_future": [0.0026677964514651964, 0.004948591101501408, 0.008312218037211829, 0.002882961832428719, 0.002973263862046944, 0.002746989034677509, 0.0029774649711418, 0.0030285370447892088, 0.005188708119494453, 0.003929255590448256, 0.0038356142306322396, 0.005256235651037406, 0.006350828605290457, 0.003816507039827403, 0.0038889133473088942, 0.0033699552505109752, 0.0036375423710096437, 0.0038208632822122157, 0.002597919885499843, 0.004076647451631037, 0.0038329353082720346, 0.00593311657901032, 0.006537171789187921, 0.004203841168154397, 0.006264601150242068, 0.002480666236737891, 0.004727561857462394, 0.008001742492196122, 0.007864118960834747, 0.00221644483667127, 0.0031576406968049486, 0.0054147564889631085, 0.00749644857571298, 0.0054840790848352, 0.0051481234660674296, 0.006086727561696972, 0.0027610925838622855, 0.002844364063370038, 0.0026818486209498602, 0.002664511555664962, 0.0041843379232939905, 0.0031283207152264718, 0.0031362379563074, 0.003720971151991257, 0.0031008517028462846, 0.0029588522223761926, 0.005376731050268191, 0.0037188744716615367],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "pilot-x1mlp-h32x32-r6-s141001": {
+   "name": "pilot-x1mlp-h32x32-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.005930666471625972,
+   "dev_common": 0.004480999591159163,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-06,
+   "hidden": [32, 32],
+   "solver_plan": ["lm"],
+   "wall_s": 7680.321010100946,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 3.228508251299161,
+     "train_common": 3.44449971698446,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.06830934927844001,
+     "train_common": 0.11316624888646332,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 40,
+     "nfev": 60,
+     "wall_s": 737.0984078439651
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.03485640092369811,
+     "train_common": 0.0717266989351143,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 34,
+     "nfev": 60,
+     "wall_s": 839.0282564850058
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.005006872328354885,
+     "train_common": 0.007591289054574871,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 65,
+     "nfev": 80,
+     "wall_s": 2479.799644730985
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004975490733245425,
+     "train_common": 0.006394306707328203,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 35,
+     "nfev": 56,
+     "wall_s": 2189.1964241910027
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004480999591159163,
+     "train_common": 0.005930666471625972,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 11,
+     "nfev": 27,
+     "wall_s": 1373.0716947870096
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004480999591159163,
+     "train_common": 0.005930666471625972,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 1373.0716947870096
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004480999591159163,
+     "train_common": 0.005930666471625972,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 1373.0716947870096
+    }
+   ],
+   "dev_per_future": [0.003305188712406311, 0.00416019072640337, 0.004855719709939139, 0.00744586645657362, 0.007443848894502418, 0.002668887217157535, 0.004551635077684627, 0.002935645125604837, 0.003528520897294503, 0.004440455426337434, 0.004115775785745735, 0.005212754687441663, 0.003523664320544183, 0.004057048699946645, 0.0033308434315781057, 0.006004923627366583, 0.004933033490188055, 0.0031616905198893455, 0.002714836984983398, 0.004122835004494582, 0.003298187114897351, 0.005987754533937222, 0.006580587984265451, 0.00764046593550172, 0.006970988047170469, 0.0023532946490627117, 0.004362198494131049, 0.00409178585650236, 0.004632830975602995, 0.002268844009020392, 0.010495990982426132, 0.005997155038304559, 0.006093759254935971, 0.0051803539929973046, 0.004857708072172695, 0.008459735718554953, 0.0027550440480270722, 0.002848359114671307, 0.003362353409752809, 0.002649297744041896, 0.0023013996159815344, 0.002455882274753303, 0.002977827684318546, 0.00348598362956784, 0.0036682636916638427, 0.003184276494978753, 0.005684080853789345, 0.003930206358527542],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "gradpilot-mlptf-h16-r6-s141001": {
+   "name": "gradpilot-mlptf-h16-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s+2",
+   "train_common": 0.006461019884052174,
+   "dev_common": 0.004122607742252184,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-06,
+   "hidden": [16],
+   "solver_plan": ["lbfgs"],
+   "wall_s": 9253.604608730995,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.04422744092972852,
+     "train_common": 0.05467872259593931,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 150,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.008575184187199793,
+     "train_common": 0.012275351805205503,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 150,
+     "nfev": null,
+     "wall_s": 99.77836550498614
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 150,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.005641098088531425,
+     "train_common": 0.009202666056790772,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 150,
+     "nfev": null,
+     "wall_s": 160.98309392802184
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004610838285175364,
+     "train_common": 0.007470325737111736,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 200,
+     "nfev": null,
+     "wall_s": 408.19777054694714
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 250,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0044092535619677424,
+     "train_common": 0.007072124992406267,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 250,
+     "nfev": null,
+     "wall_s": 1131.1766790049733
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 500,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004261546920877635,
+     "train_common": 0.006516711379686381,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 500,
+     "nfev": null,
+     "wall_s": 4307.986798742961
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 300,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004163992508580926,
+     "train_common": 0.006478219517075092,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 300,
+     "nfev": null,
+     "wall_s": 2391.2645214010263
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 300,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004122607742252184,
+     "train_common": 0.006461019884052174,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 300,
+     "nfev": null,
+     "wall_s": 2536.444263355981
+    }
+   ],
+   "dev_per_future": [0.0025534228806350185, 0.004458920831227533, 0.005662217551723523, 0.003923458245497402, 0.003885775942365439, 0.002980132826269696, 0.00393200382136835, 0.0027278935898450746, 0.004260792467185811, 0.005094714958145182, 0.005325328766818332, 0.003953780014877555, 0.003047447415551731, 0.0035211236979926664, 0.003924721090533618, 0.005068591755616649, 0.004882483520978263, 0.0036334162218340797, 0.002797738564960778, 0.003972856392767279, 0.0027254030229558997, 0.0072653708254076365, 0.008048664775142024, 0.003371290682575484, 0.004361417343490893, 0.0025829449056914444, 0.005290837720833247, 0.00548207540808191, 0.005380282380453933, 0.0025893377442784875, 0.005054355469836696, 0.0043399952079326305, 0.0027625950620547646, 0.004930248921291205, 0.004589122277922828, 0.0058923430819292485, 0.002765845344255474, 0.0029155542951048367, 0.0029548296345065107, 0.00243370749485088, 0.005450900570339101, 0.004410788865308653, 0.0033799547055938443, 0.003931531900062078, 0.00313392690466823, 0.0031992201434088508, 0.0052373927402467055, 0.0037984136436873873],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "gradpilot-mlptf-h32x32-r6-s141001": {
+   "name": "gradpilot-mlptf-h32x32-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s+1",
+   "train_common": 0.0062582321561144285,
+   "dev_common": 0.004272361154468283,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-06,
+   "hidden": [32, 32],
+   "solver_plan": ["lbfgs"],
+   "wall_s": 10346.171336488973,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.043056219582288724,
+     "train_common": 0.05291602824230207,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 150,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0075497035318791254,
+     "train_common": 0.010969238504742513,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 150,
+     "nfev": null,
+     "wall_s": 153.5179723589681
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 150,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.007583910076801543,
+     "train_common": 0.012131117980222829,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 150,
+     "nfev": null,
+     "wall_s": 254.57721890095854
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004591010949803436,
+     "train_common": 0.007103379486451129,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 200,
+     "nfev": null,
+     "wall_s": 647.5013672810164
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 250,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004627300888179162,
+     "train_common": 0.0067589535018705155,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 250,
+     "nfev": null,
+     "wall_s": 1569.3311551070074
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 500,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0043186805064349245,
+     "train_common": 0.006290398361485969,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 500,
+     "nfev": null,
+     "wall_s": 6538.505057024013
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 300,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004272361154468283,
+     "train_common": 0.0062582321561144285,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 300,
+     "nfev": null,
+     "wall_s": 3787.607859315991
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 300,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.004272361154468283,
+     "train_common": 0.0062582321561144285,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 3787.607859315991
+    }
+   ],
+   "dev_per_future": [0.0025416797200473323, 0.004346991782847346, 0.00966524996400592, 0.0033654266053855836, 0.003350756806866203, 0.0030029858474956497, 0.003321613001897305, 0.0026689894049360063, 0.004054731425280401, 0.003585292930326394, 0.003731469555842847, 0.003854510464755165, 0.003175766683455761, 0.0031371960557419563, 0.003786058856994647, 0.004692432110549494, 0.004356404671797552, 0.0033446982766054995, 0.0029929048254261595, 0.005108169741929454, 0.0030593162000709753, 0.007110357098634376, 0.007902163780398732, 0.003271302747405294, 0.005016902088868555, 0.0026024504898732545, 0.005192549569935718, 0.007339373382267406, 0.007192475192602362, 0.0026428005911526254, 0.0054153304222506055, 0.005037330765848155, 0.0027912079729303903, 0.006139591633500149, 0.005649508935089383, 0.007273190022010743, 0.002783140836368865, 0.0029444468226627494, 0.002899271862939176, 0.0024074096438409555, 0.005531932207028498, 0.004368920247692097, 0.003224867333994092, 0.0038417085084760296, 0.0031037679705367516, 0.00301320451771513, 0.005473693410669424, 0.003761792427528203],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "gradpilot-x1mlp-h16-r6-s141001": {
+   "name": "gradpilot-x1mlp-h16-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s+1",
+   "train_common": 0.006310125143735557,
+   "dev_common": 0.003752158492323614,
+   "subset": {
+    "graphs": [101, 102, 103, 104, 105, 106],
+    "histories": "t1_8",
+    "panel": "train-g6-t1_8-t8",
+    "trials": [1, 2, 3, 4, 5, 6, 7, 8]
+   },
+   "ridge": 1e-06,
+   "hidden": [16],
+   "solver_plan": ["lbfgs"],
+   "wall_s": 9608.618558572954,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.2711412334414264,
+     "train_common": 0.2994127981362889,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 150,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.02592480501894384,
+     "train_common": 0.028192552830496004,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 150,
+     "nfev": null,
+     "wall_s": 117.76782975101378
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 150,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.006332494181108571,
+     "train_common": 0.009629881911629235,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 150,
+     "nfev": null,
+     "wall_s": 194.34468418097822
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004658597399079045,
+     "train_common": 0.007527756595670859,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 200,
+     "nfev": null,
+     "wall_s": 552.2462371769943
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 250,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004007971222205379,
+     "train_common": 0.00672921924460191,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 250,
+     "nfev": null,
+     "wall_s": 1394.7279567599762
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 500,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.003828471538668183,
+     "train_common": 0.006372597612410449,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 500,
+     "nfev": null,
+     "wall_s": 6339.046709854971
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 300,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.003752158492323614,
+     "train_common": 0.006310125143735557,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 300,
+     "nfev": null,
+     "wall_s": 3255.457437695004
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 300,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.003752158492323614,
+     "train_common": 0.006310125143735557,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 3255.457437695004
+    }
+   ],
+   "dev_per_future": [0.0025285774382515797, 0.004062944176449288, 0.006009802051946914, 0.0028207636095585373, 0.0028691789626146525, 0.002968330473652377, 0.003770021177875108, 0.0026193784238856322, 0.00407625375434221, 0.0038086985285827844, 0.0038342797982920678, 0.007343936345832478, 0.0031070418351436405, 0.003715166010808196, 0.003607319940228627, 0.0040004919457562365, 0.0037671386144420404, 0.004590056779947561, 0.003007177170594578, 0.0038074803512268764, 0.002819834306163079, 0.005472575234003267, 0.006013979258773057, 0.003271759632153663, 0.004636529814680684, 0.002275542160224342, 0.003467705646320729, 0.004624541730433507, 0.0047635783170948635, 0.0024106463860445945, 0.0031797406332254243, 0.003951740291765455, 0.0030997682876321244, 0.003693737238649763, 0.003471276372900431, 0.007466999208273051, 0.0027605603492894017, 0.0028511854167643314, 0.003345990884017782, 0.0026692363069324328, 0.0023393126457294713, 0.002696403826542784, 0.003169835449787087, 0.0036545695678513695, 0.003096743516179138, 0.0031368737639654214, 0.005573937252599373, 0.0038749667441054275],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "gradpilot-x1mlp-h32x32-r6-s141001": {
+   "name": "gradpilot-x1mlp-h32x32-r6-s141001",
+   "status": "unfinished (no record at the cut-off)",
+   "subset": null,
+   "last_stage": "h2s",
+   "last_stage_dev_common": 0.004058844531945158,
+   "last_stage_train_common": 0.006615987417825858,
+   "last_stage_dev_negative_rate": 0
+  },
+  "main-mlptf-h16-r6-s141001": {
+   "name": "main-mlptf-h16-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.003450271115300046,
+   "dev_common": 0.00336765924172037,
+   "subset": {
+    "graphs": null,
+    "histories": "all12",
+    "panel": "train-g24-all12-t16",
+    "trials": null
+   },
+   "ridge": 1e-06,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 1323.3369947739993,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.04450392984050617,
+     "train_common": 0.06437754443103118,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.007777998192994062,
+     "train_common": 0.009355095835279917,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 42,
+     "nfev": 60,
+     "wall_s": 57.586010469007306
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004562865978305621,
+     "train_common": 0.005114522825990431,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 45,
+     "nfev": 60,
+     "wall_s": 85.1280135710258
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0038885667532414753,
+     "train_common": 0.003833005338569296,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 65,
+     "nfev": 80,
+     "wall_s": 213.34760019602254
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0034063578721821217,
+     "train_common": 0.0035331052427229684,
+     "solver_status": 2,
+     "solver_message": "the relative cost decrease is below ftol",
+     "converged": true,
+     "iterations": 44,
+     "nfev": 65,
+     "wall_s": 280.6782011319883
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.00336765924172037,
+     "train_common": 0.003450271115300046,
+     "solver_status": 1,
+     "solver_message": "the relative step is below xtol",
+     "converged": true,
+     "iterations": 50,
+     "nfev": 81,
+     "wall_s": 646.3931286840234
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.00336765924172037,
+     "train_common": 0.003450271115300046,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 646.3931286840234
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.00336765924172037,
+     "train_common": 0.003450271115300046,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 646.3931286840234
+    }
+   ],
+   "dev_per_future": [0.0036379423795573455, 0.003421569688588861, 0.003951061494624705, 0.0037516364989638325, 0.0038032710324649235, 0.003028274779090796, 0.0035645901167925573, 0.004356004031269015, 0.004394184193327436, 0.004370427935888467, 0.004092842378996415, 0.0031845338612661693, 0.002729915933222236, 0.0026839580662066033, 0.0027554989594804646, 0.003153732404770871, 0.002879283167444965, 0.002489221994225937, 0.0027107899903785746, 0.003204463155883326, 0.0030730681046461697, 0.0031757927772892206, 0.003686863421837106, 0.002760354225664442, 0.004637535910842944, 0.003247960787319588, 0.004628346976709963, 0.003685497972886013, 0.003821373025113388, 0.0036431127696387113, 0.003850405852116873, 0.0031548058957731402, 0.0030552090312694134, 0.0029991936807789287, 0.002751612061712727, 0.0038142005895318654, 0.0028531966395994434, 0.0030571120043568064, 0.002656380497291136, 0.0023537822304370137, 0.0029402782619977713, 0.002409758906926495, 0.0032497066748724897, 0.003892772143844519, 0.0028525506795389457, 0.003046869400728344, 0.004925770545474218, 0.0032609304719366464],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "main-x1mlp-h16-r6-s141001": {
+   "name": "main-x1mlp-h16-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.00267598014100432,
+   "dev_common": 0.003023981459755118,
+   "subset": {
+    "graphs": null,
+    "histories": "all12",
+    "panel": "train-g24-all12-t16",
+    "trials": null
+   },
+   "ridge": 1e-06,
+   "hidden": [16],
+   "solver_plan": ["lm"],
+   "wall_s": 5857.685948867002,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.20209158704052685,
+     "train_common": 0.28703226050629493,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.035472265072785454,
+     "train_common": 0.07297976614309534,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 39,
+     "nfev": 60,
+     "wall_s": 67.4404336779844
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 60,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.011806294563211242,
+     "train_common": 0.014618520994864761,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 43,
+     "nfev": 60,
+     "wall_s": 110.57915898400825
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 80,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004250598906819867,
+     "train_common": 0.004677883188172161,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 57,
+     "nfev": 80,
+     "wall_s": 262.3145432629972
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 100,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0033688254992181445,
+     "train_common": 0.0031810591778602517,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 91,
+     "nfev": 100,
+     "wall_s": 762.4524372580345
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.003023981459755118,
+     "train_common": 0.00267598014100432,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 171,
+     "nfev": 200,
+     "wall_s": 2585.8525762180216
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 150,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.003124494726589584,
+     "train_common": 0.002650719136163743,
+     "solver_status": 0,
+     "solver_message": "the evaluation limit was reached",
+     "converged": false,
+     "iterations": 135,
+     "nfev": 150,
+     "wall_s": 2015.1970833109808
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 150,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lm"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.003124494726589584,
+     "train_common": 0.002650719136163743,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 2015.1970833109808
+    }
+   ],
+   "dev_per_future": [0.0025599770450599577, 0.0028846836498302377, 0.0038263276530985345, 0.0026312064406999345, 0.0026686292406194684, 0.0027617301091371073, 0.0029739770165463013, 0.002629065102265547, 0.0028449347702481477, 0.003045309425717281, 0.003103707232706413, 0.0026622531042222184, 0.00316646916450024, 0.003562499639220298, 0.002952624212831447, 0.0035381035097865974, 0.0027666242683796033, 0.002837290436288827, 0.0023467057820229856, 0.0029559478209164164, 0.002656779524463413, 0.0026286389004389547, 0.0028886644943126065, 0.002535115560768557, 0.0027690539303305392, 0.0023440073918730457, 0.0029780207973934833, 0.002719604424157827, 0.003010225900912755, 0.0023146546623725186, 0.004085536051261789, 0.004178702090587009, 0.005015935686700928, 0.0042006534324187765, 0.003756515505845496, 0.003990345343702335, 0.002748053262439669, 0.002866629960666391, 0.0027063379471762863, 0.002368406830609498, 0.0023490431545792993, 0.0034166065967816232, 0.0025313086218836955, 0.0028055440629546546, 0.0029398882511968193, 0.0027892131024024472, 0.002961976083666657, 0.003877582872251805],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "grad-mlptf-h16-r6-s141001": {
+   "name": "grad-mlptf-h16-r6-s141001",
+   "status": "complete",
+   "selected_stage": "h4s",
+   "train_common": 0.0035340465413397104,
+   "dev_common": 0.003358581404425563,
+   "subset": {
+    "graphs": null,
+    "histories": "all12",
+    "panel": "train-g24-all12-t16",
+    "trials": null
+   },
+   "ridge": 1e-06,
+   "hidden": [16],
+   "solver_plan": ["lbfgs"],
+   "wall_s": 9723.501883728954,
+   "stages": [
+    {
+     "stage": "initial",
+     "plan": {
+      "label": "initial",
+      "solver": "none"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.04450392984050617,
+     "train_common": 0.06437754443103118,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": null
+    },
+    {
+     "stage": "h0.3s",
+     "plan": {
+      "budget": 150,
+      "horizon_ms": 300,
+      "label": "h0.3s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0058113742412320675,
+     "train_common": 0.006595425989368371,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 150,
+     "nfev": null,
+     "wall_s": 137.2908594699693
+    },
+    {
+     "stage": "h0.5s",
+     "plan": {
+      "budget": 150,
+      "horizon_ms": 500,
+      "label": "h0.5s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.004595892127128936,
+     "train_common": 0.005024044807955166,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 150,
+     "nfev": null,
+     "wall_s": 224.7705983549822
+    },
+    {
+     "stage": "h1s",
+     "plan": {
+      "budget": 200,
+      "horizon_ms": 1000,
+      "label": "h1s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.003961649579279198,
+     "train_common": 0.0040057909483898185,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 200,
+     "nfev": null,
+     "wall_s": 586.5868400420295
+    },
+    {
+     "stage": "h2s",
+     "plan": {
+      "budget": 250,
+      "horizon_ms": 2000,
+      "label": "h2s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.003379248696950759,
+     "train_common": 0.0035609952462813785,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 250,
+     "nfev": null,
+     "wall_s": 1434.7178898120183
+    },
+    {
+     "stage": "h4s",
+     "plan": {
+      "budget": 500,
+      "horizon_ms": 4000,
+      "label": "h4s",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.003358581404425563,
+     "train_common": 0.0035340465413397104,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 500,
+     "nfev": null,
+     "wall_s": 6093.145124500035
+    },
+    {
+     "stage": "h4s+1",
+     "plan": {
+      "budget": 300,
+      "extension": 1,
+      "horizon_ms": 4000,
+      "label": "h4s+1",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": false,
+     "dev_common": 0.0033778209013215696,
+     "train_common": 0.0035255932381095356,
+     "solver_status": 1,
+     "solver_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+     "converged": false,
+     "iterations": 300,
+     "nfev": null,
+     "wall_s": 3612.6893425350427
+    },
+    {
+     "stage": "h4s+2",
+     "plan": {
+      "budget": 300,
+      "extension": 2,
+      "horizon_ms": 4000,
+      "label": "h4s+2",
+      "solver": "lbfgs"
+     },
+     "admissible": null,
+     "skipped": true,
+     "dev_common": 0.0033778209013215696,
+     "train_common": 0.0035255932381095356,
+     "solver_status": null,
+     "solver_message": null,
+     "converged": null,
+     "iterations": null,
+     "nfev": null,
+     "wall_s": 3612.6893425350427
+    }
+   ],
+   "dev_per_future": [0.003369743721802196, 0.003677815611106576, 0.003546898820203587, 0.003525645319054306, 0.0036008064388832195, 0.003825529539703163, 0.003395713850850392, 0.003681615384820033, 0.00398783874209099, 0.004122907487918044, 0.0038378376552781436, 0.0031818584625412276, 0.0027551381249274792, 0.002609116877972794, 0.002654508284188302, 0.003015230119351842, 0.0025596285380786532, 0.002423945608203521, 0.0026104011895632254, 0.0028381175318235416, 0.0027828938569222964, 0.002782131457184106, 0.0031739139010416905, 0.002852728727935832, 0.004367665099256675, 0.0039766620394740305, 0.004341317309529233, 0.00408209490710592, 0.0043188110478709005, 0.0035704883729266606, 0.0035546245924519284, 0.003207486157802874, 0.0030489544948671633, 0.0032007771787196837, 0.002926616681887702, 0.0037354571984771563, 0.0034304787020297267, 0.0037609487670723562, 0.002528084403657582, 0.0025126513229904502, 0.004031704402049505, 0.0029658327736841955, 0.0033724932759758687, 0.004112353236447268, 0.0027906073195164043, 0.003026430510144355, 0.004590440359958023, 0.0029469620070862157],
+   "dev_valid": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  },
+  "grad-x1mlp-h16-r6-s141001": {
+   "name": "grad-x1mlp-h16-r6-s141001",
+   "status": "unfinished (no record at the cut-off)",
+   "subset": null,
+   "last_stage": "h4s",
+   "last_stage_dev_common": 0.003348906999011532,
+   "last_stage_train_common": 0.0033870556559317797,
+   "last_stage_dev_negative_rate": 0
+  },
+  "grad-mlptf-h32x32-r6-s141001": {
+   "name": "grad-mlptf-h32x32-r6-s141001",
+   "status": "not started (no fit folder)"
+  },
+  "grad-x1mlp-h32x32-r6-s141001": {
+   "name": "grad-x1mlp-h32x32-r6-s141001",
+   "status": "not started (no fit folder)"
+  },
+  "mf1erfc": {
+   "name": "mf1erfc",
+   "dev_per_future": [0.003559721855001455, 0.0035707173311351065, 0.004044303272541014, 0.0035609925413601718, 0.0036367765710932955, 0.0034165250980884624, 0.004400486144164863, 0.003860306349229277, 0.004518405519942863, 0.005393601100167175, 0.004663106708751191, 0.0033639470500457253, 0.0033230922588835753, 0.003004270320208376, 0.0026690001104050193, 0.0031000285210357943, 0.0026433413159291257, 0.0025348780941027247, 0.002598311218782636, 0.00327347288405282, 0.002588068476628006, 0.0028329400475857543, 0.003214456048585917, 0.0027187224614785206, 0.005102815256193686, 0.0038200066124283558, 0.004068271096451793, 0.0049879238913289395, 0.00503591023353927, 0.003458860276553944, 0.0030374080359247776, 0.003670655962949065, 0.0031114893544421803, 0.003581135940758385, 0.0031056371506250962, 0.004756865343821658, 0.0037475942072605953, 0.004117868035507924, 0.002576842551607316, 0.0026794575661411267, 0.0036592129927228104, 0.002743368994702158, 0.0035696880529232262, 0.004266048067221982, 0.002931433787277219, 0.003292712232758372, 0.004756061657227563, 0.003186232885501034]
+  }
+ },
+ "recorded_architecture": {
+  "full dataset:mlp": {
+   "h16": {
+    "dev_common": null,
+    "selected_stage": null,
+    "stage_cpu_s": null,
+    "status": null,
+    "train_common": null,
+    "wall_s": null
+   },
+   "h16_minus_mf1erfc": null,
+   "h32x32": {
+    "dev_common": null,
+    "selected_stage": null,
+    "stage_cpu_s": null,
+    "status": null,
+    "train_common": null,
+    "wall_s": null
+   },
+   "h32x32_minus_h16": null,
+   "h32x32_minus_mf1erfc": null,
+   "plan": "gradient-only (L-BFGS, exact reverse-mode gradient), identical in both"
+  },
+  "full dataset:response": {
+   "h16": {
+    "dev_common": 0.003358581404425563,
+    "selected_stage": "h4s",
+    "stage_cpu_s": 29117.503401105234,
+    "status": "complete",
+    "train_common": 0.0035340465413397104,
+    "wall_s": 9723.501883728954
+   },
+   "h16_minus_mf1erfc": {
+    "mean": -0.00021960550151333856,
+    "interval_two_sided_90": [-0.0003648480294465366, -7.436297358014051e-05],
+    "graph_contrasts": {
+     "107": -9.461343758058452e-05,
+     "108": -0.0005628369235015668,
+     "109": -0.0001808284604440748,
+     "135": -7.735905480095998e-05,
+     "136": -0.00020123480978442355,
+     "137": -0.00020076032296842172
+    }
+   },
+   "h32x32": {
+    "dev_common": null,
+    "selected_stage": null,
+    "stage_cpu_s": null,
+    "status": null,
+    "train_common": null,
+    "wall_s": null
+   },
+   "h32x32_minus_h16": null,
+   "h32x32_minus_mf1erfc": null,
+   "plan": "gradient-only (L-BFGS, exact reverse-mode gradient), identical in both"
+  },
+  "pilot subset, LM:mlp": {
+   "h16": {
+    "dev_common": 0.0037667931859469653,
+    "selected_stage": "h4s",
+    "status": "complete",
+    "train_common": 0.005627839461854363,
+    "wall_s": 2339.619029290974
+   },
+   "h32x32": {
+    "dev_common": 0.004480999591159163,
+    "selected_stage": "h4s",
+    "status": "complete",
+    "train_common": 0.005930666471625972,
+    "wall_s": 7680.321010100946
+   },
+   "h32x32_minus_h16": {
+    "mean": 0.0007142064052121875,
+    "interval_two_sided_90": [0.00026898935644443535, 0.0011594234539799397],
+    "graph_contrasts": {
+     "107": 0.001512832747271421,
+     "108": 0.00023021530955537193,
+     "109": 0.0003796556924964192,
+     "135": 0.0012782698654007878,
+     "136": 0.00035750537178110686,
+     "137": 0.000526759444768018
+    }
+   },
+   "plan": "the pilot plan (LM); the two-layer fit is budget limited"
+  },
+  "pilot subset, LM:response": {
+   "h16": {
+    "dev_common": 0.004050244415565005,
+    "selected_stage": "h4s",
+    "status": "complete",
+    "train_common": 0.006152828982617787,
+    "wall_s": 2730.605027087033
+   },
+   "h32x32": {
+    "dev_common": 0.004279870488142371,
+    "selected_stage": "h4s",
+    "status": "complete",
+    "train_common": 0.006035717138520104,
+    "wall_s": 5320.833134745015
+   },
+   "h32x32_minus_h16": {
+    "mean": 0.00022962607257736125,
+    "interval_two_sided_90": [5.327615914056251e-05, 0.00040597598601416],
+    "graph_contrasts": {
+     "107": 0.0004697452974802147,
+     "108": 0.00010307425095315689,
+     "109": 0.00041626774644431576,
+     "135": 9.208231407057576e-05,
+     "136": 0.00035938338057144394,
+     "137": -6.279655405553962e-05
+    }
+   },
+   "plan": "the pilot plan (LM); the two-layer fit is budget limited"
+  },
+  "pilot subset:mlp": {
+   "h16": {
+    "dev_common": 0.003752158492323614,
+    "selected_stage": "h4s+1",
+    "stage_cpu_s": 28783.512442649924,
+    "status": "complete",
+    "train_common": 0.006310125143735557,
+    "wall_s": 9608.618558572954
+   },
+   "h16_minus_mf1erfc": {
+    "mean": 0.00017397158638470997,
+    "interval_two_sided_90": [-0.0003514193762048978, 0.0006993625489743177],
+    "graph_contrasts": {
+     "107": -0.0002395408022316869,
+     "108": -0.00032818074520062567,
+     "109": 0.0008058828208842515,
+     "135": 0.0008750968859748969,
+     "136": -0.0005996585079148494,
+     "137": 0.0005302298667962735
+    }
+   },
+   "h32x32": {
+    "dev_common": null,
+    "selected_stage": null,
+    "stage_cpu_s": null,
+    "status": null,
+    "train_common": null,
+    "wall_s": null
+   },
+   "h32x32_minus_h16": null,
+   "h32x32_minus_mf1erfc": null,
+   "plan": "gradient-only (L-BFGS, exact reverse-mode gradient), identical in both"
+  },
+  "pilot subset:response": {
+   "h16": {
+    "dev_common": 0.004122607742252184,
+    "selected_stage": "h4s+2",
+    "stage_cpu_s": 27707.086750499904,
+    "status": "complete",
+    "train_common": 0.006461019884052174,
+    "wall_s": 9253.604608730995
+   },
+   "h16_minus_mf1erfc": {
+    "mean": 0.0005444208363132799,
+    "interval_two_sided_90": [9.043883983693565e-06, 0.0010797977886428663],
+    "graph_contrasts": {
+     "107": 6.292617477057219e-05,
+     "108": -0.00030527114520297575,
+     "109": 0.000922956660279069,
+     "135": 0.0013270138707569565,
+     "136": 0.00018576584962117063,
+     "137": 0.0010731336076548865
+    }
+   },
+   "h32x32": {
+    "dev_common": 0.004272361154468283,
+    "selected_stage": "h4s+1",
+    "stage_cpu_s": 30978.33874902001,
+    "status": "complete",
+    "train_common": 0.0062582321561144285,
+    "wall_s": 10346.171336488973
+   },
+   "h32x32_minus_h16": {
+    "mean": 0.00014975341221609625,
+    "interval_two_sided_90": [-0.00021401868753759398, 0.0005135255119697865],
+    "graph_contrasts": {
+     "107": 0.00033392132118038447,
+     "108": -0.0005173547124037816,
+     "109": -0.0002088679691326132,
+     "135": 0.0001313220816690338,
+     "136": 0.0005771235148727652,
+     "137": 0.0005823762371107888
+    }
+   },
+   "h32x32_minus_mf1erfc": {
+    "mean": 0.0006941742485293761,
+    "interval_two_sided_90": [-3.257722128484461e-05, 0.0014209257183435968],
+    "graph_contrasts": {
+     "107": 0.00039684749595095666,
+     "108": -0.0008226258576067573,
+     "109": 0.0007140886911464558,
+     "135": 0.0014583359524259901,
+     "136": 0.0007628893644939358,
+     "137": 0.0016555098447656753
+    }
+   },
+   "plan": "gradient-only (L-BFGS, exact reverse-mode gradient), identical in both"
+  },
+  "solver on the full dataset, 16 units:mlp": {
+   "lbfgs_minus_lm": null
+  },
+  "solver on the full dataset, 16 units:response": {
+   "lbfgs_minus_lm": {
+    "mean": -9.077837294806088e-06,
+    "interval_two_sided_90": [-0.00013100693361791824, 0.00011285125902830605],
+    "graph_contrasts": {
+     "107": 8.159403012453399e-05,
+     "108": -0.00010392413484036135,
+     "109": -0.00010803530328557171,
+     "135": -0.00017908935115733558,
+     "136": 0.0002186634110235442,
+     "137": 3.632432436635391e-05
+    }
+   }
+  }
+ },
+ "recorded_pilot_screen": {
+  "mlp": {
+   "r0": {
+    "dev_common": 0.004122584311785718,
+    "fit": "pilot-x1mlp-h16-r0-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.0005443974058467034,
+     "interval_two_sided_90": [-0.0005997703927955845, 0.0016885652044889912],
+     "graph_contrasts": {
+      "107": -0.0005896911575412121,
+      "108": -0.000635440809590876,
+      "109": 0.0012974972386292638,
+      "135": 0.0007211764627486576,
+      "136": -0.00041250559166996245,
+      "137": 0.00288534829250435
+     }
+    },
+    "minus_r6": {
+     "mean": 0.0003557911258386443,
+     "interval_two_sided_90": [9.95698212614115e-05, 0.0006120124304158771],
+     "graph_contrasts": {
+      "107": 0.00010985977473962317,
+      "108": 2.7854403799878796e-05,
+      "109": 0.0005197861521906367,
+      "135": 0.0003769337205135435,
+      "136": 0.00022295471950933068,
+      "137": 0.0008773579842788534
+     }
+    },
+    "train_common": 0.006170181344395999
+   },
+   "r4": {
+    "dev_common": 0.004040855209093669,
+    "fit": "pilot-x1mlp-h16-r4-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.0004626683031547652,
+     "interval_two_sided_90": [-0.000554800171448784, 0.0014801367777583145],
+     "graph_contrasts": {
+      "107": 0.000546427811397498,
+      "108": -0.0009658351611293275,
+      "109": 0.0008493216229745141,
+      "135": -9.193238824055047e-05,
+      "136": -0.00019518950941049173,
+      "137": 0.0026332174433369485
+     }
+    },
+    "minus_r6": {
+     "mean": 0.0002740620231467061,
+     "interval_two_sided_90": [-0.0002427573145910654, 0.0007908813608844777],
+     "graph_contrasts": {
+      "107": 0.0012459787436783333,
+      "108": -0.00030253994773857257,
+      "109": 7.161053653588706e-05,
+      "135": -0.0004361751304756646,
+      "136": 0.0004402708017688014,
+      "137": 0.0006252271351114519
+     }
+    },
+    "train_common": 0.005631324329196705
+   },
+   "r6": {
+    "dev_common": 0.0037667931859469653,
+    "fit": "pilot-x1mlp-h16-r6-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.0001886062800080591,
+     "interval_two_sided_90": [-0.0007031196435899605, 0.0010803322036060786],
+     "graph_contrasts": {
+      "107": -0.0006995509322808352,
+      "108": -0.0006632952133907549,
+      "109": 0.000777711086438627,
+      "135": 0.0003442427422351141,
+      "136": -0.0006354603111792931,
+      "137": 0.0020079903082254966
+     }
+    },
+    "minus_r6": null,
+    "train_common": 0.005627839461854363
+   },
+   "r6-event": {
+    "dev_common": 0.0039109746073303355,
+    "fit": "pilot-x1mlp-h16-r6-event-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.000332787701391417,
+     "interval_two_sided_90": [-0.000844960698749704, 0.0015105361015325378],
+     "graph_contrasts": {
+      "107": -0.0008238378165665349,
+      "108": -0.0010165702410165271,
+      "109": 0.0008315324949620083,
+      "135": -0.0001408420304938154,
+      "136": 0.00024291966579231578,
+      "137": 0.0029035241356710553
+     }
+    },
+    "minus_r6": {
+     "mean": 0.00014418142138335787,
+     "interval_two_sided_90": [-0.00035312568351282656, 0.0006414885262795423],
+     "graph_contrasts": {
+      "107": -0.0001242868842856996,
+      "108": -0.00035327502762577234,
+      "109": 5.3821408523381205e-05,
+      "135": -0.0004850847727289295,
+      "136": 0.000878379976971609,
+      "137": 0.0008955338274455585
+     }
+    },
+    "train_common": 0.005884365883254674
+   },
+   "r8": {
+    "dev_common": 0.003978699774762683,
+    "fit": "pilot-x1mlp-h16-r8-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.00040051286882378825,
+     "interval_two_sided_90": [-0.0004411362375609827, 0.0012421619752085592],
+     "graph_contrasts": {
+      "107": -0.00027134352694794985,
+      "108": -0.0007529953611940035,
+      "109": 0.001071627731992137,
+      "135": 0.0008571950041653235,
+      "136": -0.00037975540402131067,
+      "137": 0.001878348768948533
+     }
+    },
+    "minus_r6": {
+     "mean": 0.00021190658881572915,
+     "interval_two_sided_90": [-6.884808083031639e-06, 0.0004306979857144899],
+     "graph_contrasts": {
+      "107": 0.00042820740533288537,
+      "108": -8.970014780324871e-05,
+      "109": 0.00029391664555351003,
+      "135": 0.0005129522619302094,
+      "136": 0.00025570490715798246,
+      "137": -0.00012964153927696353
+     }
+    },
+    "train_common": 0.005904824786167866
+   }
+  },
+  "response": {
+   "r0": {
+    "dev_common": 0.004272232490099112,
+    "fit": "pilot-mlptf-h16-r0-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.0006940455841602149,
+     "interval_two_sided_90": [-0.00014722320136342348, 0.0015353143696838533],
+     "graph_contrasts": {
+      "107": -0.00014581940306951244,
+      "108": -0.0006548085896338333,
+      "109": 0.0006491514291412905,
+      "135": 0.0010976098650252778,
+      "136": 0.000951493320280359,
+      "137": 0.0022666468832177075
+     }
+    },
+    "minus_r6": {
+     "mean": 0.0002219880745341122,
+     "interval_two_sided_90": [-2.37065250301353e-05, 0.0004676826740983597],
+     "graph_contrasts": {
+      "107": 0.00015857190314846057,
+      "108": -7.640706966488721e-05,
+      "109": 7.986626802228969e-05,
+      "135": -1.116469887708487e-05,
+      "136": 0.0005324838894442633,
+      "137": 0.0006485781551316318
+     }
+    },
+    "train_common": 0.006191499195465117
+   },
+   "r4": {
+    "dev_common": 0.004210558039866632,
+    "fit": "pilot-mlptf-h16-r4-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.000632371133927732,
+     "interval_two_sided_90": [-3.932107389508486e-05, 0.001304063341750549],
+     "graph_contrasts": {
+      "107": 0.0007383142154502938,
+      "108": -0.0008742748412480222,
+      "109": 0.0005333835583421502,
+      "135": 0.0014740368409769582,
+      "136": 0.0007189760373523319,
+      "137": 0.0012037909926926804
+     }
+    },
+    "minus_r6": {
+     "mean": 0.00016031362430162944,
+     "interval_two_sided_90": [-0.000277603653080918, 0.0005982309016841769],
+     "graph_contrasts": {
+      "107": 0.0010427055216682669,
+      "108": -0.00029587332127907614,
+      "109": -3.590160277685059e-05,
+      "135": 0.0003652622770745955,
+      "136": 0.00029996660651623625,
+      "137": -0.0004142777353933952
+     }
+    },
+    "train_common": 0.006224489038991751
+   },
+   "r6": {
+    "dev_common": 0.004050244415565005,
+    "fit": "pilot-mlptf-h16-r6-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.00047205750962610256,
+     "interval_two_sided_90": [-0.00021002516049046437, 0.0011541401797426694],
+     "graph_contrasts": {
+      "107": -0.000304391306217973,
+      "108": -0.000578401519968946,
+      "109": 0.0005692851611190008,
+      "135": 0.0011087745639023626,
+      "136": 0.00041900943083609567,
+      "137": 0.0016180687280860754
+     }
+    },
+    "minus_r6": null,
+    "train_common": 0.006152828982617787
+   },
+   "r6-event": {
+    "dev_common": 0.004123905744099834,
+    "fit": "pilot-mlptf-h16-r6-event-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.0005457188381609292,
+     "interval_two_sided_90": [-0.00020794008804536916, 0.0012993777643672275],
+     "graph_contrasts": {
+      "107": -0.00023503117782604536,
+      "108": -0.0006607908010354442,
+      "109": 0.0004980271923251173,
+      "135": 0.0011412517018212,
+      "136": 0.000657772444372235,
+      "137": 0.0018730836693085125
+     }
+    },
+    "minus_r6": {
+     "mean": 7.36613285348266e-05,
+     "interval_two_sided_90": [-4.680179158446223e-05, 0.00019412444865411543],
+     "graph_contrasts": {
+      "107": 6.936012839192765e-05,
+      "108": -8.238928106649813e-05,
+      "109": -7.125796879388352e-05,
+      "135": 3.2477137918837207e-05,
+      "136": 0.0002387630135361393,
+      "137": 0.0002550149412224371
+     }
+    },
+    "train_common": 0.006142724788801848
+   },
+   "r8": {
+    "dev_common": 0.004235168333207842,
+    "fit": "pilot-mlptf-h16-r8-s141001",
+    "minus_mf1erfc": {
+     "mean": 0.0006569814272689361,
+     "interval_two_sided_90": [-0.00015157572104546426, 0.0014655385755833364],
+     "graph_contrasts": {
+      "107": -0.00011546551233285521,
+      "108": -0.0006274749095156399,
+      "109": 0.0007248578652506411,
+      "135": 0.001103488628718226,
+      "136": 0.0006568424894816899,
+      "137": 0.0021996400020115555
+     }
+    },
+    "minus_r6": {
+     "mean": 0.00018492391764283363,
+     "interval_two_sided_90": [2.63473375833697e-07, 0.00036958436190983354],
+     "graph_contrasts": {
+      "107": 0.0001889257938851178,
+      "108": -4.9073389546693794e-05,
+      "109": 0.00015557270413164034,
+      "135": -5.2859351841367825e-06,
+      "136": 0.0002378330586455943,
+      "137": 0.00058157127392548
+     }
+    },
+    "train_common": 0.0061912458042988625
+   }
+  }
+ },
+ "note": "pilot subset: 6 training graphs x 8 T1 histories x 8 trials; development: the 48 futures of graphs 107-109 and 135-137 (20 ms start). 'gradpilot' and 'grad' fits use the gradient-only plan (L-BFGS on the exact gradient, 150/150/200/250/500 iterations and up to two extensions of 300); the others the LM plan."
+}
