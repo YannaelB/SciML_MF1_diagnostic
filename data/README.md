@@ -1,6 +1,6 @@
 # The bundled data
 
-Everything the notebooks and recipes read, in six folders. All files are reference material:
+Everything the notebooks and recipes read, in seven folders. All files are reference material:
 nothing in the repository writes here (new results go to `results/runs/`). Units: rates in Hz,
 the adaptation W in pA, times in seconds unless stated; network trajectories are on 5 ms bins
 with the channels (nu_E, nu_I, W). How the simulations behind these files were made, and how to
@@ -90,3 +90,12 @@ trials and every seed. Format and contents: [`DATASETS.md`](../DATASETS.md#the-c
 | `trees.json`, `trees.npz` | boosted-tree and discrete-step MLP check: design, one-bin losses, recursive 4 s forecasts and targets of the 48 development futures |
 | `safeguards.json` | step halving, constant-drive roots and 20 s rollouts, refused stage ends, pulse responses |
 | `fast_transients.json`, `fast_transients.npz` | the first milliseconds after the share probes: starts, drive and SNN means; the priming panel and the conductance controls |
+
+## `coupled_grid/`: nine coupled mean-field nodes (notebook 07, optional)
+
+Mean-field runs of the frozen models; no network was simulated for these files.
+
+| File | Contents |
+|---|---|
+| `branches.npz` | excitatory rate nu_E (Hz, 5 ms bin means over 4 s of forecast time) of the run with the pulse and of the matched run without it, at the stimulated corner, the centre and the opposite corner of the 3 x 3 grid. `free_pulse`, `free_control`: 12 runs x 6 link strengths x 3 sites x 800 bins, every node sends its own rate. `prescribed_pulse`, `prescribed_control`: 12 x 5 x 3 x 800, every link leaving the stimulated corner carries one prescribed waveform. `broadcast_pulse`, `broadcast_control`: that waveform (800 bins). `k_link_free`, `k_link_prescribed`: the strengths (0, 4, 8, 16, 24, 32 afferents per link; the prescribed-source runs start at 4). The 12 runs are the frozen models in the order of the sidecar, the three MF1-MLP-TF initialisations separately |
+| `branches.json` | axes, units and branches; the design (grid, coupling rule, pulse with the digest of its held values, start, preparation, source modes, numerics); the 12 models with their checkpoints and digests; one record per case (132): source file of the laboratory bundle and its digest, RK4 step, policy, validity, baseline class, time outside each calibration range, range of the external drive and the readouts the laboratory notebook recorded; the recorded choice of the reference strength, the training ranges of the learned models, the declared state box of J and the laboratory's step-halving changes of the readouts; `python recipes/coupled_grid_rerun.py --check` reruns one case per kind of model with this package |

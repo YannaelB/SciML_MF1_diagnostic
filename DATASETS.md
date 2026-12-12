@@ -305,6 +305,15 @@ not regenerate them, and their raw records are available on request
 | Controlled-input cells | isolated RS and FS cells under correlated, paired or renewal input laws, 64 cells per condition | the C and G response fits and the conductance and drive-distance tests (notebook 03, sections 3 and 7) | `controlled_cells.npz`, `conductance_*.json`, `drive_renewal_cells.json`, `b0_common_cells.json` |
 | Learner-validation panels | b10 selection panels of the X1 starts (graphs 161-166 and 167-172) and the priming panel (graphs 181-186; also at N = 5,000 neurons); the known-field (teacher) problems simulate mean fields, not the network | notebook 06 | `data/learners/*.json` |
 
+## Mean-field runs without a network (notebook 07)
+
+The optional notebook 07 couples nine copies of each frozen mean-field model on a 3 × 3 grid.
+No spiking network was simulated for it. `data/coupled_grid/` holds the excitatory rates of
+its 132 mean-field runs at three nodes, with the design and one record per run
+([`data/README.md`](data/README.md)). They can be regenerated here:
+`python recipes/coupled_grid_rerun.py --check` integrates one case per kind of model with this
+package and compares it with the bundled trajectory, and `--all` does so for every case.
+
 ## Getting the full data
 
 The raw outputs of every run listed here (5 ms observations of every trial, spike counts,

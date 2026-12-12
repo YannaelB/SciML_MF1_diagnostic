@@ -45,6 +45,11 @@ and results from previous notebooks [1,k-1] are known.
 | 4 | [`04_network_fits`](notebooks/04_network_fits.ipynb) | What can be learned from b10 SNN trajectories? | Figure 3 | about 2.5 min |
 | 5 | [`05_physiological_transfer`](notebooks/05_physiological_transfer.ipynb) | What survives a change in physiology? | Figure 4 | 5-6 min |
 | 6 | [`06_learner_validation`](notebooks/06_learner_validation.ipynb) | How were the learners validated and chosen, and which errors remain? | — | 30-35 s |
+| 7 | [`07_coupled_node_transmission`](notebooks/07_coupled_node_transmission.ipynb) | Optional. Nine coupled copies of a model: how much of the response one and two links away could a reader predict from an isolated node? | — (supplementary figures S1, S2) | about 10 s |
+
+Notebook 07 is optional and stands outside the paper's four figures: nine copies of each
+frozen model on a 3 × 3 grid, linked by delayed excitatory projections and compared model
+against model. It has no spiking reference for the coupled grid.
 
 Notebooks 02 to 05 rebuild the paper's figures. Notebook 03 holds the input-law
 diagnostics, including the compensation at b_E = 0 (section 6), the conductance and
@@ -105,7 +110,7 @@ public files; all six take about 12 minutes together.
 Checks (about 1-2 minutes):
 
 ```bash
-python -m pytest                 # 127 tests: the bundled data reproduce the recorded numbers
+python -m pytest                 # 162 tests: the bundled data reproduce the recorded numbers
 python -m ruff check . && python -m ruff format --check .
 ```
 
@@ -133,6 +138,7 @@ Three paths, from minutes to days of computing, then the evidence that rests on 
 | The frozen forecasts rerun on the transfer settings | `python recipes/transfer_forward_check.py --quick` (`--full`, `--full --cg`) | 1 min (15 min, 45 min) |
 | J, the joint response, rerun with this package: its Figure 2 trace against the bundled lab trace | `python recipes/inputs_joint_forecast.py --quick` (`--full`) | under 1 min (1.5-3 min) |
 | J on the transfer settings: the 672 forecasts behind its curves in Figure 4 (653 complete, 19 stops at its declared boundary) | `python recipes/transfer_joint_forecasts.py --quick` (`--full --workers 6`) | 1.5-3 min (about 8 CPU-h) |
+| The coupled grid of notebook 07 rerun with this package against the bundled trajectories: one case per kind of model and source (all 132 cases) | `python recipes/coupled_grid_rerun.py --check --workers 4` (`--all --workers 4`) | 8 min (about 1 h) |
 
 The two rescoring recipes re-aggregate the bundled per-case losses: they simulate nothing. The
 notebooks and the forward check recompute forecasts from the frozen models, starts and inputs
@@ -211,9 +217,11 @@ src/sciml_mf1/        the package: circuit, inputs, network, responses, mean fie
                       scores (src/sciml_mf1/helper.md: the source guide)
 recipes/              command-line recipes: --quick (minutes) and --full (explicit, costly)
 data/                 bundled reference data (immutable); data/README.md lists every file
-  cohorts/, network_fits/, cells/, figure_cases/, recurrent_inputs/, learners/
+  cohorts/, network_fits/, cells/, figure_cases/, recurrent_inputs/, learners/,
+  coupled_grid/ (the optional notebook 07)
 results/checkpoints/  frozen provider records and network weights (immutable)
-results/figures/      the four paper figures, rebuilt by the notebooks (SVG and PDF)
+results/figures/      the four paper figures, rebuilt by the notebooks (SVG and PDF), and the
+                      two supplementary figures of notebook 07 (figS1, figS2)
 tests/                fast checks (python -m pytest)
 DATASETS.md           the simulated datasets and how to regenerate them
 CITATION.cff          how to cite this work
@@ -225,7 +233,9 @@ Sizes of the public file set: about 28.7 MB in all, of which bundled data 21.8 M
 (`data/cells` 0.3 MB, `data/figure_cases` 7.3 MB, `data/recurrent_inputs` 6.5 MB,
 `data/learners` 3.0 MB, `data/network_fits` 3.3 MB, `data/cohorts` 0.6 MB,
 `results/checkpoints` 0.9 MB), the six notebooks with their outputs 4.6 MB and the four
-figures (SVG and PDF) 1.6 MB.
+figures (SVG and PDF) 1.6 MB. The optional notebook 07 adds about 4.0 MB to these sizes:
+`data/coupled_grid` 2.9 MB, the notebook with its outputs 0.5 MB, its two figures 0.5 MB and its
+code and tests 0.1 MB.
 
 ## Retained claims
 
