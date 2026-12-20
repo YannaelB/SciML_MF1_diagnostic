@@ -11,6 +11,8 @@ authors:
     family-names: Bossard
   - given-names: Axel
     family-names: Even
+  - given-names: Hugo
+    family-names: Martin
   - given-names: Alain
     family-names: Destexhe
 preferred-citation:
@@ -23,5 +25,7 @@ preferred-citation:
       family-names: Bossard
     - given-names: Axel
       family-names: Even
+    - given-names: Hugo
+      family-names: Martin
     - given-names: Alain
       family-names: Destexhe

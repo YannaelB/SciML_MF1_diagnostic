@@ -6,7 +6,8 @@ al., in preparation).
 
 ## Authors :
 - Yannaël Bossard (Y.B): main author and scientific leader [conceptualization, methodology, software, validation, formal analysis, investigation, writing -- orignal draft -- reviewing & editing]
-- Axel Even (A.E): [validation, writing -- reviewing & editing]
+- Axel Even (A.E): [writing -- reviewing & editing]
+- Hugo Martin (H.M): [writing -- reviewing & editing]
 - Pr. Alain Destexhe (A.D): [project administration, funding acquisition, writing -- reviewing & editing]
 
 Contact: yannael.bossard@ens-paris-saclay.fr
@@ -18,10 +19,12 @@ Contact: yannael.bossard@ens-paris-saclay.fr
 
 A mean field of a spiking network can miss the network's dynamics for several reasons: the
 single-neuron response it uses may be miscalibrated, its equations may use the population
-state poorly, or the state may lack a variable. This repository lets a reader run the paper's
-results and controlled comparisons on a laptop. Six notebooks follow the argument of the paper,
-rebuild its four figures, write out the equations and let the reader inspect, repeat or retrain
-every retained fit. [`DATASETS.md`](DATASETS.md) describes every simulated dataset and how to
+state poorly, or the state may lack a variable. This repository lets a reader reproduces the
+paper's results, regenerate the data, and controlled comparisons on a laptop.
+Seven notebooks follow the argument of the paper,
+rebuild its five figures, write out the equations and let the reader inspect, repeat or retrain
+every retained fit with the principal models.
+[`DATASETS.md`](DATASETS.md) describes every simulated dataset and how to
 regenerate it; the [source guide](src/sciml_mf1/helper.md) maps the package `sciml_mf1`.
 
 The reference network is the "b10" circuit: 8,000 regular-spiking (RS) excitatory and 2,000
@@ -41,22 +44,12 @@ and results from previous notebooks [1,k-1] are known.
 |---|---|---|---|---:|
 | 1 | [`01_transfer_function_basics`](notebooks/01_transfer_function_basics.ipynb) | How is a transfer function measured, and where does it enter the mean field? | — | about 35 s |
 | 2 | [`02_cells_to_network`](notebooks/02_cells_to_network.ipynb) | Does a better cellular fit give a better network forecast? | Figure 1 | about 45 s |
-| 3 | [`03_recurrent_input_replay`](notebooks/03_recurrent_input_replay.ipynb) | Is the network's input Poisson, does the difference matter, what fails at zero adaptation, and what does conductance add on cells? | Figure 2 | 1.5-2 min |
+| 3 | [`03_recurrent_input_replay`](notebooks/03_recurrent_input_replay.ipynb) | Is the network's input Poisson, does the difference matter, development of three network-recurrent input statistics informed models (C, G, and J), what fails at zero adaptation, and what does conductance add on cells? | Figure 2 | 1.5-2 min |
 | 4 | [`04_network_fits`](notebooks/04_network_fits.ipynb) | What can be learned from b10 SNN trajectories? | Figure 3 | about 2.5 min |
 | 5 | [`05_physiological_transfer`](notebooks/05_physiological_transfer.ipynb) | What survives a change in physiology? | Figure 4 | 5-6 min |
 | 6 | [`06_learner_validation`](notebooks/06_learner_validation.ipynb) | How were the learners validated and chosen, and which errors remain? | — | 30-35 s |
-| 7 | [`07_coupled_node_transmission`](notebooks/07_coupled_node_transmission.ipynb) | Optional. Nine coupled copies of a model: how much of the response one and two links away could a reader predict from an isolated node? | — (supplementary figures S1, S2) | about 10 s |
+| 7 | [`07_coupled_node_transmission`](notebooks/07_coupled_node_transmission.ipynb) | Nine coupled copies of a model: how much of the response one and two links away could a reader predict from an isolated node? | Figure 5 (S2) and supplementary figures S1 | about 10 s |
 
-Notebook 07 is optional and stands outside the paper's four figures: nine copies of each
-frozen model on a 3 × 3 grid, linked by delayed excitatory projections and compared model
-against model. It has no spiking reference for the coupled grid.
-
-Notebooks 02 to 05 rebuild the paper's figures. Notebook 03 holds the input-law
-diagnostics, including the compensation at b_E = 0 (section 6), the conductance and
-drive-distance cell tests (section 7) and Figure 2 (section 8). Notebook 06 holds the
-learner validation: known-field recovery, convergence and learning curves, starts and
-alternative learners, numerical safeguards and the first milliseconds after a fast input
-change.
 
 Notebook 01 ends with an optional cell, switched off by default, that calibrates the
 network-informed transfer functions G and J from scratch on a small teaching budget: new
@@ -71,6 +64,19 @@ terminal (without `--full` it only prints the plan; `--workers`, `--seed`, `--gr
 budget demonstrates the published procedure. It is not expected to reproduce the fitted
 coefficients or the forecast accuracy of the paper, and its models are valid only for the
 circuit and the range of stationary states they were calibrated on.
+
+Notebooks 02 to 05 rebuild the paper's four first figures. Notebook 03 holds the input-law
+diagnostics, including the compensation at b_E = 0 (section 6), the conductance and
+drive-distance cell tests (section 7) and Figure 2 (section 8). Notebook 06 holds the
+learner validation: known-field recovery, convergence and learning curves, starts and
+alternative learners, numerical safeguards and the first milliseconds after a fast input
+change.
+Notebook 07 stands outside the paper's single mean-field study: nine copies of each
+frozen model on a 3 × 3 grid, linked by delayed excitatory projections and compared model
+against model. It produces figure 5 of the preprint. It has no spiking reference for the
+coupled grid (which was estimate to very expensive computational cost regarding the very
+low signal level at the opposite corner, hence requiring to average over large
+number of simulations).
 
 ## Setup
 
@@ -105,7 +111,7 @@ The notebooks read only the files shipped in `data/` and `results/checkpoints/`,
 network access or cluster, and write only to `results/figures/` and fresh
 `results/runs/<name>-<time>/` directories: a second Run All never changes a reference file.
 The Run All times above were measured on a Windows laptop from a fresh copy of the
-public files; all six take about 12 minutes together.
+public files; all seven take about 15 minutes together.
 
 Checks (about 1-2 minutes):
 
@@ -117,7 +123,25 @@ python -m ruff check . && python -m ruff format --check .
 The tests need pytest and, for the network tests (`tests/test_network.py` and one test of
 `tests/test_calibration.py`), Brian 2; without Brian 2 those tests are skipped.
 
-## What you can reproduce
+## Computing environments
+
+The code was developed and tested across three computing environments.
+
+| Environment | Operating system | Processor | CPU cores |
+|---|---|---|---:|
+| Laptop | Windows 11 | Intel Core Ultra 7 256V | 8 |
+| Workstation | Ubuntu 24.04 LTS | Intel Core i7-4770 | 4 (8 threads) |
+| Arrakis cluster | Linux | Dual AMD EPYC 7502 per node | 4 × 64 |
+
+All computations, including neural network training, were performed on CPUs.
+The cluster was used to parallelize large simulation and calibration campaigns.
+Selected reference simulations were reproduced identically across all three
+environments.
+
+All seven notebooks can be executed on a standard laptop using the bundled
+datasets, without requiring a GPU or access to a computing cluster.
+
+## What can be reproduced
 
 This companion grew out of MesoReduce, our exploratory repository for a larger
 project with several ongoing studies and publications. We assembled the code,
@@ -126,13 +150,25 @@ can find and reproduce the results easily. We ran the notebooks from a fresh
 copy to check that the public files reproduced our results. We invite readers
 to repeat that check and try the same approach for their own studies.
 
-Three paths, from minutes to days of computing, then the evidence that rests on saved records.
+We selected the data included here to make the main results reproducible
+on a laptop while keeping the repository lightweight. We provide the
+single-cell measurements, network training targets, fitted parameters,
+selected individual trials and per-case results needed to reconstruct
+the five figures and verify the main comparisons. The seven principal
+network datasets, comprising 16,848 simulations, can be regenerated
+from the supplied simulation code, configurations and random seeds.
+Some additional calibration and validation experiments are documented
+through their recorded measurements and results. The [dataset guide](DATASETS.md)
+describes which data are included, how to regenerate the network
+simulations and how to request additional records. The
+[retained claims](#retained-claims) table specifies the level of
+reproduction provided for each listed result.
 
 ### 1. Figures and scores from the bundled arrays
 
 | What | Command | Time |
 |---|---|---|
-| All four figures and every score of the notebooks | Run All in the six notebooks | about 12 minutes |
+| All five figures and every score of the notebooks | Run All in the seven notebooks | about 15 minutes |
 | The sealed comparison of Figure 3: losses 0.004122 (theta_1), 0.003878 (MF1-MLP-TF, mean of three seeds), 0.002672 (X1-MLP) and 0.002763 (theta_1 + offset), contrasts and intervals | `python recipes/network_rescore_d06.py` | seconds |
 | The physiological transfer of Figure 4: losses, coverage (strict C 166 of 672 cases, strict G 149 of 672, both continued 672 of 672) and changes from nominal | `python recipes/transfer_rescore.py --full` | seconds |
 | The frozen forecasts rerun on the transfer settings | `python recipes/transfer_forward_check.py --quick` (`--full`, `--full --cg`) | 1 min (15 min, 45 min) |
@@ -220,8 +256,8 @@ data/                 bundled reference data (immutable); data/README.md lists e
   cohorts/, network_fits/, cells/, figure_cases/, recurrent_inputs/, learners/,
   coupled_grid/ (the optional notebook 07)
 results/checkpoints/  frozen provider records and network weights (immutable)
-results/figures/      the four paper figures, rebuilt by the notebooks (SVG and PDF), and the
-                      two supplementary figures of notebook 07 (figS1, figS2)
+results/figures/      the five paper figures, rebuilt by the notebooks (SVG and PDF), and the
+                      two supplementary figure of notebook 07 (figS1, figS2)
 tests/                fast checks (python -m pytest)
 DATASETS.md           the simulated datasets and how to regenerate them
 CITATION.cff          how to cite this work
@@ -232,7 +268,7 @@ pyproject.toml, requirements-lock.txt   package metadata and the pinned environm
 Sizes of the public file set: about 28.7 MB in all, of which bundled data 21.8 MB
 (`data/cells` 0.3 MB, `data/figure_cases` 7.3 MB, `data/recurrent_inputs` 6.5 MB,
 `data/learners` 3.0 MB, `data/network_fits` 3.3 MB, `data/cohorts` 0.6 MB,
-`results/checkpoints` 0.9 MB), the six notebooks with their outputs 4.6 MB and the four
+`results/checkpoints` 0.9 MB), the six notebooks with their outputs 4.6 MB and the five
 figures (SVG and PDF) 1.6 MB. The optional notebook 07 adds about 4.0 MB to these sizes:
 `data/coupled_grid` 2.9 MB, the notebook with its outputs 0.5 MB, its two figures 0.5 MB and its
 code and tests 0.1 MB.
@@ -327,11 +363,6 @@ Scientific sources of the models:
 - Deterministic rheobase of the exponential integrate-and-fire neuron (the drive distance of
   notebook 03, section 7): Fourcaud-Trocmé et al. (2003), *J Neurosci* 23, 11628.
 - The TVBSim transfer-function pair is a coefficient pair of the laboratory's internal TVBSim
-  code (revision `90bb733`), calibrated within the team; it is used here as an external
-  context model only and has no separate publication.
+  code (revision `90bb733`), calibrated within the team (Hugo Martin); it is used here as 
+  an external context model only and has no separate publication.
 - Spiking simulator: Brian 2, Stimberg et al. (2019), *eLife* 8, e47314.
-
-Before release, all six notebooks were run twice, and the tests and Ruff checks once, from a
-fresh copy of exactly the public files (without the authors' maintenance tools), with the
-MesoReduce package blocked from import: the figures were byte-identical to the shipped ones and
-no reference file changed.
