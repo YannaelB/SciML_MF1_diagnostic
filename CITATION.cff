@@ -1,11 +1,22 @@
 cff-version: 1.2.0
 message: >-
   If you use this software or its data, please cite the article given under
-  preferred-citation.
+  preferred-citation. The archived reproduction package (a snapshot of this
+  repository and the extended data) has the Zenodo DOI given under identifiers.
 title: "SciML diagnosis of a first-order mean field: reproduction notebooks"
 type: software
 version: "0.1.0"
+# The MIT License covers the software, the notebook code and the software
+# documentation. The original data, frozen parameters, checkpoints and figures are
+# under CC BY 4.0.
 license: MIT
+repository-code: "https://github.com/YannaelB/SciML_MF1_diagnostic"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25465858"
+    description: >-
+      Archived reproduction package on Zenodo: snapshot of this repository
+      (companion_v0.1.0.zip) and extended data.
 authors:
   - given-names: Yannaël
     family-names: Bossard
@@ -15,11 +26,20 @@ authors:
     family-names: Martin
   - given-names: Alain
     family-names: Destexhe
+contact:
+  - given-names: Yannaël
+    family-names: Bossard
 preferred-citation:
   type: article
   title: "Diagnosing mean-field reductions of spiking networks with
     machine learning: from single-neuron fits to network forecasts"
-  status: in-preparation
+  status: preprint
+  year: 2026
+  url: "https://arxiv.org/abs/2612.33347"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.33347"
+      description: "arXiv preprint, primary class q-bio.NC"
   authors:
     - given-names: Yannaël
       family-names: Bossard

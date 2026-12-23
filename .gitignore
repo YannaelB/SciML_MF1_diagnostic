@@ -12,14 +12,15 @@ dist/
 # Regenerated outputs: every notebook or recipe run writes to a fresh directory here
 results/runs/
 
-# Local maintainer copy of the lab-archive extracts (not published; see DATASETS.md for
-# the data and how to regenerate or request them)
+# Local maintainer copies of the extended data and the Zenodo staging (archive/zenodo_v1/):
+# never committed; published as a separate deposit (see DATASETS.md for
+# the data, how to regenerate them and what the deposit holds)
 archive/
 
 # Maintainer material, kept on disk but not published for simplicity and readability:
 # the extraction and verification records of the lab-archive export (their essentials
 # are in data/README.md and DATASETS.md) and the maintainer tools, including the
-# percent-format notebook sources and their build / run helpers (tools/nb/). The six
+# percent-format notebook sources and their build / run helpers (tools/nb/). The seven
 # notebooks in notebooks/ are the published sources.
 /provenance/
 /tools/
