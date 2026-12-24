@@ -150,7 +150,6 @@ def run_shard(out: str, cond: str, graph: int) -> dict:
         "identity": identity(),
         "arrays_sha256": sha256(arrays_path),
         "wall_s": time.perf_counter() - clock,
-        "host": platform.node(),
         "versions": {"python": platform.python_version(), "numpy": np.__version__},
         "parent_package_imported": "mesoreduce" in sys.modules,
         "made": time.strftime("%Y-%m-%d %H:%M:%S %z"),

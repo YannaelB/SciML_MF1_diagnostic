@@ -27,7 +27,7 @@ def load(name):
 
 def test_known_flow_counts():
     kf = load("known_flow.json")
-    arr = kf["historical_gate"]["arrakis"]["arms"]
+    arr = kf["historical_gate"]["cluster"]["arms"]
     assert len(arr) == 5 and all(v["seeds_passed"] == 0 for v in arr.values())
     reh = kf["historical_gate"]["rehearsal"]["verdicts"]
     assert all(v["passed_seeds"] == 0 for v in reh.values())

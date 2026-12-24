@@ -1415,7 +1415,7 @@
   },
   "bank_mean_rule": "the bank mean is the mean over the eight starts of their chosen ends; a start without a chosen end is listed and enters the bank-mean contrast as missing (the verdict is then withheld and the subset named)",
   "comparators": {
-   "mf1erfc": "theta_1 (b10_arrakis_i06a_v1 erfc/published.json)",
+   "mf1erfc": "theta_1 (b10_cluster_i06a_v1 erfc/published.json)",
    "mlptf": ["main-mlptf-h16-1s-s141001", "main-mlptf-h16-1s-s141002", "main-mlptf-h16-1s-s141003"],
    "adjusted": "MF1-erfc + origin offset (protocol adjusted_comparator)",
    "witnesses": {

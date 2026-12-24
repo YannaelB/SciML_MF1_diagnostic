@@ -593,7 +593,7 @@
  },
  "lineage": {
   "fit": "erfc-main-zero",
-  "bundle": "b10_arrakis_i06a_v1",
+  "bundle": "b10_cluster_i06a_v1",
   "rule": "coefficients_V = base coefficients_V + correction_V (alpha and support unchanged); correction bounded to +-2 mV per coefficient"
  }
 }

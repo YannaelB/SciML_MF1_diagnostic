@@ -262,7 +262,7 @@ class QuadraticErfc:
 
 class TVBSimPair(QuadraticErfc):
     """The pinned default coefficient pair of the laboratory code TVBSim, read with b10 cells.
-    The coefficients of the FS cells comes from (Sacha et al., 2025) and the RS from an 
+    The coefficients of the FS cells comes from (Sacha et al., 2025) and the RS from an
     unpublished fit made by Hugo Martin.
 
     Same erfc form and moments, no rate prefactor (``alpha = 1``). The data its coefficients

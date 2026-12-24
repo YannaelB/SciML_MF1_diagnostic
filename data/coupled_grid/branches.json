@@ -64,7 +64,7 @@
     "results/checkpoints/network/theta1.json"
    ],
    "checkpoint_sha256": [
-    "65e666e6a93f525519bc3e454e3145861da150632b62d71d5b3dc51f037e76e5"
+    "40b213276cceecf04bb6f2a06bcc278e70582704442201c59d9dfb00e2b505db"
    ],
    "reads": "the 'base' record (the cellular quadratic) with zero correction",
    "lab_identity": {
@@ -175,7 +175,7 @@
     "results/checkpoints/network/theta1.json"
    ],
    "checkpoint_sha256": [
-    "65e666e6a93f525519bc3e454e3145861da150632b62d71d5b3dc51f037e76e5"
+    "40b213276cceecf04bb6f2a06bcc278e70582704442201c59d9dfb00e2b505db"
    ],
    "reads": "the 'base' record plus 'correction_V'",
    "lab_identity": {

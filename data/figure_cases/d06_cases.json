@@ -6,7 +6,6 @@
   "approval": {
    "approved_by": "Y.B",
    "date": "2026-11-25",
-   "note": "Codex recorded this scoped approval on Y.B.'s behalf under the explicit delegation of 2026-11-25, after checking the bound digest, exposed rehearsal and regression tests.",
    "record_digest": "839f4bc9fba6e555d78322363b7da6c8154ac8433db452b54a3313b5e1fdc5d4"
   },
   "label": "FINAL: the D06 v2 evaluation, executed once",

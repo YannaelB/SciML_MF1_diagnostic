@@ -1,0 +1,12 @@
+# Preserve consistent text files across operating systems
+* text=auto eol=lf
+
+# Preserve the line endings of the published SVG figures
+*.svg text eol=crlf
+
+# Preserve binary datasets and figures
+*.npz binary
+*.npy binary
+*.pdf binary
+*.png binary
+*.zip binary

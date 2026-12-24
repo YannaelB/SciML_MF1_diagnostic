@@ -3,7 +3,7 @@
     python recipes/network_fit_theta1.py --quick        (a few minutes, bundled data)
     python recipes/network_fit_theta1.py --full --yes   (hours; the bundled training cohort)
 
-The recorded recipe (bundle ``b10_arrakis_i06a_v1``, fit ``erfc-main-zero``; settings in
+The recorded recipe (bundle ``b10_cluster_i06a_v1``, fit ``erfc-main-zero``; settings in
 ``results/checkpoints/network/fit_records.json`` under ``theta1``):
 
 * parameters: a correction to the ten quadratic threshold coefficients of each cell type of

@@ -4405,8 +4405,7 @@
    },
    "route": "mlp",
    "route_label": "x1mlp",
-   "decided": "2026-11-22T04:04:04",
-   "slurm_job": "2178330"
+   "decided": "2026-11-22T04:04:04"
   }
  }
 }

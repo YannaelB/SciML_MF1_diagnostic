@@ -1,0 +1,342 @@
+{
+ "kind": "sciml_mf1.joint-calibration-data/1",
+ "what": "Measurements behind the original calibration of J (the joint generalized-moment response), extracted unchanged from the lab records. recipes/inputs_fit_joint.py refits J from these files; the frozen J of results/checkpoints/joint_response/frozen.json is its verification reference.",
+ "files": {
+  "controlled_cells.npz": {
+   "rows": "one per designed condition, in the order of the lab table (1,392)",
+   "id": "condition name: <anchor>-<family><level>",
+   "anchor": "operating point: a neuron state of a training network (RS-t* / FS-t*: training anchors, RS-v* / FS-v*: validation anchors) or a replay witness",
+   "cell_type": "RS or FS",
+   "anchor_role": "train, validation or replay",
+   "circuit": "adaptation value of the network the anchor comes from (b0 ... b100)",
+   "family": "A independent Poisson with intensities x level and weights / level; B zero-delay E-I pairs lowering the variance to level x the independent one; C paired / slowly modulated law of the anchor's network; D = C with renewal inhibition (the law of J); E replay of recorded recurrent trains",
+   "level": "m (family A), variance ratio r2 (family B), 1 otherwise",
+   "role": "fit, validation, holdout or replay (replay rows never enter a fit)",
+   "status": "simulated, or infeasible (pair rate above the recurrent rate: recorded, never clipped)",
+   "blocks": "independent blocks of 8 cells simulated for the condition",
+   "w_pa": "held adaptation current (pA)",
+   "lambda_e_hz, lambda_i_hz": "total E / I arrival intensity (Hz)",
+   "lambda_rec_e_hz, lambda_rec_i_hz": "recurrent part of the intensities (Hz)",
+   "q_e_S, q_i_S": "conductance increment of one E / I event in this condition (S)",
+   "pair_rate_hz": "rate of E-I pairs (Hz)",
+   "delay_s": "delay of the I event of a pair (s)",
+   "a_e": "depth of the slow modulation of the unpaired recurrent E arrivals",
+   "tau_c_s": "its correlation time (s)",
+   "ren_rate_hz, ren_dead_s, ren_shape": "renewal law of the unpaired recurrent I arrivals: rate of one stream (Hz), dead time (s), gamma shape (0, 0, 1: Poisson)",
+   "n": "simulated cell realisations (0 when not simulated)",
+   "duration_s": "measurement window of one realisation (s); 2 s were discarded before (replay rows: 1 s discarded, 3 s measured)",
+   "rate_hz, sd_hz, se_hz": "mean, standard deviation and standard error over the realisations of the firing rate (Hz)",
+   "zero_spike_cells": "realisations without a spike (-1 when not simulated)",
+   "realized_lambda_e_hz, realized_lambda_i_hz": "arrival rates actually generated (Hz)",
+   "passive_mean_V, linear_mean_V": "mean voltage of a passive conductance membrane and of its linearization on the same arrivals (first 4 cells of block 1; V); they decide the mean correction",
+   "lab_mu0_mV, lab_sigma_mV, lab_tau_V_ms, lab_mean_shift_mV": "generalized moments the lab code computed for the row (verification reference; the corrected mean is lab_mu0_mV + lab_mean_shift_mV)",
+   "replay_member": "source network of a replay row"
+  },
+  "cell_realisations.npz": {
+   "rows": "one per simulated cell (27,456), sorted by condition then block",
+   "condition": "row index in controlled_cells.npz",
+   "block": "block number (1 to 4; one random stream per block)",
+   "spikes": "spike count in the measurement window",
+   "spikes_first_half": "spike count in its first half"
+  },
+  "training_runs.npz": {
+   "axes": "run (40) x target population (E, I) x sampled neuron (128, the stratified panel of the graph)",
+   "run, graph, seed, case": "identity: name, graph seed, stochastic seed, background",
+   "b_pa": "RS spike-triggered adaptation increment of the network (pA)",
+   "u_e_hz, u_i_hz": "constant external source rates (Hz)",
+   "nu_e_hz, nu_i_hz, w_pa": "population rates (Hz) and mean adaptation (pA), averaged over the 5 ms bins of [6, 10) s",
+   "target_lam_rec_e_hz, target_lam_rec_i_hz": "recurrent E / I arrival rate of the neuron over [6, 10) s (Hz)",
+   "target_g0_S": "its mean total conductance (S)",
+   "target_d_e_V": "its excitatory driving force at the mean voltage (V)",
+   "target_cross_kernel_sum": "sum over lags of the E-I count covariance times the voltage kernel correlation R_ei (V^2 per unit driving forces)",
+   "target_centroid_ms": "centre of mass of the E-I count covariance over |lag| <= 5 ms",
+   "target_v_ee_V2, target_v_ee_poisson_V2": "voltage variance carried by the E arrivals, and that of a Poisson train of the same rate (V^2)",
+   "target_weight": "panel weight of the neuron (sums to 1 per run and population)",
+   "curve_lag_ticks": "lags 0 ... 250 of 0.1 ms",
+   "curve_ee_excess, curve_ii_excess": "panel-weighted covariance of the recurrent E / I arrival counts per 0.1 ms tick minus the Poisson shot, at those lags (counts^2)",
+   "quarter_spikes_E, quarter_spikes_I": "spike count of every neuron (8,000 E, 2,000 I) in the four 1 s quarters of [6, 10) s, shape (run, quarter, neuron)"
+  },
+  "renewal_curves.npz": {
+   "rows": "one per stationary training network and target population (320)",
+   "run, population, b_pa, graph": "identity",
+   "nu_i_hz": "presynaptic inhibitory rate: panel mean of the recurrent I arrival rate / 100 (Hz)",
+   "lambda_r_hz": "unpaired recurrent I arrival rate: panel mean of lam_rec_i - rho min(lam_rec_e, lam_rec_i), with rho from the frozen ADR0024 map at the run's state (Hz)",
+   "lag_ticks": "lags 5 ... 200 of 0.1 ms (0.5 to 20 ms)",
+   "ii_excess": "panel-weighted covariance of the recurrent I arrival counts per tick minus the Poisson shot (counts^2); the fitted curve is ii_excess / (lambda_r dt^2)"
+  }
+ },
+ "settings": {
+  "study": "moment_response_calibration_v1 (ADR0030), lab repository; the renewal law is inherited from joint_response_calibration_v1 (ADR0026), the map rule from tf_stationary_transfer_v1 (ADR0024)",
+  "counts": {
+   "cells": {
+    "designed_conditions": 1392,
+    "simulated_conditions": 1348,
+    "infeasible_conditions": 44,
+    "realisations": 27456,
+    "batch_files": 70,
+    "record_conditions_simulated": 1348,
+    "record_realizations": 27456,
+    "anchors": 120
+   },
+   "training_runs": {
+    "runs": 40,
+    "by_b": {
+     "b0": 8,
+     "b10": 8,
+     "b30": 8,
+     "b60": 8,
+     "b100": 8
+    },
+    "graphs": [
+     58,
+     59
+    ]
+   },
+   "renewal": {
+    "curves": 320,
+    "runs": 160,
+    "by_b": {
+     "b0": 64,
+     "b10": 64,
+     "b30": 64,
+     "b60": 64,
+     "b100": 64
+    },
+    "settings": {
+     "dead_time_pinned_s": 0.005,
+     "lags_ms": [
+      0.5,
+      20.0
+     ],
+     "bounds": {
+      "h": [
+       0.5,
+       4.0
+      ],
+      "k": [
+       0.25,
+       16.0
+      ],
+      "dead": [
+       0.005,
+       0.01
+      ]
+     },
+     "start": {
+      "h": 1.3,
+      "k": 2.0
+     },
+     "objective": "least squares of (y - y_model) / nu_I over lags and curves, curves weighted equally (scipy least_squares, trf)",
+     "normalization": "y(h) = ii_excess(h) / (lambda_R dt^2) per curve, lambda_R = panel-mean (lambda_rec_i - c), c = rho min(lambda_rec_e, lambda_rec_i) with rho from the frozen ADR0024 shared map at the member's state (nu_E = mean lambda_rec_e / 400, nu_I = mean lambda_rec_i / 100, lambda_e, W); model y = triangle-binned rho_ren(h dt) - r",
+     "refinement_rule": "adopted only if its leave-one-b-out held-out squared v_ii-ratio error is lower than the base family's by a resolved paired amount (> 2 SE, members as units); recorded either way"
+    }
+   }
+  },
+  "cells": {
+   "protocol": {
+    "dt_s": 0.0001,
+    "discard_s": 2.0,
+    "measure_s": 10.0
+   },
+   "kernel": "production make_adex_group held-W kernel (no dw / dt, no w += b, -W kept), heun 0.1 ms, cold start, counts added as Q n in the synapses slot of their tick; intrinsic neuron parameters never vary; the rate / weight probe changes the INPUT family (its actual Q is recorded per row), not the production circuit",
+   "anchors": {
+    "RS": {
+     "train": {
+      "b0": 12,
+      "b10": 9,
+      "b30": 9,
+      "b60": 9,
+      "b100": 9
+     },
+     "validation": {
+      "b0": 6,
+      "b10": 5,
+      "b30": 4,
+      "b60": 4,
+      "b100": 5
+     }
+    },
+    "FS": {
+     "train": {
+      "b0": 8,
+      "b10": 6,
+      "b30": 6,
+      "b60": 6,
+      "b100": 6
+     },
+     "validation": {
+      "b0": 4,
+      "b10": 3,
+      "b30": 3,
+      "b60": 3,
+      "b100": 3
+     }
+    },
+    "cloud": "the per-target (lambda_e / 400, lambda_i / 100, W) states of the 160 p 0.05 training members' panels (128 targets per member and population), per b",
+    "selection": "coordinate-only, before any cell result: per cell type and b, farthest-point selection in range-normalized (f_e, f_i, W) started at the state nearest the panel-weighted mean (training anchors), then a panel-weighted random draw without replacement from the remaining states with ML seed 869401 (+ 1 for FS) (validation anchors: nonidentical, typical coordinates for interpolation tests); each anchor keeps its member state for the realistic descriptors"
+   },
+   "families": {
+    "A_scaled": {
+     "m": [
+      0.75,
+      1.0,
+      1.25,
+      1.6,
+      2.0
+     ],
+     "rule": "independent Poisson arrivals with both intensities multiplied by m and both event weights divided by m: leading mean conductance and mu fixed, linear sigma scaled by 1 / sqrt(m), tau fixed; m = 1 is the native independent limit"
+    },
+    "B_pair0": {
+     "r2": [
+      0.8,
+      0.625,
+      0.5
+     ],
+     "rule": "native Q: a zero-delay paired E / I stream of intensity c = (1 - r2) var_P / |2 d_e d_i g_e g_i / (2 (tau + tau_m))| lowers the linear variance to r2 var_P at unchanged leading mu and tau (equal synaptic decay times); matched in (mu, sigma, tau) to A at m = 1 / r2; a condition with c above min(lambda_rec,e, lambda_rec,i) is recorded infeasible, never clipped; a controlled probe, not the network law"
+    },
+    "C_law1": "native Q: the paired / Cox law at the m40-o0 map descriptors of the anchor's member state, on the anchor's own rates (c = rho min(lambda_rec,e, lambda_rec,i))",
+    "D_law2": "C with the ADR0026 inhibitory renewal remainder (channel rate h nu_I of the member, its dead time and shape)",
+    "E_replay": "validation only, never a fit row: the replay witness bank's recorded recurrent trains plus fresh independent external arrivals at the member's external rate, held W = the target's own window mean (E targets also at the panel-mean W); 1 s discard + 3 s measurement inside the recorded 4 s window (the recorded window bounds this exception to the 2 s + 10 s protocol)"
+   },
+   "holdout": "validation anchors (every family) and, at the training anchors, m = 1.6 with its matched pair r2 = 0.625 are never fit rows",
+   "realizations": {
+    "block_cells": 8,
+    "blocks_default": 2,
+    "blocks_noisy": 4,
+    "noisy_subset": "every FS condition of families A and B (the matched-moment contrasts at the highest absolute rate noise), declared before any result",
+    "max_conditions": 1600,
+    "max_realizations": 51200
+   },
+   "task_compute_s": 708.5258705993183
+  },
+  "threshold_fit": {
+   "form": "the erfc template with the production ten-monomial quadratic threshold in the fixed normalization (V, S, T), alpha = 1 (ADR0026 precedent, parsimony control), rate-space MSE with the inherited finite ridge grid and threshold-only start; zero-spike conditions stay in the loss (no epsilon, no clipping); the original free-alpha C / G / th_nn records are unchanged",
+   "lambda_grid": [
+    0.0,
+    0.0001,
+    0.01
+   ],
+   "max_nfev": 4000,
+   "feature_frequency_nodes": 512,
+   "feature_frequency_nodes_origin": "module default of the lab code that computed the fit features (moment_response_spectra.NODES); the model evaluates J with 128 nodes",
+   "nested": {
+    "F1": "same-form independent native-Q control: the m = 1 rows of the training anchors",
+    "F2": "F1 rows plus the variance-axis probes whose three-moment target is compatible (collapse rule below); when the scaled-Q and native-Q probes are incompatible, F2 uses the native-Q probes (B) and the scaled-Q family is fitted separately as the labelled family-qualified F2s",
+    "F3": "the native-Q generalized-moment response on the realistic-law cells of the selected law (C for L1, D for L2), with the F1 rows and the compatible probes included; the other law's cells are a separate labelled control fit F3x"
+   },
+   "collapse_rule": "per cell type and matched level (m, r2 = 1 / m): the paired difference rate(A_m) - rate(B_r2) over anchors (anchors as units); a three-moment collapse failure is reported when |mean| > 2 SE at any level; the incompatible family is separated, never forced into one fit and never hidden in a pooled RMSE",
+   "collapse_levels": [
+    [
+     1.25,
+     0.8
+    ],
+    [
+     1.6,
+     0.625
+    ],
+    [
+     2.0,
+     0.5
+    ]
+   ],
+   "mean_correction": {
+    "condition": "only if the passive cells resolve the law-versus-independent difference of the mean shift (|mean| > 2 SE over training anchors) AND the 90th percentile over the selected law's training rows of |dF / dmu x shift difference| exceeds 0.30 Hz",
+    "rule": "one derived second-order passive mean mu2 = mu0 - [Cov(G_e, V_linear) + Cov(G_i, V_linear)] / G0 from the same spectra, validated on the passive cells and recalibrated consistently (every nested fit refitted with mu2); otherwise mu0 is retained and the measured limit recorded; an explicit approximation, not an exact AdEx mean"
+   },
+   "mean_correction_rate_effect_hz": 0.3,
+   "selection": "ridge by the cellular validation rows of the fit's own family; fits compared on rates, paired differences, family slopes and interpolation (held-out m = 1.6 / r2 = 0.625 and validation anchors) with sampling uncertainty; no coefficient is chosen to reproduce an SNN mean",
+   "cell_gate": "F3 passes when (a) its generalized moments equal the production moments at independence (numerical check) and its fit converged, (b) it has condition-level validation rows, and (c) on the validation anchors' rows of the selected law its squared error is lower than F1's by a resolved paired amount (mean > 2 SE, rows as units); any independent-law regression of F3 against F1 is reported beside; on failure the best cell-validated fit is used downstream as a labelled diagnostic and nothing is frozen"
+  },
+  "statistics_map": {
+   "structure": {
+    "rho": {
+     "order": "quadratic",
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ]
+    },
+    "a_e": {
+     "order": "quadratic",
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ]
+    }
+   },
+   "structure_origin": "selected in ADR0024 on its 160 stationary training networks (graph- and adaptation-held-out); inherited as a frozen declaration by the 40-network map of J, not selected again",
+   "uppers": {
+    "rho": 1.0,
+    "a_e": 0.95
+   },
+   "ridge_grid": [
+    0.0001,
+    0.01,
+    1.0
+   ],
+   "ridge_rule": "chosen inside each training fold by an inner grouped error (leave-one-graph-out when the fold holds two graphs, else leave-one-b-out), and for the final fit by the leave-one-graph-out error on all training members; standardization (weighted mean / SD) computed on the training fold only",
+   "family": "y = upper sigmoid(beta . phi(z)), z the fold-standardized features, phi constant / linear / quadratic, weighted least squares with the ridge on the non-intercept coefficients (SciPy trf; ADR0023 machinery)",
+   "points": "every stationary training member (64 existing + 96 new), weight 1 per member, rho at the represented delay and a_e projected at the represented tau_c of the selected timing law",
+   "timing_families": {
+    "delay": "constant",
+    "tau_c": "constant"
+   },
+   "timing_families_origin": "constant in the adaptation value, selected in ADR0024 against a linear law by leave-one-adaptation-out; inherited",
+   "slow_fit": {
+    "fit_ticks": 250,
+    "a_max": 0.95,
+    "tau_min_s": 0.0005,
+    "tau_max_s": 0.2
+   },
+   "max_lag_ms": 100.0,
+   "kernel_ms": 200.0,
+   "fast_lag_ms": 5.0,
+   "statistics_window_s": [
+    6.0,
+    10.0
+   ]
+  },
+  "dispersion": {
+   "rule": "per member and population the sampling-corrected squared CV of the per-neuron firing rates of the whole population: q = nu^2 + mean over the three pairings of half-window rate covariances across neurons (quarters as the split); the law CV_s^2 = a_s nu_E^c_s (the ADR0026 form) refitted on these 40 training members with leave-one-b-out validation; degree / rate associations (in-degree vs own rate, source rate vs out-projection) reported; a pooled voltage factor is never read as a CV",
+   "quarter_s": 1.0
+  },
+  "renewal": {
+   "dead_time_pinned_s": 0.005,
+   "lags_ms": [
+    0.5,
+    20.0
+   ],
+   "bounds": {
+    "h": [
+     0.5,
+     4.0
+    ],
+    "k": [
+     0.25,
+     16.0
+    ],
+    "dead": [
+     0.005,
+     0.01
+    ]
+   },
+   "start": {
+    "h": 1.3,
+    "k": 2.0
+   },
+   "objective": "least squares of (y - y_model) / nu_I over lags and curves, curves weighted equally (scipy least_squares, trf)",
+   "normalization": "y(h) = ii_excess(h) / (lambda_R dt^2) per curve, lambda_R = panel-mean (lambda_rec_i - c), c = rho min(lambda_rec_e, lambda_rec_i) with rho from the frozen ADR0024 shared map at the member's state (nu_E = mean lambda_rec_e / 400, nu_I = mean lambda_rec_i / 100, lambda_e, W); model y = triangle-binned rho_ren(h dt) - r",
+   "refinement_rule": "adopted only if its leave-one-b-out held-out squared v_ii-ratio error is lower than the base family's by a resolved paired amount (> 2 SE, members as units); recorded either way"
+  },
+  "distribution": {
+   "nodes_per_axis": 9,
+   "frequency_nodes": 128,
+   "inputs": "per target population the recurrent E and I arrival intensities of a target are independent Gaussian axes with mean K_s nu_s and variance p (1 - p) N_s q_s = K_s (1 - p) nu_s^2 (1 + CV_s^2) (fixed source rates independent of the incoming Bernoulli edges, the proper eligible-source count); external arrivals at their fixed expected in-degree; tensor Gauss-Hermite nodes, every node kept (no negative-intensity node is dropped or clipped: a node with a negative intensity makes the average undefined and is recorded)",
+   "w_allocation": "E targets: quasi-static, mean-preserving, nonnegative W_i = Wbar r_i / m with r_i = F(node inputs, W_i) solved at every node and m = E[r_i] (the monotone scalar closure has one root); at a stationary state with a = 0 this is the exact identity W_i = b tau_w r_i; away from stationarity it is a labelled approximation validated against the measured stationary joint distribution only; the full conditional feedback (mu, sigma and tau all follow W_i) is used; independent shuffling of W is an ablation; no class-W memory, no hidden state"
+  },
+  "data_access": "TF coefficients: controlled-cell spike-count targets only. Statistics laws (input law descriptors, the renewal predictor, the source-rate dispersion): arrival / spectral / distribution observations of training graphs 58 / 59 only; the presynaptic firing dispersion is NETWORK-DERIVED information ('no population-rate loss' is not 'SNN-free'). Measured target moments and replayed inputs are ORACLE diagnostics. No test SNN statistic, rate histogram, individual W, graph or future bin enters an autonomous forecast. Graphs 71-83 and every p 0.04 result are exposed development / stress data, never hold-outs. FIT20 variants and the C-anchor stay labelled output-fitted controls"
+ },
+ "extracted": "2026-12-20 10:43:48 +0100"
+}

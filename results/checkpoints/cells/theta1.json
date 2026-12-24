@@ -184,7 +184,6 @@
   "bound_V": 0.002,
   "coefficients_at_bound": 9,
   "training": "autonomous MF1 forecasts (strict RK4, 0.125 ms, T = 5 ms) of b10 SNN trial-mean trajectories; 288 futures of 24 training graphs",
-  "training_objective_final": 0.003786080791416065,
-  "host": "node04"
+  "training_objective_final": 0.003786080791416065
  }
 }

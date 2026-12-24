@@ -1,6 +1,6 @@
 # The bundled data
 
-Everything the notebooks and recipes read, in seven folders. All files are reference material:
+Everything the notebooks and recipes read, in eight folders. All files are reference material:
 nothing in the repository writes here (new results go to `results/runs/`). Units: rates in Hz,
 the adaptation W in pA, times in seconds unless stated; network trajectories are on 5 ms bins
 with the channels (nu_E, nu_I, W). How the simulations behind these files were made, and how to
@@ -8,9 +8,19 @@ regenerate them, is in [`DATASETS.md`](../DATASETS.md). The frozen models are in
 `results/checkpoints/` (one JSON record per model; `joint_response/frozen.json` holds the
 candidate, statistics map and declared domain of J).
 
-Every file was extracted from the retained, hash-checked study records of the MesoReduce
+Every file was extracted from the retained, hash-checked study records of the ongoing MesoReduce
 project; the notebooks recompute the numbers they show from these files and compare them with
-the recorded values.
+the recorded values. A few JSON records are edited copies (e.g., changing the names which
+were sometimes non-readable (or private) for external readers).
+Their numbers, seeds and digests are unchanged.
+In `coupled_grid/branches.json`, a SHA-256 under `lab_identity` is the digest of
+the original laboratory record and `checkpoint_sha256` the digest of the checkpoint file of
+this repository; the two differ for one edited copy
+(`results/checkpoints/cells/theta1_fit_erfc-main-zero.json`).
+
+Licence: these data, the frozen parameters and checkpoints of `results/checkpoints/` and the
+figures are under CC BY 4.0 ([`LICENSE-DATA`](../LICENSE-DATA)); the software is under the
+MIT License.
 
 ## `cohorts/`: who was simulated
 
@@ -31,14 +41,14 @@ trials and every seed. Format and contents: [`DATASETS.md`](../DATASETS.md#the-c
 
 | File | Contents | Used by |
 |---|---|---|
-| `training_panel.npz` | for the 288 training futures (rows in the order of `cohorts/training.json`): `trial_mean` (288 x 800 x 3, mean of 16 trials), `start_1s` and `start_20ms` (past-only starts), `graph`, `history` | `recipes/network_fit_*.py --full` |
+| `training_panel.npz` | for the 288 training futures (rows in the order of `cohorts/training.json`): `trial_mean` (288 x 800 x 3, mean of 16 trials), `start_1s` and `start_20ms` (past-only starts), `graph`, `history`. The 4,608 single runs behind it are in the extended data (`network_fits/training_trials.npz`), from which `recipes/archive_recompute_scores.py` rebuilds these arrays | `recipes/network_fit_*.py --full` |
 | `development_panel.npz` | the same for the 48 development futures | `recipes/network_fit_mlptf.py`, `network_fit_x1mlp.py --full` |
 
 ## `cells/`: isolated cells (notebook 02)
 
 | File | Contents |
 |---|---|
-| `cell_rows.csv` | the 2,297 isolated-cell conditions: cell type, role (train, development, final), stratum, input rates f_e and f_i (Hz per afferent), held W, mean firing rate with its SD and SE over 64 cells |
+| `cell_rows.csv` | the 2,297 isolated-cell conditions: cell type, role (train, development, final), stratum, input rates f_e and f_i (Hz per afferent), held W, mean firing rate with its SD and SE over the `n_cells` simulated cells (128, or 256 for 24 conditions: two pooled batches) |
 | `fit_settings.json` | the recorded settings of the cellular fits (losses, weights, regularization grids, starts, MLP grid, optimizer, selection rules, seeds) and the cell simulation protocol |
 | `retained_fit_summary.json` | what the retained cellular fits recorded (objectives, coefficients, MLP grid results, held-out errors), to compare with a refit |
 
@@ -66,7 +76,7 @@ trials and every seed. Format and contents: [`DATASETS.md`](../DATASETS.md#the-c
 | `replay_probes_b10.npz`, `replay_ledger_record.json` | matched replay of the replay parents: late firing rates of 64 RS and 64 FS targets under recorded and Poisson input; the recorded group means |
 | `replay_witness_b10.npz` | exact-replay witnesses: two targets per population, their network state and spikes over the first 0.2 s |
 | `generator_reference.json`, `generator_member_reference.npz`, `.json`, `generator_replay_parent_reference.npz`, `generator_event_example.npz`, `.json` | references of the network generator: one sealed run (all its arrays and digests), the sixteen replay parents (spike counts, late means, sampled targets) and a short event example; read by `recipes/network_simulate_member.py` and `network_regenerate_events.py` |
-| `controlled_cells.npz` | isolated-cell conditions of the C and G response fits: input-law descriptors (pair rate, regularity, delays) and the measured rates |
+| `controlled_cells.npz` | the 2,297 isolated-cell conditions of the C and G response fits (916 reused independent-input conditions and 1,381 under a generated input law): rates f_e and f_i, held W, the law (recurrent rates, pair rate `c`, pair delay, modulation depth `a_e` and correlation time), measured rate and SE over `n_cells` cells (64, 128 or 256), role, stratum and origin |
 | `response_fit_record.json` | recorded scores and settings of the C and G response fits |
 | `statistics_map_points_b10.npz`, `statistics_map_record.json` | training points and recorded fits of the statistics map |
 | `cg_forecasts_nb03.npz` | the C and G forecasts of section 4, made with this package (their graph-111 evoked runs are the C and G curves of Figure 2) |
@@ -76,7 +86,22 @@ trials and every seed. Format and contents: [`DATASETS.md`](../DATASETS.md#the-c
 | `joint_response_lab_points.json` | values of the laboratory's implementation of J, given each transfer setting's cells, at the 168 observed late states of the transfer cohort and at states on both sides of declared bounds: the independent reference of `sciml_mf1.joint_response` (tests, notebook 05) |
 | `joint_candidate_b100_w.npz`, `joint_candidate_record.json` | the joint response on six b100 cohorts: W trials and forecasts, and the recorded development gates |
 | `b0_consistency_record.json`, `b0_common_cells.json`, `b0_open_loop_parents.json`, `b0_replay_ledger.json`, `b0_forecast_late_bias.json` | the b_E = 0 study (section 6): consistency matrix, common cell conditions, parent states with open-loop residuals, the exact-replay ledger and the forecast biases |
+| `g2_ablation_record.json`, `g2_ablation_support.npz` | the fixed-coefficient ablation of section 6.1, made executable (`recipes/inputs_ablation.py`): the fixed records of the G2 candidate (cell responses, statistics map, renewal and dispersion laws, 7 nodes per axis), the drive and the 16 observed states without adaptation; and the calibration-support points its support flags are computed from. The retained evaluations it is compared with are in `b0_open_loop_parents.json` |
 | `conductance_matched_moments.json`, `conductance_renewal_cells.json`, `drive_renewal_cells.json` | the conductance and drive-distance cell tests (section 7) |
+
+## `joint_calibration/`: the measurements J was calibrated on (`recipes/inputs_fit_joint.py`)
+
+| File | Content |
+|---|---|
+| `record.json` | what every array is (unit, shape, order), the counts and the declared settings of the original calibration |
+| `training_runs.npz` | the 40 stationary training networks (graphs 58 and 59; b_E = 0, 10, 30, 60, 100 pA): state and input of each run; for 128 sampled neurons per population the recurrent arrival rates, mean conductance, E-I covariance summaries and E-arrival voltage variance; panel-weighted lag curves of the arrival counts; the spike count of every neuron in four 1 s quarters |
+| `renewal_curves.npz` | 320 lag curves (0.5 to 20 ms) of the recurrent inhibitory arrival counts beyond Poisson (160 stationary networks, two target populations), with the rates that normalize them |
+| `controlled_cells.npz` | one row per designed condition of isolated cells at held adaptation (1,392; 1,348 simulated): cell type, operating point, family and level of the input law, role, the law's parameters, number of cells, rate, SD and SE, and the moments the original code computed (reference) |
+| `cell_realisations.npz` | the spike count of each of the 27,456 simulated cells (condition, block, count in the measurement window and in its first half) |
+| `lab_reference.json` | values the original code computed from the same measurements (per-run descriptors, dispersion rows, the two renewal fits with their costs, the decisions of the cell fits). A verification reference: no fit reads it |
+
+[`DATASETS.md`](../DATASETS.md#calibration-data-of-j-datajoint_calibration) gives the
+composition by family and what the published fit uses.
 
 ## `learners/`: the learner validation (notebook 06)
 
@@ -91,7 +116,7 @@ trials and every seed. Format and contents: [`DATASETS.md`](../DATASETS.md#the-c
 | `safeguards.json` | step halving, constant-drive roots and 20 s rollouts, refused stage ends, pulse responses |
 | `fast_transients.json`, `fast_transients.npz` | the first milliseconds after the share probes: starts, drive and SNN means; the priming panel and the conductance controls |
 
-## `coupled_grid/`: nine coupled mean-field nodes (notebook 07, optional)
+## `coupled_grid/`: nine coupled mean-field nodes (notebook 07, Figure 5)
 
 Mean-field runs of the frozen models; no network was simulated for these files.
 

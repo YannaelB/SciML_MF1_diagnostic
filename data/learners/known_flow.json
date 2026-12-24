@@ -172,8 +172,8 @@
     }
    }
   },
-  "arrakis": {
-   "study": "b10_arrakis_i06a_v1 (2026-11-21)",
+  "cluster": {
+   "study": "b10_cluster_i06a_v1 (2026-11-21)",
    "gate": "unchanged: per trajectory 0.02 / 0.10 Hz and 1 pA RMSE at 20 / 50 / 100 ms (trajectory start, every onset anchor, 16 even starts) and over 4 s, finite and admissible; own roots solved and locally stable wherever the teacher root is stable at the 8 rehearsal constant drives; response family: static G against teacher F at every 10th edge within the E / I tolerances, with the time-since-change breakdown; a family and architecture recovers with at least 2 of 3 seeds; exact starts are the verdict, past-proxy starts are reported beside them",
    "rule": "per family and architecture, the completed screening fit of lowest development score; where that recipe needs teacher values (direct supervision) and a recipe that uses observed states only reached a development score below 1, that recipe is frozen as a second arm of the same learner; every arm is refitted with ML seeds 141002 and 141003 and evaluated with the unchanged gate on the confirmation panel; an arm recovers with at least 2 of 3 seeds; no arm is added or changed after the panel is drawn",
    "declared": "2026-11-21 04:51, before the confirmation panel was drawn; the screening fits completed at this time (ML seed 141001, development panel only) are the basis",
@@ -559,7 +559,7 @@
     }
    },
    "historical_gate_on_the_control_fits": {
-    "rule": "the unchanged recovery gate of the Arrakis study (b10arr_recover.gate) on a panel of new supported start-history combinations drawn for this check; exact starts; the stored historical verdicts are not changed",
+    "rule": "the unchanged recovery gate of the cluster study (b10arr_recover.gate) on a panel of new supported start-history combinations drawn for this check; exact starts; the stored historical verdicts are not changed",
     "panel": {
      "ml_seed": 141500,
      "name": "g04_fresh",

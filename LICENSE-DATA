@@ -1,0 +1,42 @@
+Data, frozen parameters, checkpoints and figures of SciML_MF1_diagnostic
+
+Copyright (c) 2026 The SciML_MF1_diagnostic contributors
+
+SPDX-License-Identifier: CC-BY-4.0
+
+The original data, frozen model parameters, checkpoints and figures of this work are
+licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+    Summary:     https://creativecommons.org/licenses/by/4.0/
+    Legal code:  https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may copy, redistribute and adapt this material for any purpose, provided that you give
+appropriate credit, provide a link to the licence and indicate if changes were made. The
+legal code at the address above is the licence; this notice summarizes it and does not
+replace it.
+
+
+What this notice covers
+
+  data/                 the bundled reference data
+  results/checkpoints/  the frozen model parameters and network weights
+  results/figures/      the figures (SVG and PDF), and the figures stored as outputs in
+                        the notebooks
+  the extended data     the three archives deposited with this work
+                        (network_observations_and_forecasts,
+                        calibration_and_mechanistic_experiments, learner_validation)
+
+
+What it does not cover
+
+The software of this repository (src/, recipes/, tests/ and the code of the notebooks) and
+the software documentation are under the MIT License: see the file LICENSE.
+
+Material that comes from other sources keeps its attribution. The README, section "Data
+provenance and attribution", names the scientific sources of the models and the origin of
+the TVBSim transfer-function coefficients.
+
+
+How to give credit
+
+Cite the article named in CITATION.cff and in the README, section "How to cite".

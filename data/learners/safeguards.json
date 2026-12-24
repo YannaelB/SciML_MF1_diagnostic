@@ -1356,7 +1356,7 @@
   }
  },
  "pulses_E": {
-  "rule": "the proposed D06 quantities of the Arrakis study (b10arr_metrics) on the development futures: pulse waveform error, amplitude and signed half-rise latency (latency scored only where the SNN latency is eligible), stationary bias with its whole-trial standard error, oscillatory gain and lag with whole-trial bootstrap SDs; valid forecasts only",
+  "rule": "the proposed D06 quantities of the cluster study (b10arr_metrics) on the development futures: pulse waveform error, amplitude and signed half-rise latency (latency scored only where the SNN latency is eligible), stationary bias with its whole-trial standard error, oscillatory gain and lag with whole-trial bootstrap SDs; valid forecasts only",
   "rows": [
    {
     "graph": 107,

@@ -5,6 +5,9 @@ simulations"): 8,000 regular-spiking (RS) excitatory and 2,000 fast-spiking (FS)
 adaptive exponential integrate-and-fire neurons (Brette and Gerstner, 2005), directed Bernoulli
 connectivity p = 0.05, conductance-based exponential synapses, and RS spike-triggered
 adaptation b_E = 10 pA ("b10"). Everything here is in SI units.
+These are default parameters, we did not optimize/tune them for any particular purpose.
+Our goal is to provide a simple, reproducible and realistic network for testing mean-field models,
+therefore we simply used the fedault network of (Sacha et al., 2025).
 
 The physiological-transfer study changes exactly one value at a time (``b_E``, ``tau_e`` or
 ``tau_i``); :func:`b10` takes those three as arguments and leaves every other value fixed.

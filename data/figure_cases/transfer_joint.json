@@ -3210,22 +3210,15 @@
    "max": 381.1036196015775,
    "sum": 28767.381926119328
   },
-  "hosts": [
-   "node01",
-   "node02"
-  ],
   "versions": {
    "python": "3.11.15",
    "numpy": "2.3.5"
   },
   "parent_package_imported": false,
   "cluster": {
-   "cluster": "Arrakis (Slurm 23.02.6, partition workq, nodes of 64 cores, 2 x EPYC 7502)",
-   "job_directory": "~/sciml_mf1_joint (separate from every other campaign)",
-   "authorized_cap": "at most 2 nodes and 128 CPUs across simultaneous jobs",
-   "submission": "sbatch --array=0-167%120 (1 CPU, 2 GB per task, --exclude=node03,node04): at most 120 CPUs on node01 and node02",
+   "cluster": "institutional computing cluster (nodes of 64 cores, 2 x EPYC 7502)",
+   "resources": "one job array of 168 tasks, at most 120 running at once (1 CPU, 2 GB per task), on two nodes",
    "smoke_job": {
-    "job_id": 2182072,
     "array": "0,60,108,120",
     "tasks": 4,
     "states": [
@@ -3243,9 +3236,9 @@
      "sum": 871
     },
     "cpu_hours": 0.24,
-    "tasks_per_node": {
-     "node01": 4
-    },
+    "tasks_per_node": [
+     4
+    ],
     "cpus_per_task": [
      "1"
     ],
@@ -3254,7 +3247,6 @@
     ]
    },
    "full_job": {
-    "job_id": 2182076,
     "array": "0-167%120",
     "tasks": 168,
     "states": [
@@ -3272,10 +3264,10 @@
      "sum": 28299
     },
     "cpu_hours": 7.86,
-    "tasks_per_node": {
-     "node01": 89,
-     "node02": 79
-    },
+    "tasks_per_node": [
+     89,
+     79
+    ],
     "cpus_per_task": [
      "1"
     ],

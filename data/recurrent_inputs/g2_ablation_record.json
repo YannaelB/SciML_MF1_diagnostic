@@ -1,0 +1,623 @@
+{
+ "study": "fs_response_input_law_v1 (ADR0027), factorial stage; the G2 fit, its supports, the renewal predictor and the dispersion law are the unchanged records of joint_response_calibration_v1 (ADR0026)",
+ "candidate": "G2",
+ "what": "Everything the fixed-coefficient ablation of the G2 joint response holds fixed, and the 16 network states it is evaluated at. No model output is stored here.",
+ "transfer_functions": {
+  "RS": {
+   "cell_type": "RS",
+   "family": "erfc / production quadratic threshold in (V, S, T) / alpha fixed at 1",
+   "moments": "generalized moments with the renewal remainder",
+   "coefficient_names": [
+    "1",
+    "V",
+    "S",
+    "T",
+    "V^2",
+    "S^2",
+    "T^2",
+    "V*S",
+    "V*T",
+    "S*T"
+   ],
+   "coefficients_V": [
+    -0.049370901105372504,
+    0.001920716633293223,
+    -0.00027924584003608725,
+    -0.005509526058684361,
+    0.0006462455729032054,
+    0.0030321561835430083,
+    0.001699975853608481,
+    0.00023199962236512942,
+    0.0031626934774727977,
+    -0.0029365935591921413
+   ],
+   "alpha": 1.0,
+   "ridge_lambda": 0.0001,
+   "training": {
+    "rows": 1111,
+    "rmse_hz": 0.8289606739235083,
+    "median_abs_residual_over_se": 2.030382034427618
+   },
+   "content_sha256": "ca628a42d9d79eaaaf796502ed26227dda29e12313c2b8e79f854086ada3aa68"
+  },
+  "FS": {
+   "cell_type": "FS",
+   "family": "erfc / production quadratic threshold in (V, S, T) / alpha fixed at 1",
+   "moments": "generalized moments with the renewal remainder",
+   "coefficient_names": [
+    "1",
+    "V",
+    "S",
+    "T",
+    "V^2",
+    "S^2",
+    "T^2",
+    "V*S",
+    "V*T",
+    "S*T"
+   ],
+   "coefficients_V": [
+    -0.05074014645657911,
+    0.00176493778069672,
+    0.0015949873726229546,
+    0.0006668479868924064,
+    0.0005414359735140247,
+    -0.004403228355375685,
+    -0.003294235603410237,
+    -0.0023649311477401476,
+    0.0013469375891404798,
+    0.006993428696969931
+   ],
+   "alpha": 1.0,
+   "ridge_lambda": 0.0001,
+   "training": {
+    "rows": 604,
+    "rmse_hz": 1.766749637897317,
+    "median_abs_residual_over_se": 3.095120787413495
+   },
+   "content_sha256": "1136c8acac0d0b653d6fe91d83387f5363bf96203c63f9c9d10b2b81b0afa714"
+  }
+ },
+ "renewal_predictor": {
+  "h": 1.5417834970110362,
+  "k": 0.9992954820408798,
+  "dead_time_s": 0.007809363717066159,
+  "support": {
+   "nu_I_hz": [
+    5.390349765625001,
+    36.33507609375
+   ],
+   "r_dead": [
+    0.06490168756496612,
+    0.4374869644497738
+   ]
+  },
+  "definition": "the unpaired recurrent inhibitory arrivals are a superposition of renewal trains of rate h nu_I each, with gamma intervals of shape k after a dead time; support: training range of nu_I (Hz) and of rate x dead time"
+ },
+ "dispersion": {
+  "kind": "power_nu_E",
+  "E": {
+   "a": 0.08739682183399283,
+   "c": 1.3772378481625087
+  },
+  "I": {
+   "a": 0.32502508517620643,
+   "c": 0.391796140744548
+  },
+  "support_nu_E_hz": [
+   1.0877857421875,
+   9.866146298828125
+  ],
+  "definition": "CV_s^2 = a_s nu_E^c_s: squared coefficient of variation of the presynaptic rates of source s; support: training range of nu_E (Hz)"
+ },
+ "quadrature": {
+  "nodes_per_axis": 7,
+  "definition": "tensor Gauss-Hermite grid over the total excitatory and inhibitory arrival intensities of one target"
+ },
+ "statistics_maps": {
+  "E": {
+   "version": "tf-stationary-shared-map-1",
+   "circuit": "shared@b0",
+   "population": "E",
+   "standardization": {
+    "mean": {
+     "nu_E": 4.176017968750001,
+     "nu_I": 17.708243749999998,
+     "q_rec": 0.5094267688093882
+    },
+    "scale": {
+     "nu_E": 2.390930214729391,
+     "nu_I": 7.878218485770196,
+     "q_rec": 0.15320541569230123
+    }
+   },
+   "outputs": {
+    "rho": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.697336949282835,
+      -0.03505041113292296,
+      -0.4718884778258718,
+      0.5032201511181287,
+      0.12540652167159236,
+      -0.03342762469514392,
+      -0.06310967587717928,
+      0.07308337650447762,
+      -0.2662391894184194,
+      0.02748859032039338
+     ],
+     "upper": 1.0,
+     "link": "upper * sigmoid"
+    },
+    "a_e": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.653073448440697,
+      -0.47783995370805715,
+      -0.6944090503297807,
+      0.2868060480898547,
+      -0.04358607217716289,
+      -0.10961968197206619,
+      0.16342846239648956,
+      0.293954612915978,
+      -0.359737336386123,
+      -0.08902066099630472
+     ],
+     "upper": 0.95,
+     "link": "upper * sigmoid"
+    }
+   },
+   "support_box": {
+    "nu_E": [
+     1.0874374999999998,
+     9.785374999999998
+    ],
+    "nu_I": [
+     5.4385,
+     35.935375
+    ],
+    "q_rec": [
+     0.24910361744332296,
+     0.8221326297690688
+    ]
+   },
+   "delay_ticks": 10,
+   "delay_status": "resolved_positive",
+   "tau_c_s": 0.0030205328644021356,
+   "rho_definition": "c = rho min(400 nu_E, 100 nu_I) (own recurrent arrivals)",
+   "q_rec_definition": "nu_E / (nu_E + u_E) (recurrent fraction of E arrivals)",
+   "b_pA": 0.0,
+   "timing_law": "b-free (no b input anywhere)"
+  },
+  "I": {
+   "version": "tf-stationary-shared-map-1",
+   "circuit": "shared@b0",
+   "population": "I",
+   "standardization": {
+    "mean": {
+     "nu_E": 4.176017968750001,
+     "nu_I": 17.708243749999998,
+     "q_rec": 0.5094267688093882
+    },
+    "scale": {
+     "nu_E": 2.390930214729391,
+     "nu_I": 7.878218485770196,
+     "q_rec": 0.15320541569230123
+    }
+   },
+   "outputs": {
+    "rho": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.722916407575584,
+      -0.0456080392779991,
+      -0.4785831405236169,
+      0.48608418267928977,
+      0.13534676379816316,
+      -0.027833698423297484,
+      -0.06893366822997044,
+      0.0656556420294967,
+      -0.26725397451286464,
+      0.03232432238013176
+     ],
+     "upper": 1.0,
+     "link": "upper * sigmoid"
+    },
+    "a_e": {
+     "features": [
+      "nu_E",
+      "nu_I",
+      "q_rec"
+     ],
+     "order": "quadratic",
+     "beta": [
+      -1.6674965343300452,
+      -0.4811177074237631,
+      -0.7089453333788049,
+      0.2790543842486263,
+      -0.027877954406586546,
+      -0.11313129405894133,
+      0.17182507796108581,
+      0.28660247561716723,
+      -0.3799234591207913,
+      -0.0913456009031772
+     ],
+     "upper": 0.95,
+     "link": "upper * sigmoid"
+    }
+   },
+   "support_box": {
+    "nu_E": [
+     1.0874374999999998,
+     9.785374999999998
+    ],
+    "nu_I": [
+     5.4385,
+     35.935375
+    ],
+    "q_rec": [
+     0.24910361744332296,
+     0.8221326297690688
+    ]
+   },
+   "delay_ticks": 0,
+   "delay_status": "unidentified",
+   "tau_c_s": 0.0029710867219636078,
+   "rho_definition": "c = rho min(400 nu_E, 100 nu_I) (own recurrent arrivals)",
+   "q_rec_definition": "nu_E / (nu_E + u_E) (recurrent fraction of E arrivals)",
+   "b_pA": 0.0,
+   "timing_law": "b-free (no b input anywhere)"
+  }
+ },
+ "supports": {
+  "RS": {
+   "cell_type": "RS",
+   "coordinates": [
+    "f_e",
+    "f_i",
+    "w_pa",
+    "kappa",
+    "delay_ms",
+    "a_e",
+    "log2_tau_c",
+    "reg_i"
+   ],
+   "scales": [
+    0.25,
+    0.75,
+    40.0,
+    0.07,
+    2.0,
+    0.1,
+    1.0,
+    0.2611083228655349
+   ],
+   "bounds": [
+    [
+     1.5953644525328743,
+     17.320733142325835
+    ],
+    [
+     0.22123308587753443,
+     43.42647885314548
+    ],
+    [
+     0.0,
+     144.7347081819853
+    ],
+    [
+     0.0,
+     0.45378093640401795
+    ],
+    [
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.8563030596957705
+    ],
+    [
+     0.12099569117607431,
+     3.3538074222810685
+    ],
+    [
+     0.0,
+     0.6113308312405357
+    ]
+   ],
+   "radius": 6.0,
+   "min_neighbours": 2,
+   "moment_box": {
+    "mu_mV": [
+     -64.30370404118638,
+     -24.702119323409967
+    ],
+    "sigma_mV": [
+     2.2961293528140905,
+     5.206509059153065
+    ],
+    "tau_V_ms": [
+     5.246887661107966,
+     18.135911044597155
+    ]
+   },
+   "points": {
+    "file": "g2_ablation_support.npz",
+    "array": "RS",
+    "shape": [
+     1111,
+     8
+    ]
+   },
+   "rule": "ADR0023 support rule on the SupportV2 coordinates plus reg_i (scaled by the law_fit regularity scale): inside = applicable coordinates within the training bounds AND >= min_neighbours training conditions within radius AND the kind's moments in the training moment box",
+   "content_sha256": "c82a2e2c6b4898300ca098fbf62c31be2e03e83d22d69497c1e79e5439a9262e"
+  },
+  "FS": {
+   "cell_type": "FS",
+   "coordinates": [
+    "f_e",
+    "f_i",
+    "kappa",
+    "delay_ms",
+    "a_e",
+    "log2_tau_c",
+    "reg_i"
+   ],
+   "scales": [
+    0.075,
+    0.2,
+    0.07,
+    2.0,
+    0.1,
+    1.0,
+    0.18614630460241585
+   ],
+   "bounds": [
+    [
+     1.5421643453920608,
+     17.978672997904447
+    ],
+    [
+     0.4222481556312799,
+     39.34386669239503
+    ],
+    [
+     0.0,
+     0.45633386110110236
+    ],
+    [
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.7717071481425387
+    ],
+    [
+     0.05478157992852672,
+     3.4647258064716904
+    ],
+    [
+     0.0,
+     0.6043732847858436
+    ]
+   ],
+   "radius": 6.0,
+   "min_neighbours": 2,
+   "moment_box": {
+    "mu_mV": [
+     -64.61538461538461,
+     -28.54320295910995
+    ],
+    "sigma_mV": [
+     2.4091081487884454,
+     5.7384511158887666
+    ],
+    "tau_V_ms": [
+     5.282185393121662,
+     17.746658956844175
+    ]
+   },
+   "points": {
+    "file": "g2_ablation_support.npz",
+    "array": "FS",
+    "shape": [
+     604,
+     7
+    ]
+   },
+   "rule": "ADR0023 support rule on the SupportV2 coordinates plus reg_i (scaled by the law_fit regularity scale): inside = applicable coordinates within the training bounds AND >= min_neighbours training conditions within radius AND the kind's moments in the training moment box",
+   "content_sha256": "2f92194dbceff2eafd2b1a033f5ca5ade8d9d91a2e6ea8fdeaefe104698d02ce"
+  }
+ },
+ "mass_tolerance": 0.01,
+ "input_u_hz": [
+  2.5,
+  0.0
+ ],
+ "states": [
+  {
+   "key": "parent/b0p-b0-g73-s730300-constant",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730300-constant",
+   "nu_E": 7.36675,
+   "nu_I": 21.6175,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g73-s730301-constant",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730301-constant",
+   "nu_E": 7.519,
+   "nu_I": 21.8895,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g73-s730302-constant",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730302-constant",
+   "nu_E": 7.527,
+   "nu_I": 21.912,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g73-s730303-constant",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730303-constant",
+   "nu_E": 7.493375,
+   "nu_I": 21.8525,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g73-s730304-constant",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730304-constant",
+   "nu_E": 7.498,
+   "nu_I": 21.86,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g73-s730305-constant",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730305-constant",
+   "nu_E": 7.51525,
+   "nu_I": 21.883,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g73-s730306-constant",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730306-constant",
+   "nu_E": 7.555375,
+   "nu_I": 21.9775,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g73-s730307-constant",
+   "graph": 73,
+   "member": "b0p-b0-g73-s730307-constant",
+   "nu_E": 7.520125,
+   "nu_I": 21.901,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g74-s730300-constant",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730300-constant",
+   "nu_E": 7.18375,
+   "nu_I": 21.3165,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g74-s730301-constant",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730301-constant",
+   "nu_E": 7.24475,
+   "nu_I": 21.426,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g74-s730302-constant",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730302-constant",
+   "nu_E": 7.170375,
+   "nu_I": 21.299,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g74-s730303-constant",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730303-constant",
+   "nu_E": 7.12775,
+   "nu_I": 21.205,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g74-s730304-constant",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730304-constant",
+   "nu_E": 7.1945,
+   "nu_I": 21.3235,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g74-s730305-constant",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730305-constant",
+   "nu_E": 7.25075,
+   "nu_I": 21.458,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g74-s730306-constant",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730306-constant",
+   "nu_E": 7.209625,
+   "nu_I": 21.3765,
+   "W_pa": 5.417204947864679e-07
+  },
+  {
+   "key": "parent/b0p-b0-g74-s730307-constant",
+   "graph": 74,
+   "member": "b0p-b0-g74-s730307-constant",
+   "nu_E": 7.29075,
+   "nu_I": 21.516,
+   "W_pa": 5.417204947864679e-07
+  }
+ ],
+ "configurations": {
+  "full": {
+   "retained_name": "joint-G2-averaged-new-none",
+   "averaging": "averaged",
+   "law": "new",
+   "knockout": null
+  },
+  "averaging off": {
+   "retained_name": "joint-G2-point-new-none",
+   "averaging": "point",
+   "law": "new",
+   "knockout": null
+  },
+  "pairing off": {
+   "retained_name": "joint-G2-averaged-new-pairing_off",
+   "averaging": "averaged",
+   "law": "new",
+   "knockout": "pairing_off"
+  },
+  "regularity off": {
+   "retained_name": "joint-G2-averaged-old-none",
+   "averaging": "averaged",
+   "law": "old",
+   "knockout": null
+  },
+  "independent": {
+   "retained_name": "joint-G2-averaged-new-independent",
+   "averaging": "averaged",
+   "law": "new",
+   "knockout": "independent"
+  }
+ },
+ "units": {
+  "coefficients_V": "V, in the order of coefficient_names; (V, S, T) are the normalized mean, standard deviation and correlation time of the voltage",
+  "states": "nu_E, nu_I in Hz (all-neuron late rates of one 4 s trial), W_pa in pA",
+  "input_u_hz": "rate of one external excitatory / inhibitory source (Hz)",
+  "supports": "f_e, f_i in Hz per afferent, w_pa in pA, delay_ms in ms, log2_tau_c in log2(ms), kappa, a_e and reg_i dimensionless; moment_box in mV, mV, ms",
+  "statistics_maps": "delay_ticks in 0.1 ms ticks, tau_c_s in s"
+ }
+}

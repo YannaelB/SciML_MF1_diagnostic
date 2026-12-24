@@ -1279,7 +1279,7 @@
   "stage_cpu_s": 63997.42567753792
  },
  "theta1": {
-  "source": "data/processed/learning/b10_arrakis_i06a_v1/erfc/published.json",
+  "source": "data/processed/learning/b10_cluster_i06a_v1/erfc/published.json",
   "selected": "erfc-main-zero",
   "selection_rule": "the start with the lowest training objective (development data never selects)",
   "starts": {
@@ -1322,7 +1322,6 @@
     "final_complete_forecasts": 287,
     "evaluations": 340,
     "wall_s": 4587.244063627033,
-    "host": "node04",
     "report": {
      "cost_initial": 0.6070354461015267,
      "cost": 0.5772120810667645,
@@ -1379,7 +1378,6 @@
     "final_complete_forecasts": 288,
     "evaluations": 781,
     "wall_s": 9050.664419247012,
-    "host": "node04",
     "report": {
      "cost_initial": 6.417100900607986,
      "cost": 0.0018930403957080324,

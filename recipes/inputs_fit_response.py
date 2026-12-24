@@ -5,7 +5,8 @@
                                                       #   calibration supports and all scores
 
 Data: ``data/recurrent_inputs/controlled_cells.npz`` (bundled): isolated cells with held
-adaptation under generated input laws, 64 cells x 10 s per condition. The simulation of those
+adaptation under generated input laws, 64 to 256 cells x 10 s per condition (the column
+``n_cells``; ``DATASETS.md`` gives the composition of the table). The simulation of those
 cells was the expensive part of the study; the fit itself takes about 0.1 s per arm and cell
 type, so ``--quick`` and ``--full`` run the same code on the same rows and differ only in how
 many arms they fit.

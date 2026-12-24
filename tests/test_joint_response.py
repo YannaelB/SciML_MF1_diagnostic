@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 
@@ -146,6 +147,30 @@ def test_forecast_reproduces_the_figure_2_reference_and_stops_at_the_declared_bo
     stop = run["stop"][1]
     assert int(run["valid_bins"][1]) == 0 and np.all(np.isnan(run["bins"][1]))
     assert stop["class"] == jr.STOP_DOMAIN and "state:nu_E_hz" in stop["left"]
+
+
+def test_the_average_over_neurons_at_the_observed_transfer_states(model):
+    """Worked example of DATASETS.md: J at the mean input, with its 9 x 9 average, the network."""
+    side = data.load_json(data.path("data/figure_cases/transfer_cases.json"))
+    cases = data.load_npz(data.path("data/figure_cases/transfer_cases.npz"))
+    nominal = [c["name"] for c in side["conditions"]].index("nominal")
+    probe = [i for i, c in enumerate(side["cases"]) if c["history"] == "probe_constant"]
+    assert [side["cases"][i]["graph"] for i in probe] == list(range(225, 237))
+    late = cases["snn_late"][nominal][probe]
+    trials = cases["snn_late_trials"][nominal][probe]
+    assert trials.shape == (12, 12, 3) and np.abs(trials.mean(axis=1) - late).max() < 1e-12
+    assert model.nodes_per_axis == 9
+    point = dataclasses.replace(model, nodes_per_axis=1)
+    at_mean = point.evaluate("E", late[:, 0], late[:, 1], 2.5, 0.0, late[:, 2])
+    averaged = model.evaluate("E", late[:, 0], late[:, 1], 2.5, 0.0, late[:, 2])
+    assert np.mean(at_mean["rate"]) == pytest.approx(2.7823, abs=5e-5)
+    assert np.mean(averaged["rate"]) == pytest.approx(4.3077, abs=5e-5)
+    assert late[:, 0].mean() == pytest.approx(4.6903, abs=5e-5)
+    # the average is evaluated partly outside the calibrated cells: flagged, never clipped
+    assert not any(np.any(v) for v in at_mean["flags"].values())
+    raised = {k for k, v in averaged["flags"].items() if np.all(v)}
+    assert raised == {"calibration_support_exit", "moment_support_exit"}
+    assert not any(np.any(v) for k, v in averaged["flags"].items() if k not in raised)
 
 
 def test_an_undefined_response_is_flagged_not_repaired(model):

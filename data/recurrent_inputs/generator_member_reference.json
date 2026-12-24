@@ -114,9 +114,7 @@
  },
  "wall_with_io_s": 152.06570640101563,
  "worker": {
-  "host": "node04",
   "peak_rss_mb": 541.66796875,
-  "pid": 262005,
   "python": "3.11.15"
  }
 }
