@@ -472,7 +472,10 @@ def _evaluate_chunk(args: tuple) -> tuple:
 
 
 class RolloutObjective:
-    """``0.5 sum_r r^2`` of weighted, scaled bin residuals plus a ridge on the weights.
+    """``0.5 sum_r r^2`` of weighted, scaled bin residuals plus a L2 ridge on the weights.
+    => It evaluates a proposed set of weights. It rolls the model forward from the observed
+    starts and compares its  binned forecasts with the SNN trial means. It handles parallel/
+    chunked evaluation of the segments.
 
     ``cost(theta)`` returns the costs; ``normal(theta)`` also the gradient ``J^T r`` and the
     Gauss-Newton matrix ``J^T J`` (ridge included), from exact forward sensitivities. With
@@ -480,6 +483,9 @@ class RolloutObjective:
     to rounding). The ridge term is ``0.5 ridge mean(theta[mask]^2)``.
     """
 
+    # Store the field and problem, the ridge and mask, the nb of workers and chunk size.
+    # It optionally creates a process pool for parallel evaluation (as we worked only
+    # with CPUs)
     def __init__(
         self,
         field: Any,
@@ -505,23 +511,32 @@ class RolloutObjective:
             self._pool = ProcessPoolExecutor(self.workers, mp_context=mp.get_context("spawn"))
 
     def __enter__(self) -> RolloutObjective:
+        """ Context manager hooks so the class can be used in a 'with' block
+        ant automatically shut down workers."""
         return self
 
     def __exit__(self, *_exc: object) -> None:
+        """ Context manager hooks so the class can be used in a 'with' block
+        ant automatically shut down workers."""
         self.close()
 
     def close(self) -> None:
+        """Shut down the process pool if one exists."""
         if self._pool is not None:
             self._pool.shutdown(wait=True, cancel_futures=True)
             self._pool = None
 
     def _ridge(self, theta: np.ndarray) -> tuple[float, float]:
+        """Computes the mean-squared weight penalty and
+        its per-parameter scaling factor."""
         if not self.ridge or self.mask is None:
             return 0.0, 0.0
         factor = self.ridge / int(self.mask.sum())
         return 0.5 * factor * float(theta[self.mask] @ theta[self.mask]), factor
 
     def _run(self, theta: np.ndarray, mode: str) -> list[tuple]:
+        """Increments the evaluation counter, builds chunk jobs, and
+        evaluations either serially or across the worker pool."""
         self.evaluations[mode] += 1
         jobs = [(self.field, theta, self.problem, c, mode) for c in self.chunks]
         if self._pool is None:
@@ -529,6 +544,7 @@ class RolloutObjective:
         return list(self._pool.map(_evaluate_chunk, jobs))
 
     def cost(self, theta: np.ndarray) -> dict[str, float]:
+        """ Computes the scaled square trajectory error plus the weighted penalty."""
         theta = np.asarray(theta, dtype=float)
         parts = self._run(theta, "cost")
         data, bad = sum(p[0] for p in parts), sum(p[1] for p in parts)
@@ -536,6 +552,8 @@ class RolloutObjective:
         return {"cost": data + c_r, "data": data, "ridge": c_r, "nonfinite": bad}
 
     def normal(self, theta: np.ndarray) -> tuple[dict[str, float], np.ndarray, np.ndarray]:
+        """Evaluates data cost, gradient J^T r and Gauss-Newton matrix J^T J (ride included)
+        across chunks."""
         theta = np.asarray(theta, dtype=float)
         parts = self._run(theta, "normal")
         data, bad = sum(p[0] for p in parts), sum(p[1] for p in parts)
@@ -606,6 +624,10 @@ def fit_lm(
     callback: Callable[[int, np.ndarray, dict], bool] | None = None,
 ) -> dict[str, Any]:
     """Trust-region Levenberg-Marquardt (SciPy ``trf`` logic without bounds).
+    It uses local approximation of the cost function by the Gauss-Newton model to propose
+    a step within a trust radius, then asks the objective.cost().
+    It is called by run_fit() at each training horizon. The objective is a callable that
+    returns the cost, gradient and Gauss-Newton matrix.
 
     Each iteration minimizes the Gauss-Newton model inside a ball of radius ``Delta``,
     accepts the step when the cost decreases, shrinks the radius to a quarter of the step
@@ -650,8 +672,11 @@ def fit_lm(
                 stop = (-1, "the trust-region subproblem became undefined (guard)")
                 break
             predicted = -float(g @ step) - 0.5 * float(step @ (a @ step))
-            trial = objective.cost(theta + step)
+            trial = objective.cost(theta + step) # evaluates the new rollout
             nfev += 1
+            # It accepts the step when the cost decreases, shrinks the radius to a quarter of the step
+            # and rejects a non-finite rollout. It doubles the radius when the ratio is above 0.75
+            # with the step on the boundary.
             length = float(np.linalg.norm(step))
             if not np.isfinite(trial["cost"]) or trial["nonfinite"]:
                 radius = 0.25 * length

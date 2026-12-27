@@ -124,6 +124,10 @@ def split(rows: Mapping[str, np.ndarray], population: str, arm: str) -> tuple[di
 
 def threshold_targets(mu: np.ndarray, sigma: np.ndarray, tau: np.ndarray, rate: np.ndarray):
     """Thresholds implied by measured rates: ``V_eff = mu + sqrt(2) sigma erfcinv(2 tau r)``.
+    It inverts the erfc to ask which effective threshold would produce the measured
+        rate at those voltage moments. Invalid rates (zero or above the ceiling ``1 / tau``)
+        are marked as ineligible and have no finite threshold.
+        It works for 1 condition at a time.
 
     Defined only where ``0 < 2 tau r < 2`` (a silent cell or one above the erfc ceiling has no
     finite threshold). Returns ``(v_eff, eligible)``.
@@ -138,7 +142,11 @@ def threshold_targets(mu: np.ndarray, sigma: np.ndarray, tau: np.ndarray, rate: 
 
 
 def fit_threshold_only(design: np.ndarray, v_eff: np.ndarray, weights: np.ndarray) -> np.ndarray:
-    """Weighted least squares of the thresholds (the start of the rate fit); result in V."""
+    """Weighted least squares of the thresholds (the start of the rate fit); result in V.
+    No ridge, only the least-squares fit of the thresholds obtained by inverting the erfc on each row.
+    It works across conditions, and fits one polynomial to the
+    inferred thresholds (threshold_targets).
+    """
     sw = np.sqrt(np.asarray(weights, dtype=float))
     solution, *_ = np.linalg.lstsq(sw[:, None] * design, sw * (v_eff / MV), rcond=None)
     return solution * MV

@@ -109,6 +109,10 @@ def rollout(
         out[:, 2] = -state[:, 2] / tau_w + b_pa * state[:, 0]
         return out, ok
 
+    # RHS gives the instantaneous derivative of the state (slope of X_1).
+    # The RK4 evaluates four slopes (k1..k4) at the start, two midpoints and
+    # the end of the step, then combines them to advance the state by one step.
+
     k = 0
     for bin_index in range(n_bins):
         integral = np.zeros((r, 3))

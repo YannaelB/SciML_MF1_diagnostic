@@ -1,9 +1,24 @@
 r"""G2, an earlier joint-response candidate, and its fixed-coefficient ablation.
 
-G2 is **not** J (:mod:`sciml_mf1.joint_response`). It is the candidate of the lab study that
+G2 is not J (:mod:`sciml_mf1.joint_response`). It is the candidate of the lab study that
 came before J, and it is the model on which the ablation quoted in the paper was run ("Opposing
 effects can hide a cell-response error"). This module evaluates it in the open loop, at network
 states that were observed, so that the ablation can be recomputed.
+
+- Common to G2 and J is: E-I pairing, slow excitatory rate modulation, renewal inhibition and
+averaging over heterogeneous inputs.
+
+- Differences: 
+    1. Voltage moment calculations (G2 kept classical mean voltage \mu_0)
+    2. Input heterogeneity (G2 use 7x7 grid over the *total* arrivals, with the same
+    recurrent fraction at each point; while J uses 9x9 grid over *recurrent* arrivals,
+    with the same external input added at every point).
+    3. G2 uses the same W mean adaptation at every point.
+    4. G2 uses earlier shared map across adaptation strengths, its own dispersion fit and
+    thresholds, while J's separately calibrated map, dispersion and thresholds.
+G2 is the model used for the fixed-coefficient ablation (at b_E=0 pA). Only J was used for
+the reported joint-response forecasts.
+
 
 **The response.** For one target population at a state :math:`(\nu_E, \nu_I, W)` with external
 rates :math:`(u_E, u_I)`:

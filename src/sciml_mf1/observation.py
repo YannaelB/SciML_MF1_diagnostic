@@ -55,18 +55,18 @@ def past_only_start(
     *,
     sizes: tuple[int, int] = (8000, 2000),
     origin_bin: int = ORIGIN_BIN,
-    window_bins: int = 200,
+    window_bins: int = 200, # the 1 s before the origin.
 ) -> np.ndarray:
     """Start ``(nu_E, nu_I, W)`` from trials ``(n_trials, n_bins)`` of one graph.
 
-    Rates are averaged over the ``window_bins`` bins before the origin (1 s) and over
-    trials; ``W`` is the trial mean of the adaptation at the origin edge.
+    Rates are averaged over the ``window_bins`` bins before the origin ([5,6)s, 1 s)
+    and over trials; ``W`` is the trial mean of the adaptation at the origin edge.
     """
     lo = origin_bin - window_bins
     e = np.asarray(counts_e, float)[:, lo:origin_bin].mean(axis=1) / (sizes[0] * BIN_S)
     i = np.asarray(counts_i, float)[:, lo:origin_bin].mean(axis=1) / (sizes[1] * BIN_S)
     w = np.asarray(w_edges_pa, float)[:, origin_bin]
-    return np.array([e.mean(), i.mean(), w.mean()])
+    return np.array([e.mean(), i.mean(), w.mean()]) # average over trials
 
 
 def common_loss(pred: np.ndarray, target: np.ndarray, scale: Sequence[float] = SCALES):

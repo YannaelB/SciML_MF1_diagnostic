@@ -198,6 +198,10 @@ def settings() -> dict[str, Any]:
 
 def threshold_targets(mu, sigma, tau, rate, alpha: float) -> dict[str, np.ndarray]:
     """Invert the erfc for the threshold each measured rate implies.
+    It inverts the erfc to ask which effective threshold would produce the measured
+    rate at those voltage moments. Invalid rates (zero or above the ceiling ``alpha / tau``)
+    are marked as ineligible and have no finite threshold.
+    It works for 1 condition at a time.
 
     ``V_eff = mu_V + sqrt(2) sigma_V erfcinv(2 tau_V r / alpha)``, defined where
     ``0 < 2 tau_V r / alpha < 2`` (a silent cell or one above the ceiling ``alpha / tau_V``
@@ -217,6 +221,8 @@ def threshold_targets(mu, sigma, tau, rate, alpha: float) -> dict[str, np.ndarra
 
 def fit_threshold_only(design, v_eff, weights, *, lam: float) -> np.ndarray:
     """Weighted ridge least squares of the threshold itself (coefficients in V).
+    It works across conditions, and fits one polynomial to the inferred thresholds
+    (threshold_targets) of all the training rows by weighted least squares.
 
     Loss ``sum_i w_i ((X_i P - V_eff_i) / mV)^2 + lam sum_q (P_q / mV)^2`` over the
     second-order coefficients ``q``. It only provides a start for the rate fit.
@@ -502,6 +508,10 @@ def fit_mlp(
         mu, sigma, tau = (np.asarray(v, dtype=float) for v in moments)
 
     def rate_and_jac(theta: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Forward model to compute the predicted rates and differentiates
+        the predicted rates after softplus/erfc.
+        """
+        # Get the output g and  the Jacobian w.r.t the parameters theta
         g, dtheta = tf.mlp(theta, hidden, z, jacobian=True)
         if head == "rate":
             f = tf.softplus(g)
@@ -513,9 +523,13 @@ def fit_mlp(
                 alpha / (2.0 * tau) * (-2.0 / math.sqrt(math.pi)) * np.exp(-(zz**2))
                 * (MV / (SQRT2 * sigma))
             )  # fmt: skip
-        return f, df[:, None] * dtheta
+        return f, df[:, None] * dtheta # chain rule for the Jacobian of the residuals
 
     def residuals(theta: np.ndarray) -> np.ndarray:
+        """ Weighted error vector for least squares.
+        First computes the weighted rate errors and then ride penalization on the weights
+        (not on the biases).        
+        """
         f, _ = rate_and_jac(theta)
         parts = [sw * (f - obs)]
         if ridge > 0:
@@ -523,8 +537,13 @@ def fit_mlp(
         return np.concatenate(parts)
 
     def jacobian(theta: np.ndarray) -> np.ndarray:
+        """Applies the residual weights and adds the ride rows to build the Jacobian
+        of the residuals, w.r.t parameters theta, passed to Scipy.
+        """
         _, jac = rate_and_jac(theta)
         jac = sw[:, None] * jac
+        # add the ridge penalty to the Jacobian so that Trust Region Reflective
+        # can optimize both data fit and L2 regularzation together
         if ridge > 0:
             reg = np.zeros((int(mask.sum()), theta.size))
             reg[np.arange(int(mask.sum())), np.flatnonzero(mask)] = math.sqrt(ridge)
@@ -573,7 +592,8 @@ def fit_neural(
     max_nfev: int | None = None,
     log: Any = None,
 ) -> tuple[dict[str, Any], Any]:
-    """Fit ``th_nn`` (``arm="th_nn"``) or ``rate_nn_raw`` (``arm="rate_nn_raw"``).
+    """Fit the isolated-cell  neural threshold and neural rate models (``th_nn`` 
+    (``arm="th_nn"``) or ``rate_nn_raw`` (``arm="rate_nn_raw"``)), separately per cell type.
 
     Per cell type the grid hidden width x ridge x random start is fitted on the ``train``
     rows; the entry of lowest ``development`` rate MSE is kept. The defaults are the recorded

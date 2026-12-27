@@ -133,11 +133,14 @@ def simulate_cells(
         }
 
     chunk = 2000
+    # The simulation is split into chunks to reduce memory usage when counts are pre-drawn.
+    # Drawing all at once is slightly faster, but the allocated memory can be very large for
+    # long simulations with many cells.
     for start in range(0, n_steps, chunk):
         stop = min(start + chunk, n_steps)
         if counts is None:
-            ne = rng.poisson(lam_e, size=(stop - start, n))
-            ni = rng.poisson(lam_i, size=(stop - start, n))
+            ne = rng.poisson(lam_e, size=(stop - start, n)) # Poisson draw with
+            ni = rng.poisson(lam_i, size=(stop - start, n)) # expected count per tick
         else:
             ne, ni = counts[0][start:stop], counts[1][start:stop]
         for j in range(stop - start):

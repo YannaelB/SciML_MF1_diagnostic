@@ -223,7 +223,18 @@ def neighbour_matrix(rows: int = 3, cols: int = 3) -> np.ndarray:
 # ---------------------------------------------------------------------------------------- #
 # The frozen models behind one right-hand-side interface
 # ---------------------------------------------------------------------------------------- #
+"""
+Three classes adapt the different model interfaces to the single integrator objective that
+computes the RHS at specific state and drive.
 
+- 'ClassicalNodes' adds external and recurrent rates, calls the cellular TFs, and assembles
+the MF1 derivatives. This includes \theta_1 and the cell-fitted neural TFs.
+- 'InputLawNodes' keeps external and recurrent rates separate for C, G and J. It assembles
+the same MF1 derivatives while recording calibration exits and stopping on undefined or
+unrealizable evaluations.
+- 'LearnedNodes' gets the derivatives directly from the saved MF1-MLP-TF or X1-MLP field. A
+finite state outside the physical guard marks the run invalid. A non-finite state stops it.
+"""
 
 def _first(mask: np.ndarray) -> int:
     return int(np.flatnonzero(mask)[0])
@@ -585,6 +596,7 @@ def integrate(
     """
     a = np.asarray(adjacency, dtype=bool)
     n = a.shape[0]
+    # stores all connected neighbors
     neighbours = [np.flatnonzero(a[i]).tolist() for i in range(n)]
     if delay_ticks % step_ticks or bin_ticks % step_ticks or fine_ticks % step_ticks:
         raise ValueError("the delay, the bin and the sampling interval must be whole steps")
@@ -631,6 +643,8 @@ def integrate(
         return row
 
     def sums(row: np.ndarray) -> np.ndarray:
+        """At ever step k, it sums the delayed excitatory rates of all neighbors.
+        """
         return np.array([math.fsum(row[j] for j in nb) for nb in neighbours])
 
     clock = time.perf_counter()
@@ -644,12 +658,13 @@ def integrate(
             u1 = external[k].copy()
             u2, u4 = u1.copy(), u1.copy()
             if coupled:
+                #
                 c1 = c_end
                 c2 = sums(delayed(mids[k], tick + step_ticks // 2))
                 c_end = sums(delayed(nodes[k + 1], tick + step_ticks))
-                u1[:, 0] += gain * c1
-                u2[:, 0] += gain * c2
-                u4[:, 0] += gain * c_end
+                u1[:, 0] += gain * c1 # step start: delayed state from node_k
+                u2[:, 0] += gain * c2 # half-step: delayed midpoint rate
+                u4[:, 0] += gain * c_end # step end: delayed state node[k+1]
             try:
                 k1 = model.rhs(x, u1, t, 1)
                 flags = model.soft_flags() if soft_names else None

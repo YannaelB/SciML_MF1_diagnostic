@@ -195,10 +195,12 @@ def bernoulli_edges(
 
     Pairs are visited target by target; a pair carries an edge when its draw is below
     ``probability``; self pairs are then removed. ``block_draws`` only bounds the memory.
+    => recurrent in-degree varies from neuron to neuron, and each target receives
+    about 400 E and 100 I recurrent inputs on average
     """
     rows = max(1, block_draws // n_source)
     sources, targets = [], []
-    for start in range(0, n_target, rows):
+    for start in range(0, n_target, rows): # blocks limit memory use
         stop = min(start + rows, n_target)
         edges = rng.random((stop - start, n_source)) < probability
         if exclude_self:
@@ -272,6 +274,7 @@ class ExternalArrivals:
                 }
 
     def _block(self, entry: dict[str, Any], tick: int) -> np.ndarray:
+        """External input to the SNN."""
         stop = min(tick + BLOCK_TICKS, self.n_ticks)
         return entry["rng"].poisson(entry["rate"][tick:stop, None] * entry["k"][None, :])
 
@@ -584,6 +587,10 @@ def simulate(
             if progress and k % 10000 == 0:
                 print(f"  t = {k * DT:5.1f} s", flush=True)
 
+        # NetworkOperationis a python callback that Brian2 calls at a scheduled point (at the
+        # start of every integration step, 0.1 ms).
+        # Here, it samples the mean adaptation current of every population and increments a counter.
+        # Then Brian2 integrates the cells, detects spikes, and delivers recurrent arrivals.
         sampler = brian2.NetworkOperation(
             sample_mean_adaptation, clock=clock, when="start", order=0, name="mean_w_sampler*"
         )
@@ -682,6 +689,10 @@ def member_arrays(run: Run) -> dict[str, np.ndarray]:
     * ``w_edges_pA``: the all-E mean adaptation at every bin edge (start-of-step sample);
     * ``arrivals/<channel>-><population>/per_bin`` and ``expected_per_bin``: external events
       delivered per bin to the whole population, beside their expectation.
+
+    We keep both the bin mean and the edge value of the all-E mean adaptation because the bin
+    mean is used for scoring and the edge values to initialize the replay of chosen neurons
+    at the preparation boundary of each bin. 
     """
     per_bin = round(BIN_S / DT)
     n_bins = run.n_steps // per_bin

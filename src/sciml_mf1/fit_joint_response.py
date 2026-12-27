@@ -19,6 +19,10 @@ every array and the declared settings):
    The erfc response with a quadratic threshold and prefactor 1 is fitted to the measured
    rates of the independent, paired-probe and network-law conditions on the generalized
    moments of each condition's own law (:func:`fit_cell_response`).
+*curve*= rescaled excess autocovariance. The Poisson baseline is substracted (for independent
+Poisson counts, the covariance is zero between different bins, and equal to variance=mean
+count lam_rec_i * DT at zero lag. The curves are then normalized by the estimated rate
+of unpaired recurrent inhibitory arrivals, expressing the excess)
 
 :func:`refit` runs the three stages and assembles a record that
 :meth:`sciml_mf1.joint_response.JointResponse.from_record` reads; :func:`compare` sets it

@@ -26,11 +26,12 @@ MODELS: dict[str, tuple[str, str, str, str]] = {
     "tvbsim": ("TVBSim pair", "#543005", "-", "x"),
     "refit": (r"local refit of the $\theta_1$ form", "#D55E00", (0, (5, 1.5, 1, 1.5)), "h"),
 }
-# Checked with a colour-distance script (a maintainer tool, not shipped): among the models
+# Checked with a colour-distance script (a maintainer tool, not shared): among the models
 # that share a panel every pair is at least 15 apart for normal vision and 8.6 under simulated
 # protan, deutan and tritan vision (OKLab x 100). th_nn and MF1-MLP-TF are light against white
 # (contrast 2.3), so they are always drawn with a marker or a label as well.
 #: line style of a labelled extrapolation (diagnostic continuation past a support exit)
+# This part was mostly handle by Claude Code.
 EXTRAPOLATION = (0, (2, 1.5))
 SNN_BAND = "#BDBDBD"
 

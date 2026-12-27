@@ -254,6 +254,11 @@ def plan(
     **conventions: Any,
 ) -> Plan:
     """Check and return the plan of a calibration. Nothing runs here.
+    It checks that the circuit has the expected afferent numbers, that the drive histories
+    are distinct and positive, that the declared durations and the sample sizes are
+    compatible with the published estimators, and that the budget is enough to fit the map
+    and the transfer functions. It then prepares a :class:`Plan` record that describes
+    the workload and can be used to run it.
 
     Parameters
     ----------
@@ -398,6 +403,9 @@ def observe_run(
     run: network.Run, targets: Mapping[str, np.ndarray], window_ticks: tuple[int, int]
 ) -> dict[str, Any]:
     """What one network run says about the input of its neurons, over the measurement window.
+    It reduces a completed SNN run to its averae state, recurent arrival and lag covariances 
+    at sampled neurons, and spike counts for very neuron in four time blocks of the window.
+    The network is assumed stationary inside the window.
 
     Parameters
     ----------
@@ -570,6 +578,9 @@ def target_statistics(
     cell: Cell, observed: Mapping[str, np.ndarray], lam_ext_e: float, lam_ext_i: float
 ) -> dict[str, np.ndarray]:
     """Voltage-weighted arrival statistics of each observed neuron of one run.
+    This tells us which correlation of the recurrent arrivals is needed to produce
+    the observed voltage variance and supplies the short-lag E-I centroid used to
+    estimate the pair delay.
 
     ``observed`` is one ``targets[population]`` entry of :func:`observe_run`;
     ``lam_ext_e`` / ``lam_ext_i`` are the external arrival rates ``K u`` (Hz). Each neuron
@@ -724,12 +735,20 @@ def fit_renewal(
     dead_bounds: tuple[float, float] | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     """Least-squares renewal law of the unpaired recurrent inhibition (all curves together).
+    Pooled least-squares finds one (h,k,d) for all 320 curves.
 
     ``curves[j]`` is the covariance of the recurrent I counts beyond Poisson, divided by
     ``lambda_R dt^2`` (Hz), at ``lags`` (ticks); ``nu_i[j]`` the inhibitory rate of its run
     (Hz). A stream has rate ``h nu_I``, dead time ``dead`` (s) and gamma shape ``k``. With
     ``dead_bounds`` the dead time is fitted too, inside them. Every curve has the same
     weight. Returns ``h``, ``k``, ``dead_time_s``, the cost and which values sit on a bound.
+
+    warning: several nearby minima exist; the fit is not guaranteed to find the global one.
+        We found several combinations of (h,k,d) that reproduce the observed lag curves
+        very well (e.g. a slightly longer gap can be offset by changing the stream rate and
+        the shape of the random wait; numerical sampling of the sharp cutoff ad d also creates
+        tiny local minima in that broad flat region). The largest differences in the predicted
+        rates across the training states were ~(0.16, 0.08) Hz for (E, I).
     """
     lags = np.asarray(lags, dtype=int)
     free_dead = dead_bounds is not None
@@ -786,6 +805,9 @@ def estimate_input_statistics(
     design: Plan, networks: Sequence[Mapping[str, Any]], *, progress: Progress = print
 ) -> dict[str, Any]:
     """Step 2: estimate the input law of G and J from the observed network runs.
+    Combines the runs to estimate pair delay, paired fraction, modulation and the
+    state-to-descriptor map. For J it also fits inhibitory regularity and
+    the spread of presynaptic firing rates.
 
     For each target population (E, I), in this order:
 
@@ -1222,6 +1244,9 @@ def law_problem(row: Mapping[str, Any]) -> str | None:
 
 def design_conditions(design: Plan, statistics: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Every controlled-cell condition of the plan, before any cell is simulated.
+    It chooses inputs and held adaptation values for isolated cells, splits then into
+    fitting, development and assessment sets, and specifies five arrival laws at each point.
+    That lets the cell experiment change timing while holding the mean inputs fixed.
 
     An operating point is an input met in one training run: total arrival rates per afferent
     ``f_e``, ``f_i`` (Hz), their recurrent parts and, for RS cells, a mean adaptation
@@ -1352,9 +1377,12 @@ def design_conditions(design: Plan, statistics: Mapping[str, Any]) -> list[dict[
 
 
 def _telegraph(rng: np.random.Generator, n_cells: int, n_ticks: int, tau_c: float) -> np.ndarray:
-    """A stationary +-1 signal per cell with correlation ``exp(-lag / tau_c)``."""
+    """A stationary +-1 signal per cell with correlation ``exp(-lag / tau_c)``.
+    At every tick, it flips with probability p_flip = 1/2*(1-exp(-lag / tau_c))."""
     start = np.where(rng.random(n_cells) < 0.5, -1.0, 1.0)
     flips = rng.random((n_cells, n_ticks)) < 0.5 * (1.0 - math.exp(-DT / tau_c))
+    # cumsum counts flips, and '&1' checks whether that count is odd, and reverses the initial
+    # sign if it's odd (for parity). Larger tau_c mmakes high and low periods lasting longer.
     return np.where(np.cumsum(flips, axis=1) & 1, -start[:, None], start[:, None])
 
 
@@ -1381,7 +1409,7 @@ def renewal_counts(
     last = rng.random(n) * (dead + covering)
     block = math.ceil(rate * horizon + 6.0 * math.sqrt(rate * horizon + 1.0) + 10.0)
     times = [last[:, None]]
-    while np.any(last < horizon):
+    while np.any(last < horizon): # D_j = d + Y_j
         times.append(last[:, None] + np.cumsum(dead + rng.gamma(shape, scale, (n, block)), axis=1))
         last = times[-1][:, -1]
     t = np.concatenate(times, axis=1)

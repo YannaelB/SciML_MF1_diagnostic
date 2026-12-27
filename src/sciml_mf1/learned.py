@@ -743,17 +743,20 @@ def forecast(
         )
     steps = model.record["solver"]["step_s"]
     u = drive_steps(drives, horizon) if not isinstance(drives, np.ndarray) else drives
-    per_hold = round(0.0005 / steps)
+    per_hold = round(0.0005 / steps) # number of steps per 0.5 ms hold (1 by default)
     if per_hold > 1:
         u = np.repeat(u, per_hold, axis=1)
-    theta = model.theta
-    run = guarded_rollout(
+    # Repeat each held input value across the RK4 substeps within that hold,
+    # so the drive is piecewise constant on O.5 ms holds.
+    theta = model.theta # learned weights and biases loaded at checkpoint
+    run = guarded_rollout( # RK4 numerical integration with guard on physical bounds
         lambda x, uu: field.drift(theta, x, uu),
         np.atleast_2d(np.asarray(x0, dtype=float)),
         np.asarray(u, dtype=float),
         step=float(steps),
         steps_per_bin=round(BIN_S / float(steps)),
     )
+    # The rollout records contain the validity of each case, the reason for any invalidity
     records = rollout_records(run, step=float(steps))
     return {
         "bins": run["bins"],
