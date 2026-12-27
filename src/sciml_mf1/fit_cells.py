@@ -523,12 +523,12 @@ def fit_mlp(
                 alpha / (2.0 * tau) * (-2.0 / math.sqrt(math.pi)) * np.exp(-(zz**2))
                 * (MV / (SQRT2 * sigma))
             )  # fmt: skip
-        return f, df[:, None] * dtheta # chain rule for the Jacobian of the residuals
+        return f, df[:, None] * dtheta  # chain rule for the Jacobian of the residuals
 
     def residuals(theta: np.ndarray) -> np.ndarray:
-        """ Weighted error vector for least squares.
+        """Weighted error vector for least squares.
         First computes the weighted rate errors and then ride penalization on the weights
-        (not on the biases).        
+        (not on the biases).
         """
         f, _ = rate_and_jac(theta)
         parts = [sw * (f - obs)]
@@ -592,7 +592,7 @@ def fit_neural(
     max_nfev: int | None = None,
     log: Any = None,
 ) -> tuple[dict[str, Any], Any]:
-    """Fit the isolated-cell  neural threshold and neural rate models (``th_nn`` 
+    """Fit the isolated-cell  neural threshold and neural rate models (``th_nn``
     (``arm="th_nn"``) or ``rate_nn_raw`` (``arm="rate_nn_raw"``)), separately per cell type.
 
     Per cell type the grid hidden width x ridge x random start is fitted on the ``train``

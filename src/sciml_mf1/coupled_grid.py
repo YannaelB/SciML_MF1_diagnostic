@@ -236,6 +236,7 @@ unrealizable evaluations.
 finite state outside the physical guard marks the run invalid. A non-finite state stops it.
 """
 
+
 def _first(mask: np.ndarray) -> int:
     return int(np.flatnonzero(mask)[0])
 
@@ -643,8 +644,7 @@ def integrate(
         return row
 
     def sums(row: np.ndarray) -> np.ndarray:
-        """At ever step k, it sums the delayed excitatory rates of all neighbors.
-        """
+        """At ever step k, it sums the delayed excitatory rates of all neighbors."""
         return np.array([math.fsum(row[j] for j in nb) for nb in neighbours])
 
     clock = time.perf_counter()
@@ -662,9 +662,9 @@ def integrate(
                 c1 = c_end
                 c2 = sums(delayed(mids[k], tick + step_ticks // 2))
                 c_end = sums(delayed(nodes[k + 1], tick + step_ticks))
-                u1[:, 0] += gain * c1 # step start: delayed state from node_k
-                u2[:, 0] += gain * c2 # half-step: delayed midpoint rate
-                u4[:, 0] += gain * c_end # step end: delayed state node[k+1]
+                u1[:, 0] += gain * c1  # step start: delayed state from node_k
+                u2[:, 0] += gain * c2  # half-step: delayed midpoint rate
+                u4[:, 0] += gain * c_end  # step end: delayed state node[k+1]
             try:
                 k1 = model.rhs(x, u1, t, 1)
                 flags = model.soft_flags() if soft_names else None

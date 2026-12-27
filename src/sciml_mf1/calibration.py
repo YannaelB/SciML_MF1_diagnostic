@@ -403,7 +403,7 @@ def observe_run(
     run: network.Run, targets: Mapping[str, np.ndarray], window_ticks: tuple[int, int]
 ) -> dict[str, Any]:
     """What one network run says about the input of its neurons, over the measurement window.
-    It reduces a completed SNN run to its averae state, recurent arrival and lag covariances 
+    It reduces a completed SNN run to its averae state, recurent arrival and lag covariances
     at sampled neurons, and spike counts for very neuron in four time blocks of the window.
     The network is assumed stationary inside the window.
 
@@ -1409,7 +1409,7 @@ def renewal_counts(
     last = rng.random(n) * (dead + covering)
     block = math.ceil(rate * horizon + 6.0 * math.sqrt(rate * horizon + 1.0) + 10.0)
     times = [last[:, None]]
-    while np.any(last < horizon): # D_j = d + Y_j
+    while np.any(last < horizon):  # D_j = d + Y_j
         times.append(last[:, None] + np.cumsum(dead + rng.gamma(shape, scale, (n, block)), axis=1))
         last = times[-1][:, -1]
     t = np.concatenate(times, axis=1)

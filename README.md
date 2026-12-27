@@ -10,7 +10,7 @@ al., 2026, preprint, [arXiv:2612.33347](https://arxiv.org/abs/2612.33347)).
 - Hugo M. Martin (H.M): [writing -- reviewing & editing]
 - Pr. Alain Destexhe (A.D): [project administration, funding acquisition, writing -- reviewing & editing]
 
-Contact: [yannael.bossard@ens-paris-saclay.fr](mailto:yannael.bossard@ens-paris-saclay.fr)
+Contact: Yannaël Bossard
 
 ## Overview
 
@@ -19,13 +19,15 @@ single-neuron response it uses may be miscalibrated, its equations may use the p
 state poorly, or the state may lack a variable. This repository lets a reader reproduce the
 paper's figures and main comparisons, refit its principal models and regenerate its principal
 network simulations on a laptop. Seven notebooks follow the argument of the paper,
-rebuild its five figures, write out the equations and let the reader inspect, repeat or retrain
-every retained fit with the principal models and reproduce every result presented in the study.
+reconstruct its five figures, explain the model equations and allow readers to reproduce the
+principal comparisons and refit the main models. Additional experiments are documented through
+their retained measurements and results.
 [`DATASETS.md`](DATASETS.md) describes every simulated dataset and how to
 regenerate it; the [source guide](src/sciml_mf1/helper.md) maps the package `sciml_mf1`.
 
-This repository is the entry point and is self-contained: the notebooks and recipes need
-nothing else. An optional [extended data archive](#extended-data-optional), deposited on
+This repository is the entry point. The seven notebooks are self-contained, and so are the
+recipes, with one exception: `recipes/archive_recompute_scores.py` requires the optional
+extended data. An optional [extended data archive](#extended-data-optional), deposited on
 Zenodo (DOI [10.5281/zenodo.25465858](https://doi.org/10.5281/zenodo.25465858)), adds the trial-level observations, forecasts and calibration records for
 readers who want to audit the results further.
 

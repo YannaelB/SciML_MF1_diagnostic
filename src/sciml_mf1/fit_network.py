@@ -511,12 +511,12 @@ class RolloutObjective:
             self._pool = ProcessPoolExecutor(self.workers, mp_context=mp.get_context("spawn"))
 
     def __enter__(self) -> RolloutObjective:
-        """ Context manager hooks so the class can be used in a 'with' block
+        """Context manager hooks so the class can be used in a 'with' block
         ant automatically shut down workers."""
         return self
 
     def __exit__(self, *_exc: object) -> None:
-        """ Context manager hooks so the class can be used in a 'with' block
+        """Context manager hooks so the class can be used in a 'with' block
         ant automatically shut down workers."""
         self.close()
 
@@ -544,7 +544,7 @@ class RolloutObjective:
         return list(self._pool.map(_evaluate_chunk, jobs))
 
     def cost(self, theta: np.ndarray) -> dict[str, float]:
-        """ Computes the scaled square trajectory error plus the weighted penalty."""
+        """Computes the scaled square trajectory error plus the weighted penalty."""
         theta = np.asarray(theta, dtype=float)
         parts = self._run(theta, "cost")
         data, bad = sum(p[0] for p in parts), sum(p[1] for p in parts)
@@ -672,11 +672,11 @@ def fit_lm(
                 stop = (-1, "the trust-region subproblem became undefined (guard)")
                 break
             predicted = -float(g @ step) - 0.5 * float(step @ (a @ step))
-            trial = objective.cost(theta + step) # evaluates the new rollout
+            trial = objective.cost(theta + step)  # evaluates the new rollout
             nfev += 1
-            # It accepts the step when the cost decreases, shrinks the radius to a quarter of the step
-            # and rejects a non-finite rollout. It doubles the radius when the ratio is above 0.75
-            # with the step on the boundary.
+            # It accepts the step when the cost decreases, shrinks the radius to a quarter of the
+            # step and rejects a non-finite rollout. It doubles the radius when the ratio is above
+            # 0.75 with the step on the boundary.
             length = float(np.linalg.norm(step))
             if not np.isfinite(trial["cost"]) or trial["nonfinite"]:
                 radius = 0.25 * length

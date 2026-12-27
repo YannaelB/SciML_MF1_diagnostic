@@ -143,8 +143,8 @@ def threshold_targets(mu: np.ndarray, sigma: np.ndarray, tau: np.ndarray, rate: 
 
 def fit_threshold_only(design: np.ndarray, v_eff: np.ndarray, weights: np.ndarray) -> np.ndarray:
     """Weighted least squares of the thresholds (the start of the rate fit); result in V.
-    No ridge, only the least-squares fit of the thresholds obtained by inverting the erfc on each row.
-    It works across conditions, and fits one polynomial to the
+    No ridge, only the least-squares fit of the thresholds obtained by inverting the erfc on each
+    row. It works across conditions, and fits one polynomial to the
     inferred thresholds (threshold_targets).
     """
     sw = np.sqrt(np.asarray(weights, dtype=float))

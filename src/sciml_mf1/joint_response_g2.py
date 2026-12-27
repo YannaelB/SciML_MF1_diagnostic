@@ -8,7 +8,7 @@ states that were observed, so that the ablation can be recomputed.
 - Common to G2 and J is: E-I pairing, slow excitatory rate modulation, renewal inhibition and
 averaging over heterogeneous inputs.
 
-- Differences: 
+- Differences:
     1. Voltage moment calculations (G2 kept classical mean voltage \mu_0)
     2. Input heterogeneity (G2 use 7x7 grid over the *total* arrivals, with the same
     recurrent fraction at each point; while J uses 9x9 grid over *recurrent* arrivals,

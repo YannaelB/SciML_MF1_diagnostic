@@ -139,8 +139,8 @@ def simulate_cells(
     for start in range(0, n_steps, chunk):
         stop = min(start + chunk, n_steps)
         if counts is None:
-            ne = rng.poisson(lam_e, size=(stop - start, n)) # Poisson draw with
-            ni = rng.poisson(lam_i, size=(stop - start, n)) # expected count per tick
+            ne = rng.poisson(lam_e, size=(stop - start, n))  # Poisson draw with
+            ni = rng.poisson(lam_i, size=(stop - start, n))  # expected count per tick
         else:
             ne, ni = counts[0][start:stop], counts[1][start:stop]
         for j in range(stop - start):

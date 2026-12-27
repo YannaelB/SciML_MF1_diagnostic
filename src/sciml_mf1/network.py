@@ -200,7 +200,7 @@ def bernoulli_edges(
     """
     rows = max(1, block_draws // n_source)
     sources, targets = [], []
-    for start in range(0, n_target, rows): # blocks limit memory use
+    for start in range(0, n_target, rows):  # blocks limit memory use
         stop = min(start + rows, n_target)
         edges = rng.random((stop - start, n_source)) < probability
         if exclude_self:
@@ -692,7 +692,7 @@ def member_arrays(run: Run) -> dict[str, np.ndarray]:
 
     We keep both the bin mean and the edge value of the all-E mean adaptation because the bin
     mean is used for scoring and the edge values to initialize the replay of chosen neurons
-    at the preparation boundary of each bin. 
+    at the preparation boundary of each bin.
     """
     per_bin = round(BIN_S / DT)
     n_bins = run.n_steps // per_bin
