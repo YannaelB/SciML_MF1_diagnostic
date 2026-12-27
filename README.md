@@ -12,29 +12,6 @@ al., 2026, preprint, [arXiv:2612.33347](https://arxiv.org/abs/2612.33347)).
 
 Contact: [yannael.bossard@ens-paris-saclay.fr](mailto:yannael.bossard@ens-paris-saclay.fr)
 
-
-## AI usage declaration :
-
-Two AI assistants were used throughout this project under the scientific direction of authors.
-
-- Anthropic (Claude) frontier public models  : Coding assistant         (under the lead of Y.B)
-- OpenAI (ChatGPT) frontier public models    : Brainstorming assistant  (under the lead of Y.B)
-
-
-**Claude Code (Anthropic)** assisted Y.B. with developing, testing, and documenting the original research code and this public companion repository.
-**ChatGPT/Codex (OpenAI)** assisted Y.B. with scientific brainstorming, hypothesis development, experimental design, literature searches, critical review of methods and code, and numerical cross-checks of selected results.
-Both assistants also contributed to drafting and revising scientific documentation.
-
-Y.B always had the lead for all scientific decisions and reviewing throughout the project. The authors take full responsibility for the methods, results and interpretations presented in the study.
-
-**History of the study:**
-Y.B and A.E observed that population forecasts from the transfer function (TVBSim model) were very sensitive to circuit settings. --> In preliminary comparisons, Y.B replaced the quadratic effective threshold first with a cubic polynomial, and surprinsingly measured that it was fitting better single neurons, but performing worst on network forecast. --> Y.B replaced the threshold by a small multilayer perceptron, which confirmed the previous observation: a transfer function that predicts firing-neuron more accurately can give a worse forecast of population activity. That reversal motivated the study. --> Y.B suspected the independent Poisson hypothesis in the threshold moments and calibration, the erfc-form of the transfer function, and the first-order truncation of the mean-field, and wanted to identify which parts of an existing reduction need to change in priority, and to estimate margin of improvement (which parts are responsible for largest discrepancies). --> Y.B used the component-replacement approach with data-driven surrogates described in the review [arXiv:2608.00306](https://doi.org/10.48550/arXiv.2608.00306). --> With Claude Code assistance, they implemented and tested three approaches to fitting network trajectories: refitting the original effective threshold, learning the transfer function, and learning the full population dynamics. The quantitative comparisons assessed how much forecast error each change could recover.
---> While interpreting these results, Y.B discussed the Poisson-input hypothesis with ChatGPT/Codex. These discussions helped connect the forecast errors to the statistics of recurrent synaptic inputs, identify relevant literature, and develop the ideas behind models C, G, and J. ChatGPT/Codex also helped
-review the methods and code and cross-check selected numerical results.
---> With Claude Code assistance, Y.B used spike replay to assess how recurrent inputs affected single-neuron firing at matched mean input rates. Comparing population responses at the observed network state with full network forecasts then showed how errors could compensate through recurrent feedback. Y.B led the interpretation and reviewed the results. Both assistants helped draft and revise the companion repository's documentation.
-
-
-
 ## Overview
 
 A mean field of a spiking network can miss the network's dynamics for several reasons: the
@@ -57,6 +34,28 @@ fast-spiking (FS) inhibitory conductance-based adaptive exponential integrate-an
 neurons, directed random connectivity p = 0.05, RS spike-triggered adaptation b_E = 10 pA.
 Every model forecasts four seconds of the population rates and mean adaptation
 X1 = (nu_E, nu_I, W) from a past-only start and the known external input.
+
+
+## AI usage declaration :
+
+Two AI assistants were used throughout this project under the scientific direction of authors.
+
+- Anthropic (Claude) frontier public models  : Coding assistant         (under the lead of Y.B)
+- OpenAI (ChatGPT) frontier public models    : Brainstorming assistant  (under the lead of Y.B)
+
+
+**Claude Code (Anthropic)** assisted Y.B. with developing, testing, and documenting the original research code and this public companion repository.
+**ChatGPT/Codex (OpenAI)** assisted Y.B. with scientific brainstorming, hypothesis development, experimental design, literature searches, critical review of methods and code, and numerical cross-checks of selected results.
+Both assistants also contributed to drafting and revising scientific documentation.
+
+Y.B always had the lead for all scientific decisions and reviewing throughout the project. The authors take full responsibility for the methods, results and interpretations presented in the study.
+
+**History of the study:**
+Y.B and A.E observed that population forecasts from the transfer function (TVBSim model) were very sensitive to circuit settings. --> In preliminary comparisons, Y.B replaced the quadratic effective threshold first with a cubic polynomial, and surprinsingly measured that it was fitting better single neurons, but performing worst on network forecast. --> Y.B replaced the threshold by a small multilayer perceptron, which confirmed the previous observation: a transfer function that predicts firing-neuron more accurately can give a worse forecast of population activity. That reversal motivated the study. --> Y.B suspected the independent Poisson hypothesis in the threshold moments and calibration, the erfc-form of the transfer function, and the first-order truncation of the mean-field, and wanted to identify which parts of an existing reduction need to change in priority, and to estimate margin of improvement (which parts are responsible for largest discrepancies). --> Y.B used the component-replacement approach with data-driven surrogates described in the review [arXiv:2608.00306](https://doi.org/10.48550/arXiv.2608.00306). --> With Claude Code assistance, they implemented and tested three approaches to fitting network trajectories: refitting the original effective threshold, learning the transfer function, and learning the full population dynamics. The quantitative comparisons assessed how much forecast error each change could recover.
+--> While interpreting these results, Y.B discussed the Poisson-input hypothesis with ChatGPT/Codex. These discussions helped connect the forecast errors to the statistics of recurrent synaptic inputs, identify relevant literature, and develop the ideas behind models C, G, and J. ChatGPT/Codex also helped
+review the methods and code and cross-check selected numerical results.
+--> With Claude Code assistance, Y.B used spike replay to assess how recurrent inputs affected single-neuron firing at matched mean input rates. Comparing population responses at the observed network state with full network forecasts then showed how errors could compensate through recurrent feedback. Y.B led the interpretation and reviewed the results. Both assistants helped draft and revise the companion repository's documentation.
+
 
 ## Reading order
 
@@ -404,7 +403,7 @@ records are in the [extended data](#extended-data-optional)).
 | C51 | Calibration cost: Lean C took 1.58 core-hours and matched the full C within the margins in 20 of 24 continued forecasts (every b_E >= 5 pA; not at 0 and 2.5 pA), while all 24 strict forecasts left the calibrated support; a recalibration at p = 0.04 (1,928 conditions, 183,040 realisations, a 40-run map) took about 2.4 core-hours | none | extracted: retained records of the extended data (`calibration_and_mechanistic_experiments`, folder `calibration_efficiency/`); not rerun |
 | C52 | The input laws were chosen on arrival statistics: the law of C and G fitted on one graph and tested on the other; for J, renewal against Poisson unpaired inhibition (joint squared relative error 0.0089 against 0.0471 on the 40 training networks) | 03, sections 1 and 3 (the laws); `recipes/inputs_fit_joint.py` (prints the choice it inherits) | extracted (selection records of the extended data, folder `input_law_selection/`) |
 | C53 | With the peak excitatory conductance lowered at tau_e = 6 ms to keep the integral Q_e tau_e, the rate increase of the network nearly vanishes (+0.93 to -0.06 Hz on the development graphs), while theta_1 and the cellular quadratic still predict decreases of 2.1 and 2.9 Hz | none | extracted: retained scores, trials and forecasts of the extended data (`learner_validation`, folder `adaptation_and_transfer_controls/`); the network side can be recomputed there |
-| C54 | What the average over neurons does in J: at the late states of the 12 transfer graphs (nominal physiology, constant probe, drive 2.5 Hz), the excitatory response of the frozen J is 2.78 Hz at the mean input alone and 4.31 Hz with its 9 x 9 average over the spread of inputs, against 4.69 Hz in the network | [`DATASETS.md`](DATASETS.md#worked-example-the-average-over-neurons-in-j) (source and calculation); `tests/test_joint_response.py` | recomputed (open loop at observed states, frozen J; the 9 x 9 evaluation carries support flags at the 12 states) |
+| C54 | What the average over neurons does in J: at the late states of the 12 transfer graphs (nominal physiology, constant probe, drive 2.5 Hz), the excitatory response of the frozen J is 2.78 Hz at the mean input alone and 4.31 Hz with its 9 x 9 average over the spread of inputs, against 4.69 Hz in the network | `tests/test_joint_response.py` | recomputed (open loop at observed states, frozen J; the 9 x 9 evaluation carries support flags at the 12 states) |
 
 ## How to cite
 

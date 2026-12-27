@@ -42,7 +42,10 @@ The network and cell simulations are not repeated: the arrays are their retained
 (``recipes/cells_regenerate_check.py`` re-simulates sample conditions of the other cell
 tables with the public generator).
 
-Agreement. Every fitted quantity returns the published value to rounding.
+The refit reproduces the published parameters to numerical precision, except for the
+inhibitory renewal law, whose objective admits several nearly equivalent local minima.
+See DATASETS.md for the quantitative comparison.
+
 
 ``--quick`` fits the renewal law on every fourth curve and skips the control fits and the
 selection; its renewal numbers are therefore reported without a verdict. Everything else is
